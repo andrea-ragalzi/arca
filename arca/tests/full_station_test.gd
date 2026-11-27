@@ -116,6 +116,15 @@ func lifecycle() -> void:
 	await frames(200)
 	check(room.l1.stop == 1 and absf(room.player.global_position.y - 5.4) < 0.14,
 		"Regina rides the physical platform to +5.40 m")
+	var camera: Camera3D = room.player.player_input.camera_camera
+	check((camera.cull_mask & room.INTERIOR_DRESSING_LAYER) == 0,
+		"The L1 upper cab preserves the surface render mask")
+	await press_e()
+	await frames(280)
+	check(room.l1.stop == 0 and (camera.cull_mask & room.INTERIOR_DRESSING_LAYER) != 0,
+		"L1 restores the indoor dressing at the low arrival")
+	await press_e()
+	await frames(280)
 	await move_player(Vector3(13.95, -5.4, 42.5))
 	await press_e()
 	check(ArcaCheckpoint.snapshot.has("station"), "The plant checkpoint stores station state")

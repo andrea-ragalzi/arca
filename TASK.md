@@ -295,7 +295,7 @@ Current sprint: [SPRINT_01.md](SPRINT_01.md). Workflow: [docs/PARALLEL_DEVELOPME
 
 ## S2-FULL: Full Continuity Station
 
-- Status: Integrated, evidence review in progress.
+- Status: Integrated, final Release verification in progress.
 - Branch: `s2/full-continuity-station` from S2-15 checkpoint `4d5b17d`.
 - Validation: Focused station suite and ordinary-input headless traversal pass. See the [task record](docs/tasks/S2-FULL.md).
 - Blockers: Final rendered coverage and timed Release comparisons are tracked in the task record.

@@ -3,42 +3,42 @@ B-01,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,Mission spawn
 B-01-FUSE,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,Service passage beyond the screen,,../../../.artifacts/handoff/video/B-01-FUSE.png,../../../.artifacts/handoff/video/B-01-panel.png,,
 B-01-B-02,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,Powered B-01 vestibule,,../../../.artifacts/handoff/video/B-AIRLOCK-cold.png,../../../.artifacts/handoff/video/B-01-B-02.png,,
 B-02,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,From B-01 after the fuse,,../../../.artifacts/handoff/video/B-02.png,../../../.artifacts/handoff/video/V2.png,,
-B-03,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,Side passage off the security recess,,../../../.artifacts/handoff/video/B-03.png,,,
+B-03,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,Side passage off the security recess,,../../../.artifacts/handoff/video/B-03.png,../../../.artifacts/handoff/matched-full/b03-card.png,,
 B-04,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,Badge reader at the end of B-02,,../../../.artifacts/handoff/video/B-04.png,,,
-B-04-MERCI,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,Torn shutter left of L1,,../../../.artifacts/handoff/video/B-04-MERCI.png,,,Front live view from handling lane. A headless movement fixture reaches further into the gallery.
+B-04-MERCI,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,Torn shutter left of L1,,../../../.artifacts/handoff/video/B-04-MERCI.png,../../../.artifacts/handoff/details/B-04-MERCI.png,,Front live view from handling lane. A headless movement fixture reaches further into the gallery.
 L1-CAB,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,B-04 to terrace,,,,,
-H-00,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,"D1 from B-02, or S1 from the terrace",,,../../../.artifacts/handoff/video/D1.png,,
-H-01,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Ward opening off H-00,,,,,
-H-02,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Quarters opening off H-00 or S1,,,,,Bed-level lights and the marked shared duty desk accompany the named storage.
-H-03,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Triage opening off H-00,,,,,
-H-04,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dispensing opening off H-00,,,,,
-H-05,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,End of the H-00 staff corridor,,,,,Clinical air circuit remains separate from EX-07 and the plant relay.
-H-06,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Through H-04,,,,,
-H-07,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Clean-side doorway off H-03,,,,,
-P-01,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Quiet-care release on the H-01 east wall,,,,,Local release substitutes for the unimplemented narrative discovery.
-Q-01,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,L2 operations landing,,,,,
+H-00,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,"D1 from B-02, or S1 from the terrace",,,../../../.artifacts/handoff/details/H-00.png,,
+H-01,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Ward opening off H-00,,,../../../.artifacts/handoff/details/H-01.png,,
+H-02,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Quarters opening off H-00 or S1,,,../../../.artifacts/handoff/details/H-02.png,,Bed-level lights and the marked shared duty desk accompany the named storage.
+H-03,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Triage opening off H-00,,,../../../.artifacts/handoff/details/H-03.png,,
+H-04,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dispensing opening off H-00,,,../../../.artifacts/handoff/details/H-04.png,,
+H-05,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,End of the H-00 staff corridor,,,../../../.artifacts/handoff/details/H-05.png,,Clinical air circuit remains separate from EX-07 and the plant relay.
+H-06,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Through H-04,,,../../../.artifacts/handoff/details/H-06.png,,
+H-07,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Clean-side doorway off H-03,,,../../../.artifacts/handoff/details/H-07.png,,
+P-01,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Quiet-care release on the H-01 east wall,,,../../../.artifacts/handoff/details/P-01.png,,Local release substitutes for the unimplemented narrative discovery.
+Q-01,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,L2 operations landing,,,../../../.artifacts/handoff/details/Q-01.png,,
 Q-TRANSFER,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,East door from receiving or staff return,,,,,
-Q-02,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Staff release Q-02 in the south lane,,,,,Steel-bar gate and separate glazed staff observation opening.
-Q-03,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Staff release Q-03 in the south lane,,,,,
-Q-04,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,"Receiving south doorway, or staff lane west doorway",,,,,
+Q-02,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Staff release Q-02 in the south lane,,,../../../.artifacts/handoff/details/Q-02.png,,Steel-bar gate and separate glazed staff observation opening.
+Q-03,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Staff release Q-03 in the south lane,,,../../../.artifacts/handoff/details/Q-03.png,,
+Q-04,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,"Receiving south doorway, or staff lane west doorway",,,../../../.artifacts/handoff/details/Q-04.png,,
 N1,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Ceiling inspection opening in Q-03,arca/tests/full_station_test.gd,,,,"The actor covers the dry plenum and staff branch. Dressing for bedding, feathers and accumulated fragments remains open."
 N2,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Recess inspection grille in B-02,arca/tests/full_station_test.gd,../../../.artifacts/handoff/video/B-02.png,../../../.artifacts/handoff/video/N2.png,,"Troodon sweep covers branch and turnaround, with a separate human grille view."
-T-01,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dedicated threshold off T-SPINE,,,,,
-T-02,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dedicated threshold off T-SPINE,,,,,
-T-03,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dedicated threshold off T-SPINE,,,,,
-T-04,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,T-02 isolation or guarded return from T-SPINE,,,,,
-T-05,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dedicated threshold off T-SPINE,,,,,
-T-06,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dedicated threshold off T-SPINE,,,,,Live cable routes meet T-05 and T-07 through marked feed-through seals.
-T-07,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dedicated threshold off T-SPINE,,,,,
+T-01,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dedicated threshold off T-SPINE,,,../../../.artifacts/handoff/details/T-01.png,,
+T-02,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dedicated threshold off T-SPINE,,,../../../.artifacts/handoff/details/T-02.png,,
+T-03,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dedicated threshold off T-SPINE,,,../../../.artifacts/handoff/details/T-03.png,,
+T-04,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,T-02 isolation or guarded return from T-SPINE,,,../../../.artifacts/handoff/details/T-04.png,,
+T-05,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dedicated threshold off T-SPINE,,,../../../.artifacts/handoff/details/T-05.png,,
+T-06,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dedicated threshold off T-SPINE,,,../../../.artifacts/handoff/details/T-06.png,,Live cable routes meet T-05 and T-07 through marked feed-through seals.
+T-07,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dedicated threshold off T-SPINE,,,../../../.artifacts/handoff/details/T-07.png,,
 L2-CAB,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Receiving to freight yard,,,,,
 EXT-TERRACE,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,L1 arrival / S1 top / SUP-01,,,,,
 EXT-YARD,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,L2 arrival / SUP-01 / S3 service walk,,,,,
 EXT-S3,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,S3 top / west switchback to yard,,,,,
 B-FUSE,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,B-01 to service alcove and back to power panel,,../../../.artifacts/handoff/video/B-01-FUSE.png,../../../.artifacts/handoff/video/B-01-panel.png,,
 B-AIRLOCK,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,B-01 to B-02 after fuse,,../../../.artifacts/handoff/video/B-AIRLOCK-cold.png,../../../.artifacts/handoff/video/B-01-B-02.png,,
-B-OFFICE,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,B-02 side recess to B-03 and back,,../../../.artifacts/handoff/video/N2.png,../../../.artifacts/handoff/video/B-03.png,,
+B-OFFICE,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,B-02 side recess to B-03 and back,,../../../.artifacts/handoff/video/N2.png,../../../.artifacts/handoff/matched-full/b03-entry.png,,
 B-SEC,integrated,arca/mission_room.tscn + arca/tools/build_areas.gd,B-02 badge presentation to B-04,,../../../.artifacts/handoff/video/B-02.png,../../../.artifacts/handoff/video/B-04.png,,
-D1,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,B-02 east reader / H-00 rear reader after B clearance,,../../../.artifacts/handoff/video/D1.png,,,
+D1,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,B-02 east reader / H-00 rear reader after B clearance,,,,,
 D2,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Sealed bulkhead; observe from freight gallery or Q transfer,arca/tests/full_station_test.gd,../../../.artifacts/handoff/video/B-04-MERCI.png,,,Rear command refuses passage. Stage geometry check confirms the original B bulkhead collider.
 P-ACCESS,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,H-01 to P-01 using the quiet-care reader,,,,,
 L1,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Cab controls in B-04 and at terrace,,,,,
@@ -53,8 +53,8 @@ EX-07,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Ph
 V1,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,B-01 pump-wall grille,,../../../.artifacts/handoff/video/V1.png,../../../.artifacts/handoff/video/B-01.png,,
 V2,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,B-02 badge reader grille,,../../../.artifacts/handoff/video/V2.png,../../../.artifacts/handoff/video/B-02.png,,
 V3,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,B-04 torn-shutter grille,,../../../.artifacts/handoff/video/V3.png,../../../.artifacts/handoff/video/B-04.png,,
-V4,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,D1 overhead grille after plant relay,arca/tests/full_station_test.gd,../../../.artifacts/handoff/video/D1.png,,,Pause and retry tested by full_station_test.gd. Proximity cue triggers once after T-05.
-N1-STAFF,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dry upper duct into staff-lane inspection opening,arca/tests/full_station_test.gd,,,,The physical route clears the step down through the open return onto the ledge above the staff lane.
+V4,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,D1 overhead grille after plant relay,arca/tests/full_station_test.gd,,,,Pause and retry tested by full_station_test.gd. Proximity cue triggers once after T-05.
+N1-STAFF,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Dry upper duct into staff-lane inspection opening,arca/tests/full_station_test.gd,,../../../.artifacts/handoff/details/N1-STAFF.png,,The physical route clears the step down through the open return onto the ledge above the staff lane.
 S1-LOW,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Habitation stair,,,,,
 S2-LOW,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Plant stair,,,,,
 Q-STAFF,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Q-04 and Q-STAFF at X -29 m,,,,,
@@ -63,7 +63,7 @@ T-SPINE,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,
 S3-LOW,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Protected exit stair,,,,,
 S2-LANDING,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,S2-LANDING and S2-RETURN at Z 62.5 m,,,,,
 S2-RETURN,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,S2-RETURN and T-SPINE at X 13.5 m,,,,,
-D1-B,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,D1 and B-02 at X 2.25 m,,../../../.artifacts/handoff/video/D1.png,../../../.artifacts/handoff/video/B-02.png,,
+D1-B,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,D1 and B-02 at X 2.25 m,,,../../../.artifacts/handoff/video/B-02.png,,
 H-WARD,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,H-00 and H-01 at X 17 m,,,,,
 H-QUARTERS,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,H-00 and H-02 at X 17 m,,,,,
 H-TRIAGE,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,H-00 and H-03 at X 17 m,,,,,
@@ -71,15 +71,15 @@ H-PHARMACY,integrated,arca/station/station.tscn + arca/tools/build_full_station.
 H-AIR,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,H-00 and H-05 at X 17 m,,,,,
 H-WASH,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,H-04 and H-06 at X 27 m,,,,,
 H-LAB,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,H-03 and H-07 at X 36 m,,,,,
-S1-DOOR,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,H-02 and S1-LOW at Z 51 m,,,,,
-S2-DOOR,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,H-00 and S2-LOW at X 13 m,,,,,
+S1-DOOR,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,H-02 and S1-LOW at Z 51 m,,,../../../.artifacts/handoff/details/S1-DOOR.png,,
+S2-DOOR,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,H-00 and S2-LOW at X 13 m,,,../../../.artifacts/handoff/details/S2-DOOR.png,,
 L2-LOW,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Q-01 and L2-CAB at Z 57.5 m,,,,,
 Q-TRANSFER-ENTRY,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Q-01 and Q-TRANSFER at X -29 m,,,,,
 Q-WASH,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Q-01 and Q-04 at Z 48 m,,,,,
 Q-STAFF-ENTRY,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Q-04 and Q-STAFF at X -29 m,,,,,
 Q-PEN-01,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Q-STAFF and Q-02 at Z 47 m,,,,,
 Q-PEN-02,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Q-STAFF and Q-03 at Z 47 m,,,,,
-Q-TRANSFER-RETURN,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Q-RETURN and Q-TRANSFER at Z 54 m,,,,,
+Q-TRANSFER-RETURN,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Q-RETURN and Q-TRANSFER at Z 54 m,,,../../../.artifacts/handoff/details/Q-TRANSFER-RETURN.png,,
 T-RESERVE,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,T-SPINE and T-01 at X 9 m,,,,,
 T-CONVERT,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,T-SPINE and T-02 at X 9 m,,,,,
 T-DRAIN,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,T-SPINE and T-03 at X 9 m,,,,,
@@ -87,9 +87,9 @@ T-ISOLATION,integrated,arca/station/station.tscn + arca/tools/build_full_station
 T-BOARD,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,T-SPINE and T-05 at X 13.5 m,,,,,
 T-CHASE,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,T-SPINE and T-06 at X 13.5 m,,,,,
 T-FILTER,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,T-SPINE and T-07 at X 13.5 m,,,,,
-S3-DOOR,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,T-03 and S3-LOW at X -22 m,,,,,
+S3-DOOR,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,T-03 and S3-LOW at X -22 m,,,../../../.artifacts/handoff/details/S3-DOOR.png,,
 S2-TOP,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,S2-LOW and S2 at Z 49.5 m,,,,,
-S2-BOTTOM,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,S2-LANDING and S2 at Z 62.5 m,,,,,
+S2-BOTTOM,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,S2-LANDING and S2 at Z 62.5 m,,,../../../.artifacts/handoff/details/S2-BOTTOM.png,,
 T-CAT-DECK,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,Raised platform in T-04 with ramps at both ends,,,,,
 L1-LOBBY,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,High landing north of the L1 cab,,,,,
 L2-LANDING,integrated,arca/station/station.tscn + arca/tools/build_full_station.gd,High landing south of the freight yard,,,,,

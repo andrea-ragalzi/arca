@@ -91,11 +91,17 @@ func _update_exterior_view() -> void:
 	var on_surface := point.y >= 2.45 and (point.z >= 61.52
 		or (point.x < -21.95 and point.z >= 21.45)
 		or (point.x > 30.60 and point.z > 55.6))
-	if on_surface == _exterior_view:
+	# Carry the high landing's mask into the enclosed cab. Restore the
+	# Sector B dressing when the cab docks, before the low door opens.
+	var cabin_point: Vector3 = l1.to_local(point)
+	var aboard_l1: bool = absf(cabin_point.x) < 2.0 and cabin_point.z >= 0.2 and cabin_point.z < l1.depth
+	var l1_travelling: bool = l1.moving and absf(l1.car.position.y - l1.stop * l1.rise) > 0.018
+	var hide_dressing: bool = on_surface or (aboard_l1 and (point.y >= 2.45 or l1_travelling))
+	if hide_dressing == _exterior_view:
 		return
-	_exterior_view = on_surface
+	_exterior_view = hide_dressing
 	var camera: Camera3D = player.player_input.camera_camera
-	if on_surface:
+	if hide_dressing:
 		camera.cull_mask &= ~INTERIOR_DRESSING_LAYER
 	else:
 		camera.cull_mask |= INTERIOR_DRESSING_LAYER

@@ -146,3 +146,26 @@ bidirectional Troodon sweeps. The N1 staff branch drops through its open
 return onto a separate ledge at +3.44 m. `python3 scripts/check_lore.py` passed
 21 records and 15 sources. The gate and lore logs are in
 `.artifacts/handoff/verification/`.
+
+### L1 return profiling
+
+The uncapped runs on `e59966d` completed all three circuits with live predators.
+The two warm passes reached 9.09 and 9.62 ms p99 on L1. Every other timed
+section was at or below 6.56 ms p99 on those two passes. The slow intervals were
+concentrated in the return approach and descent. The exterior mask had been
+restored to its indoor state as Regina crossed into the upper cab.
+
+The matched A/B descent measured 9.17–11.11 ms p99 with the old mask change
+and 7.14–7.19 ms when the mask followed the passenger into the enclosed shaft.
+The final renderer keeps that mask inside the upper L1 cab and during travel.
+It restores interior dressing on the low arrival before the doors open.
+No collision, control, shutter, navigation or room geometry changed in this pass.
+The direct repeat on the final Release measured 5.56–6.08 ms p99 for the two
+warm uncapped descents and 2.76–2.85 ms for the ascents. Raw per-trip intervals,
+clips and A/B output are under `.artifacts/handoff/`.
+
+Two rows retain open content work. The N1 plenum has a tested actor route and
+staff outlet, while the feather and bedding pass remains open. EX-07 has tested
+upper volumes and preserves the historical V1–V3 inspection throats and cues.
+The physical handoff from the upper actor route into those lower throats
+remains unverified.
