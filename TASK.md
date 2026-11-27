@@ -292,3 +292,10 @@ Current sprint: [SPRINT_01.md](SPRINT_01.md). Workflow: [docs/PARALLEL_DEVELOPME
 - Branch: `s2/station-interiors`
 - Validation: Full gate 3,933/0. Release route 106/0 uncapped and 71/0 at a 120 FPS cap. Warm gameplay stage p99 at most 5.66 ms. See [S2-15](docs/tasks/S2-15.md).
 - Remaining: Manual display cadence and positional audio review on the user setup.
+
+## S2-FULL: Full Continuity Station
+
+- Status: Integrated, evidence review in progress.
+- Branch: `s2/full-continuity-station` from S2-15 checkpoint `4d5b17d`.
+- Validation: Focused station suite and ordinary-input headless traversal pass. See the [task record](docs/tasks/S2-FULL.md).
+- Blockers: Final rendered coverage and timed Release comparisons are tracked in the task record.

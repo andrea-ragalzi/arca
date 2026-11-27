@@ -48,6 +48,26 @@ func _initialize() -> void:
 
 
 func run() -> void:
+	load_materials()
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty() and (args.size() != 1 or args[0] not in ["control_office", "security_corridor", "interior", "continuity"]):
+		printerr("Pass control_office, security_corridor, interior or continuity after -- to rebuild selected areas.")
+		quit(2)
+		return
+	var selected := "all" if args.is_empty() else args[0]
+	var ok := true
+	if selected in ["all", "control_office", "interior"]:
+		ok = save(build_control_office(), "control_office") and ok
+	if selected in ["all", "security_corridor", "interior", "continuity"]:
+		ok = save(build_security_corridor(), "security_corridor") and ok
+	if selected in ["all", "continuity"]:
+		ok = save(build_maintenance_dressing(), "maintenance_dressing") and ok
+		ok = save(build_exit_lift(), "exit_lift") and ok
+	print("AREAS BUILD: ", "ok" if ok else "FAILED")
+	quit(0 if ok else 1)
+
+
+func load_materials() -> void:
 	# Shared station finishes. Builder-local names map onto the palette.
 	for pair: Array in [["floor_plate", "floor_resin"], ["wall_panel", "clinical_wall"],
 			["frame", "industrial_blue"], ["service_blue", "industrial_blue"], ["pipe", "steel_painted"],
@@ -86,22 +106,6 @@ func run() -> void:
 		Vector2(0.024, 0.13), Vector2(-0.007, 0.159), Vector2(-0.025, 0.028),
 		Vector2(-0.082, 0.04), Vector2(-0.13, 0.008), Vector2(-0.062, -0.042),
 	]), materials["track"])
-	var args := OS.get_cmdline_user_args()
-	if not args.is_empty() and (args.size() != 1 or args[0] not in ["control_office", "security_corridor", "interior", "continuity"]):
-		printerr("Pass control_office, security_corridor, interior or continuity after -- to rebuild selected areas.")
-		quit(2)
-		return
-	var selected := "all" if args.is_empty() else args[0]
-	var ok := true
-	if selected in ["all", "control_office", "interior"]:
-		ok = save(build_control_office(), "control_office") and ok
-	if selected in ["all", "security_corridor", "interior", "continuity"]:
-		ok = save(build_security_corridor(), "security_corridor") and ok
-	if selected in ["all", "continuity"]:
-		ok = save(build_maintenance_dressing(), "maintenance_dressing") and ok
-		ok = save(build_exit_lift(), "exit_lift") and ok
-	print("AREAS BUILD: ", "ok" if ok else "FAILED")
-	quit(0 if ok else 1)
 
 
 func shell_material(color: Color, metallic: float, roughness: float) -> StandardMaterial3D:

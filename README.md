@@ -292,3 +292,11 @@ Current progress is tracked in [TASK.md](TASK.md).
 - **Audio:** processed CC0 recordings from Freesound, credited Wikimedia Commons recordings, user-supplied cues and original ARCA synthesis.
 
 The full list of sources, authors, modifications and checksums is in [ATTRIBUTIONS.md](ATTRIBUTIONS.md). Keep these files when redistributing the project.
+
+### Full Continuity Station
+
+Choose **New Game / Full Station** to continue past Sector B. Once the fuse,
+badge and EX-07 checks clear the wings, return to the D1 habitation reader or
+take L1 up to the pedestrian terrace. The freight yard serves L2, and the plant
+stairs connect habitation and the protected slope exit. See the
+[full-station plan and verification record](docs/tasks/S2-FULL.md).

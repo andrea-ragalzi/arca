@@ -1,0 +1,95 @@
+id,source
+B-01,Interior
+B-01-FUSE,Interior
+B-01-B-02,Interior
+B-02,Interior
+B-03,Interior
+B-04,Interior
+B-04-MERCI,Interior
+L1-CAB,Interior
+H-00,Interior
+H-01,Interior
+H-02,Interior
+H-03,Interior
+H-04,Interior
+H-05,Interior
+H-06,Interior
+H-07,Interior
+P-01,Interior
+Q-01,Interior
+Q-TRANSFER,Interior
+Q-02,Interior
+Q-03,Interior
+Q-04,Interior
+N1,Interior
+N2,Interior
+T-01,Interior
+T-02,Interior
+T-03,Interior
+T-04,Interior
+T-05,Interior
+T-06,Interior
+T-07,Interior
+L2-CAB,Interior
+EXT-TERRACE,Interior
+EXT-YARD,Interior
+EXT-S3,Interior
+B-FUSE,Connection
+B-AIRLOCK,Connection
+B-OFFICE,Connection
+B-SEC,Connection
+D1,Connection
+D2,Connection
+P-ACCESS,Connection
+L1,Connection
+L2,Connection
+S1,Connection
+S2,Connection
+S3,Connection
+SUP-01,Connection
+SUP-02,Connection
+T-CAT,Connection
+EX-07,Connection
+V1,Connection
+V2,Connection
+V3,Connection
+V4,Connection
+N1-STAFF,Connection
+S1-LOW,Additional interior
+S2-LOW,Additional interior
+Q-STAFF,Additional interior
+Q-RETURN,Additional interior
+T-SPINE,Additional interior
+S3-LOW,Additional interior
+S2-LANDING,Additional interior
+S2-RETURN,Additional interior
+D1-B,Additional connection
+H-WARD,Additional connection
+H-QUARTERS,Additional connection
+H-TRIAGE,Additional connection
+H-PHARMACY,Additional connection
+H-AIR,Additional connection
+H-WASH,Additional connection
+H-LAB,Additional connection
+S1-DOOR,Additional connection
+S2-DOOR,Additional connection
+L2-LOW,Additional connection
+Q-TRANSFER-ENTRY,Additional connection
+Q-WASH,Additional connection
+Q-STAFF-ENTRY,Additional connection
+Q-PEN-01,Additional connection
+Q-PEN-02,Additional connection
+Q-TRANSFER-RETURN,Additional connection
+T-RESERVE,Additional connection
+T-CONVERT,Additional connection
+T-DRAIN,Additional connection
+T-ISOLATION,Additional connection
+T-BOARD,Additional connection
+T-CHASE,Additional connection
+T-FILTER,Additional connection
+S3-DOOR,Additional connection
+S2-TOP,Additional connection
+S2-BOTTOM,Additional connection
+T-CAT-DECK,Additional interior
+L1-LOBBY,Additional interior
+L2-LANDING,Additional interior
