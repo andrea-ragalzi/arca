@@ -295,7 +295,7 @@ Current sprint: [SPRINT_01.md](SPRINT_01.md). Workflow: [docs/PARALLEL_DEVELOPME
 
 ## S2-FULL: Full Continuity Station
 
-- Status: Integrated, final Release verification in progress.
+- Status: Integrated and benchmarked. Two coverage rows remain open.
 - Branch: `s2/full-continuity-station` from S2-15 checkpoint `4d5b17d`.
-- Validation: Focused station suite and ordinary-input headless traversal pass. See the [task record](docs/tasks/S2-FULL.md).
-- Blockers: Final rendered coverage and timed Release comparisons are tracked in the task record.
+- Validation: Final gate, both Release routes and the 8.33 ms warm p99 target pass. See the [task record](docs/tasks/S2-FULL.md).
+- Blockers: N1 dressing and the lower physical EX-07 handoffs are open.

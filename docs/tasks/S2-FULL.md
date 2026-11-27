@@ -120,7 +120,7 @@ The first unoptimized Release traversal measured a worst gameplay p99 of
 Those are pre-optimization measurements and are retained under
 `.artifacts/pre-occlusion/uncapped/`.
 
-At matched player poses, conservative shell occluders reduced the median
+At matched player poses, conservative shell occluders reduced the mean
 draw count in the fuse passage from about 5,528 to 571 and reduced the p99
 from 16.25–16.39 ms to 3.33–3.49 ms. The generated scene now combines
 conservative meshes inside opaque walls and slabs into a render-only
@@ -169,3 +169,83 @@ staff outlet, while the feather and bedding pass remains open. EX-07 has tested
 upper volumes and preserves the historical V1–V3 inspection throats and cues.
 The physical handoff from the upper actor route into those lower throats
 remains unverified.
+
+### Final Release results
+
+The Linux binary and PCK use runtime commit `544ab6a`. The manifest and hash
+list are beside the executable in the local Release archive. The final
+consolidated gate passed 3,969 assertions and the rendered threshold runner
+passed seven, including four aim directions. The two additional L1 tests
+check the mask in the upper cab and on arrival back at level 00. Both
+continuous routes played the normal input actions on this same Release.
+The complete route finished with 100 HP, all three raptors active in the
+simulation and no deaths or kills. The historical route ended in DEMO COMPLETE.
+
+| Continuous uncapped run | Intervals after T0 | Mean FPS | Route p99 ms | Worst stage p99 ms | Route max ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First route, existing driver cache | 162,599 | 454.12 | 4.984 | 7.556 (L1) | 11.328 |
+| Warm 1 | 155,866 | 435.34 | 5.303 | 7.417 (L1) | 13.212 |
+| Warm 2 | 154,312 | 430.97 | 5.440 | 8.181 (L1) | 11.778 |
+
+All 15 timed gameplay sections met 8.33 ms p99 in each warm pass. The
+uncapped full-circuit checks passed 63 assertions across three runs.
+T0 p99 was 8.841 ms on the first route and 3.574–3.739 ms on repeats.
+T0 maxima were 1,019.613 ms on the first route and 574.206–612.707 ms
+on repeats. T0 includes drawing and settling the newly loaded scene.
+The sampler omits the interval before its first render hook. The raw and
+summary CSVs include the first sampled second for each stage and the p50,
+p95, p99, maximum, sample counts and counts above each frame budget.
+
+| Continuous cap 120 run | Mean FPS | p99 ms | Max ms | Above 8.33 ms | Above 12.5 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First | 120.004 | 10.403 | 14.697 | 22,134 | 4 |
+| Warm | 120.004 | 10.463 | 14.617 | 21,926 | 7 |
+
+The S2-12 harness passed 106 uncapped checks and 71 capped checks on the
+same Release. Its warm worst stage p99 was 5.96 ms versus 5.66 ms in the
+S2-15 reference. The measured first fuse entry peaked at 4.74 ms in the
+first pass and 4.84–6.02 ms on repeats. The S2-12 120 FPS repeat remained
+at about 120 FPS and measured p99 10.53–10.64 ms versus the reference
+10.12–10.32 ms. This is a repeat on the same hardware and route, with the
+ordinary variation of the current desktop and driver state.
+
+The machine used an Intel Core i7-12700H and the NVIDIA RTX 3050 Laptop,
+driver 580.159.03, Godot 4.5.1 Standard and Compatibility. Fullscreen X11
+used the native 1920 × 1080 viewport at scale 1.0 and VSync off. The eDP
+output reported 144.04 Hz. The HDMI output remained attached at 59.96 Hz.
+Physical display cadence and VRR were not observed. Capture was off for
+benchmarking and the audio driver was Dummy. Raw intervals measure time
+between render hooks, including CPU scheduling.
+
+### Evidence handoff
+
+- [Linux Release archive](../../.artifacts/handoff/ARCA-Linux-Release.zip)
+- [Full circuit and chapter markers](../../.artifacts/handoff/ARCA-Full-Continuity-Station.mp4)
+- [Sector B from the real title to DEMO COMPLETE](../../.artifacts/handoff/ARCA-Sector-B.mp4)
+- [Lead-in and action stills with source scene and video references](../design/full-station/coverage.csv)
+- [Thirty-two matched Sector B poses per mode](../../.artifacts/handoff/Sector-B-matched-contact-sheet.jpg)
+- [Equipment and threshold inspection poses](../../.artifacts/handoff/Station-detail-contact-sheet.jpg)
+- [Final uncapped per-stage CSV](../../.artifacts/handoff/uncapped-final/summary.csv)
+- [Final cap 120 per-stage CSV](../../.artifacts/handoff/capped/summary.csv)
+- [Runtime verification status](../../.artifacts/handoff/run-status.txt)
+
+The coverage ledger has 92 verified rows out of 94, including 54 of the 56
+original rows. All listed human spaces have a playing route or a declared
+inspection position. Two rows remain integrated and open for the N1 dressing
+and the lower EX-07 handoffs. The V4 grille route and lower N1 staff ramp use
+the real Troodon collision shape. Some auxiliary header plates partially
+overlap the adjacent frame in Q. The held/released status and prompts remain
+visible. Staged fixture photographs carry their own paths in the ledger and
+complement the continuous gameplay evidence.
+
+The delivered full video is 6:06.866 at 1920 × 1080 and 30 recorded FPS with
+stereo AAC, a 120 FPS game cap and the real telemetry overlay. The historical
+video is about 1:09 with the same presentation and the historical ending.
+FFmpeg decoded both delivered files. The full-film freeze detector identified
+the title hold and the wait for the L2 recall. Both were inspected as intended
+pauses. The first capture had a 2.27-second acquisition stall inside L2. The
+delivered continuous take removed simultaneous PNG writes, and the native
+stills from the first take remain linked as evidence from the same Release.
+The second take supplied the final video timestamps.
+
+[Evidence archive](../../.artifacts/handoff/ARCA-Evidence.zip)
