@@ -3,6 +3,41 @@ extends "res://arca/mission_room.gd"
 
 const SECTOR_B := preload("res://arca/station/sector_b_parts.gd")
 const INTERIOR_DRESSING_LAYER := 1 << 18
+## PERF-01: eye points in the operations, plant and surface wings for the
+## loading shader warmup, generated from layout.json room bounds (one per
+## eleven metres along the long axis). The JSON is not exported with the game.
+const WING_PROBES: PackedVector3Array = [
+	Vector3(7.625, 0, 40.8), Vector3(15, 0, 9), Vector3(15, 0, 21), Vector3(15, 0, 33),
+	Vector3(15, 0, 45), Vector3(21.75, 0, 33), Vector3(31.25, 0, 33), Vector3(21.75, 0, 45),
+	Vector3(31.25, 0, 45), Vector3(21.75, 0, 23), Vector3(31.25, 0, 23), Vector3(22, 0, 14.5),
+	Vector3(21.75, 0, 6.5), Vector3(31.25, 0, 6.5), Vector3(31.5, 0, 14.5), Vector3(42.5, 0, 23),
+	Vector3(42.5, 0, 33), Vector3(33, 0, 53.25), Vector3(11, 0, 47.5), Vector3(-34.5, 0, 52.75),
+	Vector3(-20.875, 0, 56.5), Vector3(-20.875, 0, 44.5), Vector3(-25, 0, 50.5),
+	Vector3(-18.75, 0, 50.5), Vector3(-34.5, 0, 45), Vector3(-14.625, 0, 50.5),
+	Vector3(11.25, -5.4, 3.15), Vector3(11.25, -5.4, 13.45), Vector3(11.25, -5.4, 23.75),
+	Vector3(11.25, -5.4, 34.05), Vector3(11.25, -5.4, 44.35), Vector3(-16.8333, -5.4, 16),
+	Vector3(-6.5, -5.4, 16), Vector3(3.83333, -5.4, 16), Vector3(-16.8333, -5.4, 30.5),
+	Vector3(-6.5, -5.4, 30.5), Vector3(3.83333, -5.4, 30.5), Vector3(-16.8333, -5.4, 1),
+	Vector3(-6.5, -5.4, 1), Vector3(3.83333, -5.4, 1), Vector3(-16.8333, -5.4, 47.5),
+	Vector3(-6.5, -5.4, 47.5), Vector3(3.83333, -5.4, 47.5), Vector3(19.75, -5.4, 39),
+	Vector3(19.75, -5.4, 27.5), Vector3(19.75, -5.4, 15), Vector3(-25, -5.4, 0),
+	Vector3(13.25, -5.4, 64.75), Vector3(15.5, -5.4, 48.625), Vector3(15.5, -5.4, 57.875),
+	Vector3(0, 5.4, 65), Vector3(0, 5.4, 70), Vector3(16, 5.4, 70), Vector3(33, 5.4, 70),
+	Vector3(-30, 2.7, 30), Vector3(-30, 2.7, 45), Vector3(-34.5, 2.7, 62),
+]
+## Rooms lit by the late plant and clinic fixtures after T-05.
+const LATE_PROBES: PackedVector3Array = [
+	Vector3(15, 0, 9), Vector3(15, 0, 21), Vector3(15, 0, 33), Vector3(15, 0, 45),
+	Vector3(21.75, 0, 33), Vector3(31.25, 0, 33), Vector3(11.25, -5.4, 3.15),
+	Vector3(11.25, -5.4, 13.45), Vector3(11.25, -5.4, 23.75), Vector3(11.25, -5.4, 34.05),
+	Vector3(11.25, -5.4, 44.35), Vector3(-16.8333, -5.4, 16), Vector3(-6.5, -5.4, 16),
+	Vector3(3.83333, -5.4, 16), Vector3(-16.8333, -5.4, 30.5), Vector3(-6.5, -5.4, 30.5),
+	Vector3(3.83333, -5.4, 30.5), Vector3(-16.8333, -5.4, 1), Vector3(-6.5, -5.4, 1),
+	Vector3(3.83333, -5.4, 1), Vector3(-16.8333, -5.4, 47.5), Vector3(-6.5, -5.4, 47.5),
+	Vector3(3.83333, -5.4, 47.5), Vector3(19.75, -5.4, 39), Vector3(19.75, -5.4, 27.5),
+	Vector3(19.75, -5.4, 15), Vector3(-25, -5.4, 0), Vector3(13.25, -5.4, 64.75),
+	Vector3(15.5, -5.4, 48.625), Vector3(15.5, -5.4, 57.875),
+]
 
 @onready var services: Node3D = $Station/Services
 @onready var l1: Node3D = $Station/Services/L1
@@ -62,6 +97,25 @@ func _physics_process(delta: float) -> void:
 		advance_v4(delta)
 	_update_exterior_view()
 
+
+
+func render_warmup_wide_probes() -> PackedVector3Array:
+	return WING_PROBES.duplicate()
+
+
+## The base mission's powered Sector B look, then every circuit after T-05.
+func render_warmup_states() -> Array:
+	var states := super.render_warmup_states()
+	states.append({"apply": _warmup_plant_look, "wide_probes": LATE_PROBES.duplicate()})
+	return states
+
+
+func _warmup_plant_look(enabled: bool) -> void:
+	_warmup_powered_look(enabled)
+	for group: StringName in [&"arca_plant_late", &"arca_clinic_late"]:
+		for fixture: Node in get_tree().get_nodes_in_group(group):
+			if is_ancestor_of(fixture):
+				fixture.visible = enabled or plant_online
 
 
 func tag_interior_render_layers() -> void:

@@ -11,6 +11,13 @@ const VELOCIRAPTOR_BEHAVIOR := preload("res://arca/enemies/velociraptor_behavior
 const MISSION_AUDIO := preload("res://arca/audio/mission_audio.tscn")
 const CHECKPOINT_SCENE := preload("res://arca/interactables/checkpoint.tscn")
 const Checkpoint := preload("res://arca/interactables/checkpoint.gd")
+## PERF-01: eye points along the Sector B route for the loading shader warmup.
+const WARMUP_PROBES: PackedVector3Array = [
+	Vector3(0, 0, -9), Vector3(3, 0, -9.5), Vector3(4.5, 0, -9.5), Vector3(9.4, 0, -9.5), Vector3(9.4, 0, 0),
+	Vector3(8.8, 0, 8.8), Vector3(-3, 0, -2), Vector3(-8.6, 0, -3.5), Vector3(-8.8, 0, 5.1),
+	Vector3(0.35, 0, 12.25), Vector3(0, 0, 20), Vector3(0, 0, 32), Vector3(-8.75, 0, 22.85),
+	Vector3(-11.5, 0, 28.5), Vector3(0, 0, 46.5), Vector3(0.4, 0, 54.6), Vector3(-4.75, 0, 56.2),
+]
 
 @export var ambush_delay: float = 1.4
 @onready var fuse: ArcaInteractionPoint = $FusePickup
@@ -54,6 +61,7 @@ var extract_elapsed := 0.0
 var extract_next := 0
 var extract_grille: Node3D
 var extract_shake_at := -1.0
+var _warmup_alarm: Array[bool] = []
 
 
 func _ready() -> void:
@@ -465,6 +473,47 @@ func _sync_security_power() -> void:
 	for fixture: Node in get_tree().get_nodes_in_group(&"arca_sector_b_standby"):
 		if is_ancestor_of(fixture):
 			fixture.visible = not power_restored
+
+
+## Probe points for [ArcaRenderWarmup].
+func render_warmup_probes() -> PackedVector3Array:
+	return WARMUP_PROBES.duplicate()
+
+
+## Skinned actors for [ArcaRenderWarmup]: Regina and every live predator.
+func render_warmup_actors() -> Array[Node3D]:
+	var actors: Array[Node3D] = [player]
+	for predator: ArcaRaptor in get_predators():
+		if is_instance_valid(predator) and predator not in actors:
+			actors.append(predator)
+	return actors
+
+
+## Alternate render states for [ArcaRenderWarmup]. Power restoration switches
+## the Sector B circuit, the security entry light and the breach alarm.
+func render_warmup_states() -> Array:
+	return [{"apply": _warmup_powered_look, "probes": WARMUP_PROBES.duplicate()}]
+
+
+func _warmup_powered_look(enabled: bool) -> void:
+	if enabled:
+		_warmup_alarm = [$AlarmLight.visible, $BreachWarning.visible]
+		$AlarmLight.show()
+		$BreachWarning.show()
+		$SecurityCorridor/Lights/LightEntry.visible = true
+		$SecurityCorridor/Dressing/PoweredEntryStrip.visible = true
+		$SecurityCorridor/Dressing/StandbyEntryStrip.visible = false
+		for fixture: Node in get_tree().get_nodes_in_group(&"arca_sector_b_powered"):
+			if is_ancestor_of(fixture):
+				fixture.visible = true
+		for fixture: Node in get_tree().get_nodes_in_group(&"arca_sector_b_standby"):
+			if is_ancestor_of(fixture):
+				fixture.visible = false
+		return
+	_sync_security_power()
+	if _warmup_alarm.size() == 2:
+		$AlarmLight.visible = _warmup_alarm[0]
+		$BreachWarning.visible = _warmup_alarm[1]
 
 
 func _advance_extract(delta: float) -> void:

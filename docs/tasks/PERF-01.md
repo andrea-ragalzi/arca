@@ -28,3 +28,70 @@ corridor turn (145.53 ms between draw hooks). The previous trace had a
 97.64 ms interval. The existing driver disk cache was in use. Variability
 across runs and driver attribution remain open. See the
 [integration benchmark](S2-INTEGRATION.md#release-performance).
+
+### Cause and fix (S2-CONSOLIDATION, 2026-11-27)
+
+**Cause: synchronous OpenGL shader compilation of material variants that the
+S2-15 loading warmup never drew.** Other candidates were ruled out with
+per-frame telemetry: viewport GPU time stayed at 0.8–1.5 ms and render CPU time
+at 0.4–3 ms through every stall, script process time was below 7 ms, and the
+resource, object, texture and buffer counters did not move. Draw calls at the
+stall frames (300–2,500) matched neighbouring smooth frames. No resource loads
+or visibility changes occur at the fuse turn, and the mission has no duplicated
+runtime materials at that point.
+
+`arca/tools/profile_fuse_corridor.gd` walks the maintenance leg in a rendered
+process and writes every frame: interval, viewport CPU/GPU time, draws,
+objects, primitives, process/physics time, resource and memory counters,
+position, yaw and a warmup flag. **Cold** runs disable the NVIDIA disk cache
+(`__GL_SHADER_DISK_CACHE=0`) and remove Godot's `user://shader_cache`;
+**warm** runs keep both. Same hardware and settings as S2-12: RTX 3050 Laptop,
+driver 580.159.03, X11, Compatibility, 1920 × 1080, VSync off, Dummy audio,
+editor binary.
+
+| Mission, first route in a cold process | No warmup | S2-15 warmup | Final warmup |
+| --- | ---: | ---: | ---: |
+| First turn north into the fuse corridor | 410 + 1,460 ms | none | none |
+| Turn west after taking the fuse | 186 ms | 211 ms | none |
+| Power restored at the panel | 2,253 ms | 1,953 ms | 7.5 ms |
+
+1. The S2-15 overhead pass drew only the arrival lighting. The powered Sector B
+   fixtures, alarm and entry light switch on at the panel and need their own
+   light passes.
+2. Some variants appear only from route perspectives, not from overhead.
+3. With the powered set warmed, the panel still cost 376 ms. A step-by-step
+   split (HUD notice 7 ms, door 8 ms, alarm sound 7 ms, powered fixtures 376 ms)
+   isolated it to **Regina's skinned materials under the newly powered lights**.
+
+`ArcaRenderWarmup` now draws the overhead view, perspective sweeps from probe
+points at eye height with the TPS camera's projection and environment, and
+both again for each alternate render state: powered Sector B, plus the late
+plant and clinic circuits in the full station. Regina and the live predators
+stand in front of each probe and return to their exact transforms. The tree
+stays paused under a "PREPARING STATION" cover, so clocks, timers, predators
+and input do not advance. Sector B uses 8 directions per probe. The 57 wing
+probes use 4, because the 107° horizontal field of view covers the horizon in
+four steps. No asset, light, shadow or material quality was reduced.
+
+| Maintenance leg after the fix | Cover time | Play p99 | Play max | Frames > 16.7 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Mission, warm, run 1 / 2 | 0.65 / 0.70 s | 6.01 / 6.19 ms | 9.63 / 9.42 ms | 0 / 0 |
+| Mission, cold, run 1 / 2 | 11.7 / 2.5 s | 5.57 / 5.93 ms | 8.63 / 93.69 ms | 0 / 1 |
+| Full station, warm, run 1 / 2 | 1.83 / 1.58 s | 3.41 / 3.58 ms | 5.19 / 4.99 ms | 0 / 0 |
+| Full station, cold, run 1 / 2 | 13.3 / 3.6 s | 3.30 / 3.51 ms | 4.24 / 5.17 ms | 0 / 0 |
+
+Before the fix, the warm mission leg had one frame above 16.7 ms (21.7 ms at
+the panel) after a 4-frame cover.
+
+**Residual.** With the driver cache disabled, one intermittent 66–94 ms frame
+remains where the scripted walk snaps the camera at waypoint `(1, −9.5)`. It
+appeared in one of the two cold processes and never in warm runs. A cold
+first launch, after installing or after a driver update, now holds the cover
+for 9–13 s instead of stalling during play.
+
+Regression: `arca/tests/render_warmup_test.gd` (25 checks, in the gate) runs the
+real view sequence headless. It checks the probe constants, the actor list,
+the powered and late-plant restore, the frozen mission clock, the actor
+transforms, the camera, and a pause requested under the cover. Mutations that
+skip the pause or the actor restore fail six checks.
+Raw data: `.artifacts/perf01/` (`cold2-*` baseline, `final2-*` result, `split*` attribution).
