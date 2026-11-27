@@ -26,6 +26,8 @@ Use `arca-godot` for the implementation workflow. This is a corrected adaptation
 
 Inspect surface count, StandardMaterial3D properties, textures, alpha/culling, skeleton bindings and import metadata without resaving the source asset. Headless can check resource values and numeric poses; lighting, skin deformation and contact quality need rendered views. Report renderer/GPU and staged versus human-playtest evidence honestly.
 
+Group visual poses into one capture pass and reuse evidence for unchanged clips and import inputs. If the task changes runtime assets, use the consolidated handoff in `docs/VALIDATION.md`.
+
 ## Regina stop condition
 
 The source has no authored clips. The existing gameplay suite has two documented lateral sole-contact failures. Keep those failures visible; do not loosen tolerances, lower the whole model, add IK, regenerate animation assets, download clips or rewrite a rig as part of a tooling/inspection task. Generated resources must be reproduced through their baker only when that work is explicitly authorized.

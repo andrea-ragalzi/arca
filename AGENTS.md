@@ -7,6 +7,13 @@
 - Call the project and working folder **ARCA**. Use Git commits for history; do not add release numbers to titles, filenames or directories. Preserve technical engine versions and upstream tags.
 - Read `README.md`, `docs/DESIGN.md` and the applicable code before changing behavior. Use `.agents/skills/arca-godot/SKILL.md` for gameplay work.
 
+## Narrative continuity
+
+- Before changing story, dialogue, environments, creatures, missions, cinematics, documents or mechanics, read the relevant [lore records](docs/lore/README.md). Check continuity across timeline, geography, characters, ecology and Third Energy.
+- Use the recorded history, purpose and condition of each location when telling its story through the environment. Treat the lore records as authoritative over agent conversations and generated concepts.
+- Report contradictions and obtain project owner approval before changing affected lore. Log proposals in `docs/lore/OPEN_QUESTIONS.md`. After approval, update `docs/lore/DECISIONS.md`, the records and affected documentation.
+- Cite the applicable lore IDs in implementation reports. Run `python3 scripts/check_lore.py` after lore changes.
+
 ## Protect working code
 
 - Inspect `git status` first. Preserve unrelated and uncommitted work. Do not reset, clean or overwrite it.
@@ -22,15 +29,20 @@
 - Main scene: `arca/mission_room.tscn`; mission script: `arca/mission_room.gd`.
 - The mission inherits the raptor room, which inherits the robot test room. The scripts follow the same inheritance chain. Do not duplicate the base controller to add a feature.
 - Pause, player death, restart and completion must cancel or freeze delayed actions correctly. Interactions must respect distance, line of sight and one action per input press.
-- Run `bash scripts/check.sh` after gameplay changes, or the relevant suite during iteration. Set `GODOT_BIN` if the portable executable is not discovered. Wait for active imports to finish first.
 - Add focused regression checks for meaningful behavior changes; do not write tests solely to mirror cosmetic edits. Fix errors instead of hiding them or relaxing assertions.
-- Headless checks validate logic and physics, not GPU performance or visual quality. State what actually ran and give manual F5 steps for visual checks.
+
+## Verification cadence
+
+- During development, batch related edits and use static checks or targeted suites for the affected behavior. For purely cosmetic edits, review the scene/resource diff and batch rendered checks. Skip unrelated gameplay tests and individual game launches during iteration.
+- Reuse the existing Godot import and build caches and prior evidence whose inputs still match. Repeat an import, full build, benchmark or test only when an input changed, evidence is missing, or a specific failure needs investigation. Wait for active imports to finish. Set `GODOT_BIN` if discovery fails.
+- At the end of implementation, run one consolidated verification on the final runtime inputs. Use the full `bash scripts/check.sh` gate and launch the real game for the changed route. Cover movement, camera, collision, combat, interactions and relevant combinations with existing automation. Compare matched screenshots and the S2-12 release benchmark against a comparable baseline. Reuse already valid results for these checks. Fix regressions and rerun the checks affected by each fix.
+- Follow [the validation procedure](docs/VALIDATION.md#verification-workflow). Record commands, tested state, actual outcomes and any remaining checks. Headless checks establish logic and physics coverage. Rendered evidence and manual F5 steps cover visual and player-facing acceptance.
 
 ## AI agents and parallel worktrees
 
 - Supported agents: **Codex**, **Claude Code** and the built-in **Zed Agent**. All follow this file and the specialized `.agents/skills/`. Claude Code also loads `CLAUDE.md`, which imports this file.
 - Parallel work uses **one Git worktree and one branch per task** under `../ARCA-wt/<id>`, created from `main`. Follow `docs/PARALLEL_DEVELOPMENT.md` and the task brief in `docs/tasks/<ID>.md`. Edit only the files your brief lists. Only the integration task edits `arca/mission_room.tscn`, navigation meshes, the suite list in `scripts/check.sh` or the main scene.
-- Worktrees run headless checks only. Run a first `--headless --editor --import` in each new worktree before testing. Don't open the Godot editor or the Godot MCP from a worktree.
+- Worktrees run headless checks only. Import a new worktree once before focused tests, or use the import included in the full final gate. Keep the Godot editor and MCP on the main checkout.
 - The Godot editor and MCP stay bound to the main checkout; see `docs/AI_ENVIRONMENT.md` for the pinned MCP, profile safety and validation status. Do not upgrade the engine or add an overlapping Godot MCP.
 - MCP connectivity checks are read-only. Verify project identity and bridge connection before acting; scene mutation requires an authorized development task and saved editor work. Use `bash scripts/ai_check.sh [--mcp]` for isolated checks while the editor is open.
 

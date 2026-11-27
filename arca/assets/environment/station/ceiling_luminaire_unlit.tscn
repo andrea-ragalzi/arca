@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/ceiling_luminaire.tscn" id="1"]
+[ext_resource type="Material" path="res://arca/assets/environment/station/ceramic.tres" id="2"]
+
+[node name="StationLuminaireUnlit" instance=ExtResource("1")]
+
+[node name="Diffuser" parent="." index="1"]
+material_override = ExtResource("2")

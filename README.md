@@ -141,6 +141,17 @@ GODOT_BIN="/absolute/path/to/godot" bash scripts/editor.sh
 
 On Wayland desktops the launchers apply two process-local workarounds for Godot 4.5.1 (input method and embedded game window). See [docs/WORKFLOW.md](docs/WORKFLOW.md#x11-startup-on-wayland-desktops).
 
+### Run the VIS-01 laboratory
+
+After the project import, launch the laboratory from the same checkout.
+
+```bash
+bash scripts/sandbox.sh --nvidia
+```
+
+Walk through the service corridor with **W**. Use **F1** for the baseline and
+**F2** for the baked indirect lighting preview. See the [experiment report](VISUAL_TECHNOLOGY_REPORT.md).
+
 ## How to play
 
 ### Mission walkthrough
@@ -212,6 +223,8 @@ ARCA/
 
 ## Quality gate
 
+During development, group related edits and use focused checks. At handoff, collect the [consolidated verification](docs/VALIDATION.md#verification-workflow), including the full automated gate.
+
 ```bash
 bash scripts/check.sh
 ```
@@ -238,7 +251,6 @@ Headless checks verify logic and physics, not visual quality, audio mix or GPU p
 ```bash
 git worktree add -b s1/02-raptor-reactions ../ARCA-wt/s1-02 main
 "$HOME/Applications/Godot_v4.5.1-stable_linux.x86_64" --headless --editor --import --path ../ARCA-wt/s1-02
-(cd ../ARCA-wt/s1-02 && bash scripts/check.sh)
 ```
 
 ## Documentation
@@ -246,6 +258,7 @@ git worktree add -b s1/02-raptor-reactions ../ARCA-wt/s1-02 main
 | Document | Contents |
 | --- | --- |
 | [docs/DESIGN.md](docs/DESIGN.md) | Direction, current playable slice and scope boundaries |
+| [docs/lore/](docs/lore/README.md) | Narrative records, sources, decisions and continuity check |
 | [docs/VALIDATION.md](docs/VALIDATION.md) | Verified behavior, automated coverage and known limits |
 | [docs/PLAYTESTS.md](docs/PLAYTESTS.md) | Feature notes and manual F5/F6 checklists, with accepted results |
 | [docs/REGINA.md](docs/REGINA.md) | Character sources, retargeting, animation bakes and remaining visual limits |

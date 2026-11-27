@@ -220,3 +220,68 @@ Current sprint: [SPRINT_01.md](SPRINT_01.md). Workflow: [docs/PARALLEL_DEVELOPME
 - Branch: `main`
 - Validation: Documentation only. Local links checked; screenshots captured in-engine (X11/Compatibility, RTX 3050 Laptop). No gameplay code changed, gate not re-run. See [DOC-01](docs/tasks/DOC-01.md).
 - Blockers: -
+
+## S2-12: Station task lighting and wet finishes
+
+- Status: Implemented on `main`, release benchmark passed
+- Branch: `main`
+- Validation: Full gate 3160/0 and release route 141/0. Native 1080p warm p99 6.95–7.32 ms. See [S2-12](docs/tasks/S2-12.md).
+- Blockers: Manual review of presentation cadence and tearing at 144 Hz remains open.
+
+## S2-13
+
+- Status: Implemented on main, release performance verified
+- Branch: `main`
+- Validation: Full gate 3235/0. Native 1080p Compatibility office warm p99 6.95–7.47 ms and max 12.57 ms. See [S2-13](docs/tasks/S2-13.md).
+- Blockers: Manual F5 art review, internal-panel presentation and the optional editor lightmap bake remain open.
+
+## EXT-01
+
+- Status: B-03 threshold pilot in review. Consolidated verification workflow documented.
+- Branch: `main`
+- Validation: Full gate 3,235/0, rendered A/B 18/0 per snapshot, release 141/0 and paced 36/0. Warm B-03 p99 6.73–7.00 ms. See [EXT-01](docs/tasks/EXT-01.md).
+- Blockers: F5 art acceptance and internal-panel presentation before rollout. First-process maintenance outlier recorded.
+
+## EXT-02
+
+- Status: Shared B-02 and B-03 interior kit implemented on main and open for manual review.
+- Branch: `main`
+- Validation: Final gate 3,253/0, three visual pairs per area, release route 141/0 and paced 144 Hz route 36/0. See [EXT-02](docs/tasks/EXT-02.md).
+- Blockers: Human art and internal-panel cadence acceptance. Startup stall tracked separately in PERF-01.
+
+## PERF-01
+
+- Status: Open. Isolate the intermittent first-process stall in maintenance.
+- Branch: Pending.
+- Validation: EXT-01 recorded 689.80 ms in T1-maintenance. See [PERF-01](docs/tasks/PERF-01.md).
+- Blockers: Cause unverified. Independent of EXT-02 art production.
+
+## S2-14
+
+- Status: Continuity Station integrated and verified on `s2/integration-station`.
+- Validation: Integrated gate 3,775/0, live route 12/0 at 100 HP, uncapped release 141/0 and paced 36/0. See [S2-14](docs/tasks/S2-14.md) and [the integration record](docs/tasks/S2-INTEGRATION.md).
+- Remaining: Human review of EX-07 direction and display cadence. Fuse-entry measurement tracked in [PERF-01](docs/tasks/PERF-01.md#integration-comparison).
+
+## S2-14-AUDIO
+
+- Status: Troodon cues integrated on `s2/integration-station`.
+- Validation: Eight emitter references match the manifest. Audio assets 269/0, runtime audio 22/0 and checkpoint lifecycle 27/0. See [S2-14-AUDIO](docs/tasks/S2-14-AUDIO.md).
+- Remaining: Human localization and balance in the full TPS mix from both sides of the lift gate.
+
+## LORE-01: Narrative continuity knowledge base
+
+- Status: Integrated on `s2/integration-station`.
+- Validation: Fresh offline check passed for 21 records and 15 sources. See [LORE-01](docs/tasks/LORE-01.md).
+- Remaining: Full narrative treatment and approval of open decisions. See [open questions](docs/lore/OPEN_QUESTIONS.md).
+
+## VIS-01
+
+- Status: Laboratory and first indirect-light experiment integrated on `s2/integration-station`.
+- Validation: Integrated laboratory suite 14/0, rendered W/F1/F2 7/0 and matching regenerated geometry, layout and UVs. See [VIS-01](docs/tasks/VIS-01.md).
+- Remaining: Laboratory art acceptance and remaining techniques. Forest and shore follow laboratory validation.
+
+## S2-INTEGRATION
+
+- Status: Local integration checkpoint on `s2/integration-station`.
+- Validation: Station, EX-07, lore and VIS-01 verification recorded in [S2-INTEGRATION](docs/tasks/S2-INTEGRATION.md).
+- Remaining: Human listening, display cadence and laboratory art acceptance.

@@ -1,5 +1,30 @@
 # Validation
 
+## Verification workflow
+
+### During development
+
+Batch related edits. Start with the diff, resource references and the smallest check that covers the risk. For example, check the generated scene and use `areas_test.gd` for a clearance change. Use `route_test.gd` when navigation, the camera path or interaction approaches can change. For visual-only dressing, inspect the diff and group the visual comparisons into one capture session. Defer unrelated gameplay suites and repeated game launches to final verification.
+
+Reuse the checkout's existing `.godot` cache. Import when the cache is missing or import inputs change. Let the open editor finish importing before starting another importer. Use the cached checkout for focused checks when safe. Use the isolated `bash scripts/ai_check.sh` gate when the live editor prevents safe final validation. Run a release build when its inputs changed or a release artifact is missing.
+
+Reuse earlier results only when their test, fixture, runtime and dependency inputs still match, including uncommitted content and relevant generated resources. For rendered or timed results, also check renderer, hardware, driver, resolution, settings and workload. A docs-only edit after a verified runtime change leaves that runtime evidence valid. Record the existing command, tested state, result and log when carrying it forward. If the dependency impact is uncertain, run the affected check.
+
+### Consolidated final verification
+
+For an implementation, collect the following once against the final runtime inputs. A result already collected on those inputs counts. For a documentation-only task, validate the document changes and record the scope of any reused runtime evidence.
+
+1. Run the complete `bash scripts/check.sh` gate, including import and every registered assertion. Keep the existing thresholds and inspect the logs for script or runtime errors.
+2. Launch the real game through its normal entry point and traverse the changed environments. One rendered run can cover several scenarios.
+3. Exercise movement, camera, collisions, combat and interactions. Check the relevant combinations with existing automation, including lifecycle and integrated routes where applicable. Record the coverage and any checks requiring human F5 acceptance.
+4. Capture the changed area and relevant adjacent views. Compare before and after using the same camera, environment, display settings and state. Use one batch for the relevant poses.
+5. Run the [S2-12 release benchmark](tasks/S2-12.md#test-route-and-capture-poses) and compare the relevant [S2-13 budgets](tasks/S2-13.md#release-route-results) on matching settings. Reuse a valid baseline or release artifact. Keep first-process and warm results separate and retain the paced pass where required.
+6. Correct regressions and rerun the checks whose inputs or dependencies changed. Repeat a broader gate if a shared change invalidates it. State which checks ran, their exit/result, where the evidence lives, and what remains pending.
+
+Headless results cover logic and physics. Live renders, timed release runs and human playtests each provide different evidence. An interrupted or unavailable run remains pending until verified.
+
+## Historical validation records
+
 Validated on 2026-10-17 with **Godot 4.5.1 Standard** on Linux using the Compatibility renderer. Run `bash scripts/check.sh` to reproduce the import and headless suites.
 
 **Integrated gate: green.** The launcher passed 13 checks and the gameplay suites passed all 612 checks. The user accepted vertical aim in F5 on 2026-11-22. The user accepted the combined F5 playtest for lateral movement, economy and endings on 2026-11-24.

@@ -339,9 +339,7 @@ visible = false
 visible = false
 
 [node name="EmergencyLight" parent="."]
-position = Vector3(0, 2.3, 12.4)
-light_energy = 0.45
-omni_range = 4.0
+visible = false
 
 [node name="LightStripL0" parent="."]
 visible = false
@@ -387,9 +385,10 @@ visible = false
 
 [node name="UtilityLight0" parent="."]
 position = Vector3(-7, 2.38, -7)
-omni_range = 8.5
-light_color = Color(1, 0.97, 0.92, 1)
-light_energy = 1.15
+omni_range = 7.7
+light_color = Color(0.82, 0.87, 0.92, 1)
+light_energy = 0.55
+shadow_enabled = false
 
 [node name="UtilityLight1" parent="."]
 position = Vector3(7, 2.38, 5)

@@ -1,0 +1,119 @@
+CAP-001:
+  status: capcom
+  topic: timeline
+  statement: Regina is sent to retrieve Dr. Kirk after he resumes Third Energy research at a military facility in Borginia.
+  sources: [SRC-CAPCOM-DC1]
+CAP-002:
+  status: capcom
+  topic: third_energy
+  statement: Kirk explains that an uncontrolled Third Energy reaction can exchange a pocket of space with one from another time.
+  sources: [SRC-DC1-LAB, SRC-DC1-SCRIPT]
+CAP-003:
+  status: capcom
+  topic: timeline
+  statement: A year after the Kirk retrieval operation, government Third Energy research leads to the Edward City reactor disaster. A rescue team uses an experimental Time Gate to recover personnel and research.
+  sources: [SRC-CAPCOM-DC2]
+CAP-004:
+  status: capcom
+  topic: ecology
+  statement: The Noah's Ark Plan transferred prehistoric life to a habitat about three million years in the future. The return failure stranded the team there.
+  sources: [SRC-DC2-MEMO, SRC-DC2-SCRIPT, SRC-DC2-CAPTURE]
+CAP-005:
+  status: capcom
+  topic: characters
+  statement: The older Dylan's recording identifies Paula as his daughter. The recording gives August 10, 2055 as the date the plan succeeded, distinct from the destination era.
+  sources: [SRC-DC2-SCRIPT, SRC-DC2-CAPTURE]
+CAP-006:
+  status: capcom
+  topic: timeline
+  statement: At the facility's evacuation, Paula is trapped and Dylan stays with her. Regina leaves with the Third Energy data and intends to return for them.
+  sources: [SRC-DC2-SCRIPT, SRC-DC2-CAPTURE]
+CAP-007:
+  status: capcom
+  topic: characters
+  statement: Older Dylan used life-support chambers to protect Paula and other children in the Habitat Support Facility and asked his younger self to take them back.
+  sources: [SRC-DC2-MEMO, SRC-DC2-SCRIPT, SRC-DC2-CAPTURE]
+  related: [CAP-004, CAP-005]
+CAP-008:
+  status: capcom
+  topic: third_energy
+  statement: Older Dylan describes the unfinished gate at the Habitat Support Facility as usable once for the return. This constraint applies to the gate in that scene.
+  sources: [SRC-DC2-SCRIPT, SRC-DC2-CAPTURE]
+  related: [CAP-004, CAP-006]
+ARCA-001:
+  status: approved
+  topic: timeline
+  statement: Regina returns nine months after the events of Dino Crisis 2. Dylan and Paula are rescued with Elena Ward's involvement.
+  sources: [SRC-ARCA-BRIEF, SRC-DESIGN]
+  related: [CAP-006]
+ARCA-002:
+  status: approved
+  topic: geography
+  statement: The portal diverts to Continuity Station, another installation beyond Edward City in the same remote future as the Dino Crisis 2 finale.
+  sources: [SRC-ARCA-BRIEF, SRC-S214]
+  related: [CAP-003, CAP-004, ARCA-001]
+ARCA-003:
+  status: approved
+  topic: geography
+  statement: Sector B connects B-01 Maintenance, B-02 Security, the B-03 habitat operations side branch, and the B-04 evacuation lift. Restoring power and retrieving the keycard enable the exit.
+  sources: [SRC-DESIGN, SRC-MISSION, SRC-STATION-MAP]
+ARCA-004:
+  status: approved
+  topic: ecology
+  statement: Sector B has a raptor in the maintenance transfer lock and two from the freight incident. The security and freight raptors take distinct physical routes. Smaller tracks and pried slats suggest Troodon activity in the condensate recess.
+  sources: [SRC-DESIGN, SRC-ENCOUNTERS, SRC-MISSION]
+  related: [ARCA-003]
+PROP-001:
+  status: proposed
+  topic: geography
+  statement: The station occupies a slope overlooking the valley. The map proposes separate pedestrian and freight access, a habitation wing, quarantine and a lower energy plant.
+  sources: [SRC-STATION-MAP]
+  related: [ARCA-002, ARCA-003]
+PROP-002:
+  status: proposed
+  topic: characters
+  statement: The S2-14 packet describes older Dylan relocating some children to the station. The map has Elena tending Paula and Paula recognizing the access cue to a concealed refuge with occupied life-support capsules.
+  sources: [SRC-S214, SRC-STATION-MAP]
+  related: [CAP-005, CAP-007, ARCA-001, ARCA-002]
+PROP-003:
+  status: proposed
+  topic: ecology
+  statement: Troodons use disused service voids with a freight den and security resting pocket. The guide stages local activity along V1 through V3 and later activity outside the independently ventilated ward at V4.
+  sources: [SRC-STATION-MAP, SRC-EARLIER-PLAN]
+  related: [ARCA-004, PROP-001, PROP-002]
+PROP-004:
+  status: proposed
+  topic: third_energy
+  statement: The station supports habitat operations and preserves portal energy. The guide sets apart local Sector B restoration, protected pediatric life support and later portal plant reactivation.
+  sources: [SRC-S214, SRC-STATION-MAP]
+  related: [CAP-002, ARCA-002, ARCA-003, PROP-002]
+Q-001:
+  status: open
+  topic: timeline
+  statement: Whose frame measures the nine months, and how do rescue, portal diversion and the playable power-restoration mission align?
+  sources: [SRC-ARCA-BRIEF, SRC-DESIGN]
+  related: [ARCA-001, ARCA-002, ARCA-003]
+Q-002:
+  status: open
+  topic: characters
+  statement: What is Elena's background and what parts of the pediatric-refuge episode and older Dylan's relocation history are approved? The full narrative treatment is still missing.
+  sources: [SRC-ARCA-BRIEF, SRC-S214, SRC-STATION-MAP]
+  related: [ARCA-001, PROP-002]
+Q-003:
+  status: open
+  topic: geography
+  statement: Which proposed wings, access points and valley landmarks should be fixed, and where are the dam, delta plant and transport center relative to one another?
+  sources: [SRC-STATION-MAP]
+  related: [PROP-001]
+Q-004:
+  status: open
+  topic: third_energy
+  statement: What diverts the rescue portal, how are destinations selected, and which temporal effects and reactivation limits apply in ARCA?
+  sources: [SRC-ARCA-BRIEF, SRC-STATION-MAP]
+  related: [CAP-002, CAP-003, PROP-004]
+Q-005:
+  status: open
+  topic: ecology
+  statement: Which EX-07, V1–V4 and N1/N2 placements and Troodon behaviors should govern future content after comparison with the integration branch?
+  sources: [SRC-STATION-MAP, SRC-EARLIER-PLAN]
+  related: [ARCA-004, PROP-003]

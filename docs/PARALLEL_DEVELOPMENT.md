@@ -32,17 +32,16 @@ Each task has:
 cd /home/andrea/Workspace/ARCA
 git worktree add -b s1/02-raptor-reactions ../ARCA-wt/s1-02 main
 "$HOME/Applications/Godot_v4.5.1-stable_linux.x86_64" --headless --editor --import --path ../ARCA-wt/s1-02
-(cd ../ARCA-wt/s1-02 && bash scripts/check.sh)
 ```
 
-- Every worktree needs its own first import: `.godot/` is ignored and not shared.
+- Every worktree needs its own first import. The full gate includes that import if it is the first command you run. Reuse the worktree's ignored `.godot/` cache for subsequent checks.
 - `scripts/check.sh` uses ripgrep when installed and POSIX `grep` otherwise, so a fresh worktree needs no extra tools.
 - Ignored inputs in the main checkout are **not** copied. Pass them by absolute path when a brief requires them, for example `/home/andrea/Workspace/ARCA/.artifacts/regina-locomotion/`.
 
 ## Rules inside a worktree
 
 1. Work only on the files your brief lists. If you need another file, record why in your `TASK.md` section and keep the edit minimal and function-scoped.
-2. **Headless only.** Don't open the Godot editor or connect the Godot MCP from a worktree; both are bound to the main checkout. Use `bash scripts/check.sh` or the individual suites.
+2. **Headless only.** Keep the editor, MCP and rendered acceptance on the main checkout. Use focused suites while iterating and reserve the full gate for final integration. Follow [the validation workflow](VALIDATION.md#verification-workflow).
 3. Only the integration task edits these shared files:
    - `arca/mission_room.tscn`;
    - `arca/mission_navigation.tres` / `arca/raptor_navigation.tres`;

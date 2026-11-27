@@ -6,6 +6,8 @@ ARCA is a fan follow-up concept to Dino Crisis 2. The broader setting is a conti
 
 Use Godot 4 with GDScript, readable simplified 3D art, a cold industrial palette, and short loops that combine environmental tasks with predator pressure. Preserve the tested third-person controls until a deliberate camera experiment is requested.
 
+See [the narrative continuity records](lore/README.md) for source-backed story, setting and environmental decisions.
+
 ## Current playable slice
 
 The demo starts in the maintenance room with a partitioned service corridor and a screened fuse alcove. Power consumes the fuse and opens the door to the security corridor independently of the ambush. A 1.4-second warning precedes a one-second hatch opening. The dormant predator then walks toward `HatchClearance` at 1.6 units per second before entering alert and chase. Beyond the powered door, the security corridor leads through a raptor alcove to the control office. The office keycard opens the far lift gate. A final predator waits in the lift hall. Reaching the cabin completes the mission without requiring a kill.

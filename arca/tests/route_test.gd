@@ -24,7 +24,7 @@ func run() -> void:
 			and final_raptor.state == ArcaRaptor.State.WAIT,
 			"The final raptor starts physically in the freight gallery beyond the breach")
 		await navigation_checks()
-		await camera_clearance_checks()
+		await camera_clearance_checks(office)
 		await walk_route(office)
 		await chase_checks()
 		await freight_discovery_check()
@@ -40,7 +40,7 @@ func run() -> void:
 
 ## The TPS spring arm keeps the camera near plane out of the lowered soffits,
 ## the walls beside a doorway and the floor at both pitch limits.
-func camera_clearance_checks() -> void:
+func camera_clearance_checks(office: Node3D) -> void:
 	room.stop_all_predators()
 	var input: Node = room.player.player_input
 	var camera: Camera3D = input.camera_camera
@@ -57,10 +57,11 @@ func camera_clearance_checks() -> void:
 	input.camera_animation.play("far")
 	input.camera_animation.seek(input.camera_animation.current_animation_length, true)
 	var spawn: Vector3 = room.player.position
-	# Corridor (2.50 m soffit) just past the entry door head, under the crate-bay
-	# soffit step, and the maintenance power panel (2.65 m soffit).
+	# Probe the corridor head and crate-bay step, the maintenance panel,
+	# and the office bore and exposed plenum.
 	for spot: Vector3 in [Vector3(0, 0.05, CORRIDOR_Z + 1.4), Vector3(0, 0.05, CORRIDOR_Z + 16.2),
-			Vector3(-8.8, 0.05, 5.1)]:
+			Vector3(-8.8, 0.05, 5.1), office.to_global(Vector3(0, 0.05, 1.2)),
+			office.to_global(Vector3(0.59, 0.05, 7.89))]:
 		await move_player(spot)
 		for pitch: float in [0.0, -1.2, 0.9]:
 			input.camera_rot.rotation.x = pitch
