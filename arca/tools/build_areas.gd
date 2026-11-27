@@ -19,6 +19,10 @@ const OFFICE: String = "res://arca/assets/environment/office/"
 const STATION: String = "res://arca/assets/environment/station/"
 const INTERIOR: String = STATION + "interior/"
 const SYSTEMS: String = STATION + "systems/"
+const FITTINGS: String = STATION + "fittings/"
+## Cable tray underside under a 2.65 m soffit; brackets end at 2.30 m, the
+## overhead clearance kept over the main path.
+const TRAY_HEIGHT: float = 2.52
 const ROOM_CEILING: float = 2.65
 const CORRIDOR_CEILING: float = 2.50
 const RAISED_CEILING: float = 3.10
@@ -52,7 +56,7 @@ func run() -> void:
 			["oxidized_steel", "oxidation"], ["emergency_red", "emergency_alarm"],
 			["mineral_liner", "clinical_wall"], ["wash_band", "wash_band"], ["ceramic", "ceramic"],
 			["third_energy", "third_energy"], ["ceiling_panel", "ceiling_panel"],
-			["light_emissive", "lamp_diffuser"]]:
+			["light_emissive", "lamp_diffuser"], ["ceiling_soffit", "ceiling_soffit"], ["ceiling_pan", "ceiling_pan"]]:
 		materials[pair[0]] = load(STATION + pair[1] + ".tres")
 	for name: String in ["dark_glass", "indicator"]:
 		materials[name] = load(KIT + name + ".tres")
@@ -71,6 +75,11 @@ func run() -> void:
 	materials["inspection_glass"].transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	materials["paper"] = shell_material(Color(0.68, 0.61, 0.44), 0.0, 0.92)
 	materials["timber"] = shell_material(Color(0.36, 0.25, 0.15), 0.0, 0.9)
+	materials["tyre"] = shell_material(Color(0.13, 0.135, 0.135), 0.0, 0.55)
+	materials["egress"] = shell_material(Color(0.05, 0.42, 0.18), 0.0, 0.4)
+	materials["egress"].emission_enabled = true
+	materials["egress"].emission = Color(0.1, 0.85, 0.35)
+	materials["egress"].emission_energy_multiplier = 1.4
 	track_mesh = floor_mark(PackedVector2Array([
 		Vector2(-0.027, -0.17), Vector2(0.026, -0.15), Vector2(0.041, -0.066),
 		Vector2(0.127, -0.09), Vector2(0.092, -0.015), Vector2(0.048, 0.016),
@@ -281,6 +290,7 @@ func lamp(parent: Node3D, node_name: String, position: Vector3, color: Color, en
 	light.omni_range = light_range
 	light.omni_attenuation = 1.4
 	light.shadow_enabled = shadow
+	fade_shadow(light)
 	parent.add_child(light)
 
 
@@ -296,7 +306,20 @@ func work_light(parent: Node3D, node_name: String, fixture: Vector3, target: Vec
 	light.spot_angle = angle
 	light.spot_angle_attenuation = 0.7
 	light.shadow_enabled = shadows
+	fade_shadow(light)
 	parent.add_child(light)
+
+
+## Shadowed lights stop rendering their shadow maps beyond ~12 m of the camera.
+## Omni shadows cost six faces per frame even when the light is behind walls
+## but inside the view frustum (release route: threshold p99 9.0 ms with them).
+func fade_shadow(light: Light3D) -> void:
+	if not light.shadow_enabled:
+		return
+	light.distance_fade_enabled = true
+	light.distance_fade_begin = 18.0
+	light.distance_fade_shadow = 9.0
+	light.distance_fade_length = 3.0
 
 
 func sign_label(parent: Node3D, node_name: String, text: String, position: Vector3, yaw_degrees: float, color: Color) -> Label3D:
@@ -359,10 +382,10 @@ func build_security_corridor() -> Node3D:
 	wall_x(shell, "RecessNear", 8.0 - WALL * 0.5, -5.5, -2.0)
 	wall_x(shell, "RecessFar", 14.0 + WALL * 0.5, -5.5, -2.0)
 	wall_z(shell, "WallRight", 2.25, 0.0, 30.5)
-	ceiling(shell, "MainCeiling", Rect2(-2.5, 0, 5, CRATE_BAY.x), CORRIDOR_CEILING)
-	ceiling(shell, "CrateBayCeiling", Rect2(-2.5, CRATE_BAY.x, 5, CRATE_BAY.y - CRATE_BAY.x), RAISED_CEILING)
-	ceiling(shell, "FarCeiling", Rect2(-2.5, CRATE_BAY.y, 5, 30.5 - CRATE_BAY.y), CORRIDOR_CEILING)
-	ceiling(shell, "RecessCeiling", Rect2(-5.5, 8, 3, 6), CORRIDOR_CEILING)
+	ceiling(shell, "MainCeiling", Rect2(-2.5, 0, 5, CRATE_BAY.x), CORRIDOR_CEILING, "ceiling_pan")
+	ceiling(shell, "CrateBayCeiling", Rect2(-2.5, CRATE_BAY.x, 5, CRATE_BAY.y - CRATE_BAY.x), RAISED_CEILING, "ceiling_soffit", "x")
+	ceiling(shell, "FarCeiling", Rect2(-2.5, CRATE_BAY.y, 5, 30.5 - CRATE_BAY.y), CORRIDOR_CEILING, "ceiling_pan")
+	ceiling(shell, "RecessCeiling", Rect2(-5.5, 8, 3, 6), CORRIDOR_CEILING, "ceiling_pan")
 	for z: float in [CRATE_BAY.x, CRATE_BAY.y]:
 		soffit_step(shell, "SoffitStep%d" % roundi(z * 10), Vector3(0, 0, z), 4.0, false,
 			CORRIDOR_CEILING, RAISED_CEILING)
@@ -436,7 +459,7 @@ func build_control_office() -> Node3D:
 	wall_z(shell, "WallRight", 6.25, 0.0, 10.5)
 	wall_x(shell, "WallBack", 10.25, -6.5, 6.5)
 	doorway_x(shell, "WallFront", 0.25, -6.5, 6.5, 0.0)
-	ceiling(shell, "OfficeCeiling", Rect2(-6.5, 0, 13, 10.5), ROOM_CEILING)
+	ceiling(shell, "OfficeCeiling", Rect2(-6.5, 0, 13, 10.5), ROOM_CEILING, "ceiling_panel")
 	office_architecture(shell)
 	for point: Vector3 in [Vector3(-6.0, 0, 0.5), Vector3(6.0, 0, 0.5), Vector3(-6.0, 0, 10.0), Vector3(6.0, 0, 10.0)]:
 		corner(shell, "Cove_%d_%d" % [roundi(point.x), roundi(point.z)], point, false)
@@ -501,9 +524,9 @@ func build_exit_lift() -> Node3D:
 	wall_z(shell, "LiftLeft", -2.25, 14.5, 18.0)
 	wall_z(shell, "LiftRight", 2.25, 14.5, 18.0)
 	wall_x(shell, "LiftBack", 17.75, -2.5, 2.5)
-	ceiling(shell, "HallCeiling", Rect2(-7.5, 0, 15, 14.5), ROOM_CEILING)
-	ceiling(shell, "CabinCeiling", Rect2(-2.5, 14.5, 5, 3.5), ROOM_CEILING)
-	ceiling(shell, "FreightCeiling", Rect2(-13, 9.5, 5.5, 5), ROOM_CEILING)
+	ceiling(shell, "HallCeiling", Rect2(-7.5, 0, 15, 14.5), ROOM_CEILING, "ceiling_soffit", "x")
+	ceiling(shell, "CabinCeiling", Rect2(-2.5, 14.5, 5, 3.5), ROOM_CEILING, "ceiling_pan")
+	ceiling(shell, "FreightCeiling", Rect2(-13, 9.5, 5.5, 5), ROOM_CEILING, "ceiling_soffit", "z")
 	for point: Vector3 in [Vector3(-7.0, 0, 0.5), Vector3(7.0, 0, 0.5), Vector3(-7.0, 0, 14.0),
 			Vector3(7.0, 0, 14.0), Vector3(-2.0, 0, 17.5), Vector3(2.0, 0, 17.5),
 			Vector3(-12.5, 0, 10.0), Vector3(-12.5, 0, 14.0)]:
@@ -536,6 +559,7 @@ func build_exit_lift() -> Node3D:
 	lift_transport_systems(dressing)
 	lift_interrupted_load(root, dressing)
 	freight_extract(root)
+	freight_handling(dressing)
 	var markers := group(root, "Markers")
 	marker(markers, "Lift_Panel", Vector3(3.6, 0.0, 13.2), 180.0)
 	marker(markers, "Door_Lift", Vector3(0.0, 0.0, 13.75))
@@ -660,11 +684,11 @@ func maintenance_shell(root: Node3D) -> void:
 	solid(shell, "HatchRoof", Vector3(3.0, 0.3, 4.2), Vector3(3.9, ROOM_CEILING + 0.15, 8.55), "")
 	var header := solid(shell, "HatchHeader", Vector3(0.2, 0.4, 4.2), Vector3(1.95, 2.45, 8.55), "frame")
 	visual(header, "HazardEdge", Vector3(0.21, 0.06, 4.2), Vector3(0, -0.17, 0), "hazard_trim")
-	ceiling(shell, "MaintenanceCeiling", Rect2(-11, -9.6, 22, 23.8), ROOM_CEILING)
-	ceiling(shell, "MaintenanceCeilingWest", Rect2(-11, -14, 4.4, 4.4), ROOM_CEILING)
-	ceiling(shell, "MaintenanceCeilingEast", Rect2(-0.4, -14, 11.4, 4.4), ROOM_CEILING)
+	ceiling(shell, "MaintenanceCeiling", Rect2(-11, -9.6, 22, 23.8), ROOM_CEILING, "ceiling_soffit", "x")
+	ceiling(shell, "MaintenanceCeilingWest", Rect2(-11, -14, 4.4, 4.4), ROOM_CEILING, "ceiling_soffit", "x")
+	ceiling(shell, "MaintenanceCeilingEast", Rect2(-0.4, -14, 11.4, 4.4), ROOM_CEILING, "ceiling_soffit", "x")
 	# Raised over the diagnostic table so the authored table leap stays clear.
-	ceiling(shell, "WorkstationBayCeiling", Rect2(-6.6, -14, 6.2, 4.4), RAISED_CEILING)
+	ceiling(shell, "WorkstationBayCeiling", Rect2(-6.6, -14, 6.2, 4.4), RAISED_CEILING, "ceiling_soffit", "x")
 	soffit_step(shell, "BayStepNorth", Vector3(-3.5, 0, -9.6), 6.2, false, ROOM_CEILING, RAISED_CEILING)
 	soffit_step(shell, "BayStepWest", Vector3(-6.6, 0, -11.8), 4.4, true, ROOM_CEILING, RAISED_CEILING)
 	soffit_step(shell, "BayStepEast", Vector3(-0.4, 0, -11.8), 4.4, true, ROOM_CEILING, RAISED_CEILING)
@@ -729,6 +753,8 @@ func build_maintenance_dressing() -> Node3D:
 	visual(station, "InsulatedCase", Vector3(0.53, 0.19, 0.32), Vector3(4.59, 1.906, 1.22), "gasket")
 	visual(station, "CaseLatch", Vector3(0.075, 0.055, 0.03), Vector3(4.59, 1.903, 1.048), "pipe")
 	add_maintenance_workstation(root)
+	fuse_service_corridor(root)
+	maintenance_perimeter(root)
 	var evidence := group(root, "TransferLockEvidence")
 	for index: int in 4:
 		var point := Vector3(1.842, 2.58 - index * 0.085, 7.1 + index * 0.115)
@@ -750,10 +776,16 @@ func build_maintenance_dressing() -> Node3D:
 	luminaire(fixtures, pump_fixture, 90.0)
 	work_light(fixtures, "PumpInspection", pump_fixture, Vector3(-9.9, 0.6, -4.65),
 		Color(1.0, 0.83, 0.60), 2.90, 6.0, 58.0, true)
+	# The airlock fixture is on the Sector B circuit: dark until the fuse is in.
 	var airlock_fixture := Vector3(0, ROOM_CEILING, 12.35)
-	luminaire(fixtures, airlock_fixture, 0.0)
-	work_light(fixtures, "AirlockWash", airlock_fixture, Vector3(0, 0.0, 13.55),
+	var powered := group(fixtures, "AirlockPowered")
+	powered.add_to_group(&"arca_sector_b_powered", true)
+	luminaire(powered, airlock_fixture, 0.0)
+	work_light(powered, "AirlockWash", airlock_fixture, Vector3(0, 0.0, 13.55),
 		Color(1.0, 0.89, 0.69), 2.45, 5.4, 62.0)
+	var standby := group(fixtures, "AirlockStandby")
+	standby.add_to_group(&"arca_sector_b_standby", true)
+	luminaire(standby, airlock_fixture, 0.0, false)
 	return root
 
 
@@ -839,7 +871,8 @@ func fit_security_interior(parent: Node3D) -> void:
 	for z: float in [2.05, 7.65, 14.65, 24.55, 28.2]:
 		interior_model(fit, "ServicePortal", "service_portal", Vector3(0, 0, z))
 	for z: float in [3.95, 7.05, 15.55, 24.05, 27.65]:
-		interior_model(fit, "DuctBridge", "duct_bridge", Vector3(0, CORRIDOR_CEILING, z)).scale.x = 2.0
+		# A shallow cross-section keeps the shoulder camera below the bridge.
+		interior_model(fit, "DuctBridge", "duct_bridge", Vector3(0, CORRIDOR_CEILING, z)).scale = Vector3(2.0, 0.30, 1.0)
 	for z: float in [3.4, 5.4, 9.05, 11.05, 13.05, 17.65, 23.1, 27.2]:
 		interior_model(fit, "EastCassette", "wall_cassette", Vector3(1.96, 0, z), -90.0)
 	for z: float in [4.5, 15.2, 25.8]:
@@ -983,7 +1016,11 @@ func dress_freight(parent: Node3D) -> void:
 ## plane so a future navigation bake cannot mistake the roof for a walking
 ## floor. The panel material is world triplanar, so the 0.60 m grid keeps one
 ## phase and orientation across every connected space.
-func ceiling(parent: Node3D, node_name: String, footprint: Rect2, height: float) -> void:
+## Soffit finishes follow the room's function: painted concrete with shallow
+## steel ribs in plant and freight rooms, steel pans in corridors and the cabin,
+## and the acoustic grid only in the habitat office.
+func ceiling(parent: Node3D, node_name: String, footprint: Rect2, height: float,
+		finish: String = "ceiling_soffit", rib_axis: String = "") -> void:
 	var body := StaticBody3D.new()
 	body.name = node_name
 	body.collision_mask = 0
@@ -1001,8 +1038,22 @@ func ceiling(parent: Node3D, node_name: String, footprint: Rect2, height: float)
 	body.add_child(collider)
 	parent.add_child(body)
 	var panels := visual(body, "Visual", Vector3(footprint.size.x, 0.04, footprint.size.y),
-		Vector3.UP * 0.02, "ceiling_panel")
+		Vector3.UP * 0.02, finish)
 	panels.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if rib_axis.is_empty():
+		return
+	# Shallow downstand ribs on a 2.0 m grid, 0.09 m deep so the TPS camera
+	# keeps its clearance below the 2.65 m soffit.
+	var along_x := rib_axis == "x"
+	var span := footprint.size.y if along_x else footprint.size.x
+	var length := footprint.size.x if along_x else footprint.size.y
+	var count := floori(span / BAY)
+	for index: int in range(1, count + 1):
+		var offset := -span * 0.5 + (span - (count - 1) * BAY) * 0.5 + (index - 1) * BAY
+		var size := Vector3(length, 0.09, 0.16) if along_x else Vector3(0.16, 0.09, length)
+		var center := Vector3(0, -0.045, offset) if along_x else Vector3(offset, -0.045, 0)
+		var rib := visual(body, "Rib%d" % index, size, center, "steel")
+		rib.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Vertical closure between two soffit heights, with collision so the camera
@@ -1490,16 +1541,16 @@ func maintenance_pump_service(parent: Node3D) -> void:
 func security_gate_reader(parent: Node3D) -> void:
 	# On the east wall beside the gate leaf, below the B-04 sign.
 	var reader := group(parent, "LiftGateReader")
-	visual(reader, "Head", Vector3(3.92, 0.11, 0.48), Vector3(0, 2.445, 29.65), "steel")
-	for x: float in [-1.70, 1.70]:
-		visual(reader, "Upright", Vector3(0.22, 2.4, 0.38), Vector3(x, 1.2, 29.67), "steel")
-		visual(reader, "RubPlate", Vector3(0.16, 0.46, 0.018), Vector3(x, 0.58, 29.473), "bare_steel")
+	visual(reader, "Head", Vector3(3.92, 0.11, 0.28), Vector3(0, 2.445, 30.1), "steel")
+	for x: float in [-1.78, 1.78]:
+		visual(reader, "Upright", Vector3(0.22, 2.4, 0.26), Vector3(x, 1.2, 30.1), "steel")
+		visual(reader, "RubPlate", Vector3(0.16, 0.46, 0.018), Vector3(x, 0.58, 29.960), "bare_steel")
 	visual(reader, "Conduit", Vector3(0.075, 0.82, 0.065), Vector3(1.95, 1.81, 29.35), "steel")
-	visual(reader, "ConduitBend", Vector3(0.22, 0.075, 0.065), Vector3(1.84, 2.22, 29.35), "steel")
-	visual(reader, "Junction", Vector3(0.12, 0.14, 0.15), Vector3(1.75, 2.22, 29.37), "frame")
-	visual(reader, "StateRecess", Vector3(1.10, 0.084, 0.023), Vector3(0, 2.442, 29.396), "gasket")
-	visual(reader, "LockedBar", Vector3(0.94, 0.034, 0.013), Vector3(0, 2.442, 29.378), "red_status")
-	visual(reader, "ClearedBar", Vector3(0.94, 0.034, 0.013), Vector3(0, 2.442, 29.376), "indicator").hide()
+	visual(reader, "ConduitBend", Vector3(0.052, 0.075, 0.22), Vector3(1.955, 2.22, 29.45), "steel")
+	visual(reader, "Junction", Vector3(0.058, 0.14, 0.15), Vector3(1.959, 2.22, 29.57), "frame")
+	visual(reader, "StateRecess", Vector3(1.10, 0.084, 0.023), Vector3(0, 2.442, 29.947), "gasket")
+	visual(reader, "LockedBar", Vector3(0.94, 0.034, 0.013), Vector3(0, 2.442, 29.929), "red_status")
+	visual(reader, "ClearedBar", Vector3(0.94, 0.034, 0.013), Vector3(0, 2.442, 29.927), "indicator").hide()
 	system_model(reader, "Terminal", "badge_terminal", Vector3(1.995, 0, 29.35), -90.0)
 	system_screen(reader, "ReaderScreen", Vector3(1.838, 1.38, 29.35), Vector2(0.15, 0.085), 0.0, 0.6,
 		Color(0.85, 0.32, 0.25)).rotation.y = -PI * 0.5
@@ -1643,9 +1694,10 @@ func security_checkpoint(parent: Node3D) -> void:
 		visual(desk, "WestUpperEnamel%d" % roundi(z * 10), Vector3(0.018, 0.41, 1.73),
 			Vector3(-1.974, 1.947, z), "corridor_enamel")
 	# Surveillance still watches the waiting line and the gate; the tally lamps stay lit.
-	for cam: Array in [[Vector3(-1.80, 2.32, 22.2), 55.0], [Vector3(1.80, 2.32, 28.9), -135.0]]:
+	for cam: Array in [[Vector3(-1.98, 2.45, 22.2), 55.0], [Vector3(1.98, 2.45, 28.9), -135.0]]:
 		var camera := group(desk, "SecurityCamera%d" % roundi(cam[0].z))
 		camera.position = cam[0]
+		camera.scale = Vector3.ONE * 0.35
 		camera.rotation.y = deg_to_rad(cam[1])
 		visual(camera, "WallArm", Vector3(0.05, 0.05, 0.22), Vector3(0, 0, 0.11), "pipe")
 		var body := visual(camera, "Housing", Vector3(0.14, 0.13, 0.32), Vector3(0, -0.05, 0.30), "frame")
@@ -1829,19 +1881,19 @@ func extract_cue(parent: Node3D, point: Vector3, file: String, volume_db: float 
 func maintenance_extract(root: Node3D) -> void:
 	var chase := group(root, "ExtractChase")
 	extract_run(chase, PackedVector3Array([
-		Vector3(-9.40, 2.37, -7.1), Vector3(-9.40, 2.37, -2.75),
+		Vector3(-9.40, 2.55, -7.1), Vector3(-9.40, 2.55, -2.75),
 		Vector3(-9.40, 2.85, -0.95), Vector3(-9.40, 2.90, 10.8),
 		Vector3(-8.70, 2.90, 11.50), Vector3(-1.50, 2.90, 11.50),
 		Vector3(-0.80, 2.90, 12.20), Vector3(-0.80, 2.90, 14.4),
 	]))
-	var v1 := extract_grille(chase, "V1", Vector3(-8.85, 2.25, -3.28), 90, true)
+	var v1 := extract_grille(chase, "V1", Vector3(-8.85, 2.43, -3.28), 90, true)
 	var loose_edge := visual(v1, "LooseEdge", Vector3(0.52, 0.055, 0.035),
 		Vector3(-0.20, -0.32, 0.14), "bare_steel")
 	loose_edge.rotation.z = -0.13
 	station_sign(chase, "Handoff", "EX-07 / TO SECURITY",
-		Vector3(-8.77, 2.31, -2.08), 90, 1.43, 0.18)
+		Vector3(-8.77, 2.43, -2.08), 90, 1.43, 0.18)
 	var cues := group(chase, "Cues")
-	extract_cue(cues, Vector3(-8.85, 2.25, -3.28), "claw_scrape", -7.0)
+	extract_cue(cues, Vector3(-8.85, 2.43, -3.28), "claw_scrape", -7.0)
 	extract_cue(cues, Vector3(-8.85, 2.48, -1.07), "duct_flex", -9.0)
 	extract_cue(cues, Vector3(-8.85, 2.57, 1.55), "duct_crawl", -7.0)
 	var riser := group(root, "PumpReturn")
@@ -1859,29 +1911,43 @@ func maintenance_extract(root: Node3D) -> void:
 
 func security_extract(root: Node3D) -> void:
 	var chase := group(root, "ExtractChase")
+	# The trunk stays behind the 2.50 m soffit (casing underside 2.55 m) so the
+	# TPS camera never meets it. Only the N2 pocket, the V2 riser and its wall
+	# collar break through, each tight to a wall.
 	extract_run(chase, PackedVector3Array([
 		Vector3(-0.80, 2.90, -0.2), Vector3(-0.80, 2.90, 0.6),
-		Vector3(-1.40, 2.84, 1.30), Vector3(-1.40, 2.28, 2.65),
-		Vector3(-1.40, 2.28, 6.45), Vector3(-1.40, 2.88, 7.80),
-		Vector3(-1.40, 2.88, 9.0), Vector3(-2.10, 2.88, 9.70),
-		Vector3(-4.40, 2.88, 9.70), Vector3(-4.40, 2.88, 12.32),
-		Vector3(-4.40, 2.34, 13.15),
-		Vector3(-4.40, 2.34, 13.55),
+		Vector3(-1.40, 2.90, 1.30), Vector3(-1.40, 2.90, 9.0),
+		Vector3(-2.10, 2.90, 9.70), Vector3(-4.40, 2.90, 9.70),
+		Vector3(-4.40, 2.90, 12.32), Vector3(-4.40, 2.55, 13.15),
+		Vector3(-4.40, 2.55, 13.55),
 	]))
-	extract_grille(chase, "N2", Vector3(-3.86, 2.21, 13.35), 90, true)
+	extract_grille(chase, "N2", Vector3(-3.86, 2.48, 13.35), 90, true)
 	extract_run(chase, PackedVector3Array([
-		Vector3(-1.40, 2.88, 9.0), Vector3(-1.66, 2.88, 26.3),
-		Vector3(-1.66, 2.32, 27.9), Vector3(-1.66, 2.32, 29.0),
+		Vector3(-1.40, 2.90, 9.0), Vector3(-1.66, 2.90, 26.3),
+		Vector3(-1.66, 2.90, 29.0),
 		Vector3(-1.40, 2.90, 30.1), Vector3(-1.40, 2.90, 30.9),
 	]))
-	extract_grille(chase, "V2", Vector3(-1.112, 2.13, 28.24), 90)
-	station_sign(chase, "ToFreight", "EX-07", Vector3(-1.66, 2.20, 27.03), 180, 0.72, 0.15)
-	var entry := sign_label(chase, "ReturnFromMaintenance", "EX-07 / MAINTENANCE",
-		Vector3(-0.855, 2.17, 4.5), 90, SIGN_TEXT)
-	entry.pixel_size = 0.0034
+	# V2: a wall collar at reach height, fed by a flush riser out of the soffit.
+	var riser := group(chase, "V2Riser")
+	visual(riser, "Casing", Vector3(0.07, 0.46, 0.86), Vector3(-1.987, 2.30, 28.24), "service_blue")
+	visual(riser, "SoffitCollar", Vector3(0.08, 0.05, 0.94), Vector3(-1.987, 2.475, 28.24), "steel")
+	visual(riser, "Joint", Vector3(0.08, 0.06, 0.92), Vector3(-1.987, 2.10, 28.24), "steel")
+	extract_grille(chase, "V2", Vector3(-1.93, 1.62, 28.24), 90)
+	station_sign(chase, "ToFreight", "EX-07", Vector3(-1.947, 2.30, 28.24), 90, 0.62, 0.15)
+	# The concealed trunk stays readable: inspection pans along its line and
+	# wall codes pointing toward the gate and B-04.
+	for z: float in [3.6, 15.0, 25.0]:
+		var pan := group(chase, "InspectionPan%d" % roundi(z * 10))
+		pan.position = Vector3(-1.66, CORRIDOR_CEILING - 0.006, z)
+		visual(pan, "Frame", Vector3(0.96, 0.012, 0.74), Vector3.ZERO, "steel")
+		visual(pan, "Panel", Vector3(0.84, 0.012, 0.62), Vector3.DOWN * 0.003, "service_blue")
+	for z: float in [3.0, 6.6, 15.6, 24.4]:
+		var code := sign_label(chase, "RouteCode%d" % roundi(z * 10), "<  EX-07", Vector3(-1.985, 2.33, z), 90, SIGN_TEXT)
+		code.pixel_size = 0.0028
+		code.outline_size = 0
 	var cues := group(chase, "Cues")
-	extract_cue(cues, Vector3(-1.112, 2.13, 28.24), "duct_crawl", -3.0, 6.0)
-	extract_cue(cues, Vector3(-1.43, 2.53, 31.65), "duct_crawl", -6.0, 8.0)
+	extract_cue(cues, Vector3(-1.80, 1.62, 28.24), "duct_crawl", -3.0, 6.0)
+	extract_cue(cues, Vector3(-1.43, 2.70, 31.65), "duct_crawl", -6.0, 8.0)
 
 
 func freight_extract(root: Node3D) -> void:
@@ -1929,3 +1995,168 @@ func freight_roost(chase: Node3D) -> void:
 			Vector3(-0.42 + (index % 5) * 0.12, -0.363 + index * 0.002, -0.57 - (index % 3) * 0.11),
 			"paper" if index % 3 == 0 else "timber")
 		fiber.rotation.y = 0.7 * index
+
+
+# --- shared service fittings (tools/blender/build_station_fittings.py) ------
+
+func fitting(parent: Node3D, node_name: String, model: String, point: Vector3,
+		yaw_degrees: float = 0.0) -> Node3D:
+	var instance: Node3D = load(FITTINGS + model + ".glb").instantiate()
+	instance.name = node_name
+	instance.position = point
+	instance.rotation.y = deg_to_rad(yaw_degrees)
+	parent.add_child(instance)
+	return instance
+
+
+## Ladder tray bays along a wall. `yaw` points the tray out of the wall; bays are
+## 2.0 m long and the run is centred between `start` and `end`.
+func cable_run(parent: Node3D, node_name: String, start: Vector3, end: Vector3, yaw_degrees: float) -> Node3D:
+	var run_node := group(parent, node_name)
+	var span := end - start
+	var count := maxi(roundi(span.length() / 2.0), 1)
+	for index: int in count:
+		var point := start + span * ((index + 0.5) / count)
+		fitting(run_node, "Bay%d" % index, "cable_tray", point, yaw_degrees)
+	return run_node
+
+
+## Small emissive egress plate; the arrival circuits keep these alive.
+func egress_sign(parent: Node3D, node_name: String, text: String, point: Vector3, yaw_degrees: float) -> void:
+	var plate := group(parent, node_name)
+	plate.position = point
+	plate.rotation.y = deg_to_rad(yaw_degrees)
+	visual(plate, "Housing", Vector3(0.46, 0.17, 0.06), Vector3.ZERO, "frame")
+	visual(plate, "Lens", Vector3(0.42, 0.13, 0.012), Vector3(0, 0, 0.034), "egress")
+	var label := sign_label(plate, "Legend", text, Vector3(0, 0, 0.042), 0, Color(0.92, 1.0, 0.94))
+	label.pixel_size = 0.38 / (text.length() * 24.0)
+	label.outline_size = 0
+
+
+## B-01 service corridor and screened fuse store (x 6.0-10.6, z -5.4-10.8).
+## Electrical services run along the lining wall, water services along the
+## partition, and one board stands open where the sector fuse was pulled.
+func fuse_service_corridor(root: Node3D) -> void:
+	var services := group(root, "FuseServiceCorridor")
+	cable_run(services, "LiningTray", Vector3(10.6, TRAY_HEIGHT, -5.2), Vector3(10.6, TRAY_HEIGHT, 10.6), -90.0)
+	var boards := [[-2.4, "distribution_board", "DB-B1/1  LIGHTING"], [0.6, "distribution_board_open", "DB-B1/2  SECTOR B FEED"],
+		[3.6, "distribution_board", "DB-B1/3  PUMPS"]]
+	for board: Array in boards:
+		var z: float = board[0]
+		fitting(services, "Board%d" % roundi(z * 10), board[1], Vector3(10.6, 0.92, z), -90.0)
+		tubing(services, "BoardFeed%d" % roundi(z * 10), Vector3(10.51, 2.09, z), Vector3(10.51, TRAY_HEIGHT, z), 0.034, "pipe")
+		var tag := sign_label(services, "BoardTag%d" % roundi(z * 10), board[2], Vector3(10.345, 1.92, z), -90, SIGN_TEXT)
+		tag.pixel_size = 0.0019
+		tag.outline_size = 0
+	# The open board is where the sector fuse came from: tool bag, meter and
+	# the removed cover plate are still on the floor below it.
+	visual(services, "ToolBag", Vector3(0.42, 0.24, 0.24), Vector3(10.15, 0.12, 1.45), "gasket").rotation.y = 0.3
+	visual(services, "Multimeter", Vector3(0.09, 0.035, 0.17), Vector3(10.0, 0.018, 0.95), "hazard_trim").rotation.y = -0.7
+	visual(services, "BoardCoverPlate", Vector3(0.70, 0.012, 0.42), Vector3(10.2, 0.006, -0.25), "service_blue").rotation.y = 0.12
+	stain(services, "KneelScuff", Vector3(9.95, 0.011, 0.6), Vector2(0.62, 0.38), "track")
+	# Water services on the partition: supply and return with one isolation valve.
+	for pipe: Array in [["Supply", 2.34, 0.05], ["Return", 2.14, 0.045]]:
+		tubing(services, pipe[0] + "Pipe", Vector3(6.15, pipe[1], -5.2), Vector3(6.15, pipe[1], 5.6), pipe[2], "pipe")
+		for z: float in [-5.2, 5.6]:
+			flange(services, pipe[0] + "Collar%d" % roundi(z * 10), Vector3(6.15, pipe[1], z + (0.03 if z < 0 else -0.03)),
+				Vector3.BACK, pipe[2] + 0.04)
+	for index: int in 6:
+		var z: float = -4.4 + 1.9 * index
+		visual(services, "PipeBracket%d" % index, Vector3(0.2, 0.32, 0.04), Vector3(6.1, 2.24, z), "steel")
+	fitting(services, "IsolationValve", "gate_valve", Vector3(6.15, 2.14, 2.2), 90.0)
+	fitting(services, "FirePoint", "fire_point", Vector3(6.0, 0.95, -3.0), 90.0)
+	var fire := sign_label(services, "FirePointTag", "FIRE POINT  B1-04", Vector3(6.02, 1.95, -3.0), 90, Color(0.95, 0.88, 0.8))
+	fire.pixel_size = 0.0024
+	# Egress and the one diagnostic lamp stay on the arrival circuit.
+	egress_sign(services, "EgressToMaintenance", "EXIT  <  B-01", Vector3(10.2, 2.18, -5.13), 0.0)
+	visual(services, "BatteryLamp", Vector3(0.34, 0.11, 0.09), Vector3(10.55, 2.05, 5.0), "frame")
+	visual(services, "BatteryLampLens", Vector3(0.30, 0.06, 0.012), Vector3(10.50, 2.05, 5.0), "light_emissive")
+	# Floor drain on the low side of the corridor with a damp margin.
+	var drain := group(services, "FloorDrain")
+	drain.position = Vector3(8.0, 0.0, 3.4)
+	visual(drain, "Frame", Vector3(0.62, 0.012, 0.62), Vector3(0, 0.006, 0), "bare_steel")
+	for index: int in 5:
+		visual(drain, "Slot%d" % index, Vector3(0.5, 0.004, 0.05), Vector3(0, 0.0125, -0.2 + index * 0.1), "dark_glass")
+	wet_resin(services, "DrainDamp", Vector3(8.0, 0.003, 3.4), Vector2(1.1, 0.8))
+	wall_stain(services, "LiningSplash", Vector3(10.59, 0.28, 3.8), -90, Vector2(0.9, 0.18), "damp")
+	# Screened fuse store: labelled spares rack on the end wall.
+	var store := group(root, "FuseStore")
+	station_sign(store, "StoreSign", "FUSE STORE  /  SECTOR B", Vector3(7.2, 2.05, 6.245), 0, 1.9, 0.22)
+	for x: float in [6.3, 7.9]:
+		visual(store, "RackUpright%d" % roundi(x * 10), Vector3(0.05, 1.9, 0.40), Vector3(x, 0.95, 10.38), "steel")
+	for level: int in 4:
+		var y: float = 0.25 + level * 0.52
+		visual(store, "RackShelf%d" % level, Vector3(1.65, 0.03, 0.40), Vector3(7.1, y, 10.38), "steel")
+		for slot: int in 5:
+			if level == 2 and slot == 1:
+				continue # The empty slot the fuse was taken from.
+			var carton := visual(store, "Carton%d_%d" % [level, slot], Vector3(0.24, 0.18, 0.30),
+				Vector3(6.55 + slot * 0.3, y + 0.105, 10.4), "paper" if slot % 2 == 0 else "service_blue")
+			carton.rotation.y = 0.04 * (slot - 2)
+	var empty := sign_label(store, "EmptySlotTag", "F-125A  0 / 4", Vector3(6.85, 1.33, 10.19), 180, SIGN_TEXT)
+	empty.pixel_size = 0.0018
+	empty.outline_size = 0
+	cable_run(store, "StoreTray", Vector3(6.0, TRAY_HEIGHT, 6.4), Vector3(6.0, TRAY_HEIGHT, 10.4), 90.0)
+
+
+## Paired jack-wheel marks: short dark strips that follow a gentle arc from
+## `start` toward `end`, as left where pallet jacks turn under load.
+func tyre_marks(parent: Node3D, node_name: String, start: Vector3, end: Vector3, bend: float) -> void:
+	var marks := group(parent, node_name)
+	var span := end - start
+	var side := Vector3(-span.z, 0, span.x).normalized()
+	var steps := maxi(roundi(span.length() / 0.6), 2)
+	for index: int in steps:
+		var t0 := float(index) / steps
+		var t1 := float(index + 1) / steps
+		var a := start + span * t0 + side * sin(t0 * PI) * bend
+		var b := start + span * t1 + side * sin(t1 * PI) * bend
+		var direction := b - a
+		for offset: float in [-0.27, 0.27]:
+			var strip := visual(marks, "Strip%d_%d" % [index, roundi(offset * 100)],
+				Vector3(0.032, 0.002, direction.length() + 0.02), (a + b) * 0.5 + side * offset + Vector3.UP * 0.0045, "tyre")
+			strip.rotation.y = atan2(direction.x, direction.z)
+			strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## B-04 material handling: a side loading pocket with a parked flatbed cart,
+## guard rails rubbed bare along trolley travel and wheel marks where jacks
+## turned toward the shaft and the bays.
+func freight_handling(parent: Node3D) -> void:
+	var handling := group(parent, "MaterialHandling")
+	var pocket := group(handling, "SideLoadingPocket")
+	for edge: Array in [[Vector3(1.3, 0.003, 0.06), Vector3(6.6, 0.004, 2.75)],
+			[Vector3(1.3, 0.003, 0.06), Vector3(6.6, 0.004, 4.45)],
+			[Vector3(0.06, 0.003, 1.76), Vector3(5.95, 0.004, 3.6)]]:
+		visual(pocket, "Outline%d" % roundi(edge[1].z * 100), edge[0], edge[1], "hazard_trim")
+	var cart := solid(pocket, "FlatbedCart", Vector3(0.64, 1.0, 1.24), Vector3(6.5, 0.5, 3.6), "")
+	fitting(cart, "Cart", "flatbed_cart", Vector3(0, -0.5, 0), 90.0)
+	visual(cart, "LooseStrap", Vector3(0.04, 0.012, 0.95), Vector3(0.08, -0.262, 0.05), "hazard_trim").rotation.y = 0.18
+	visual(cart, "StrapTail", Vector3(0.04, 0.25, 0.012), Vector3(0.33, -0.39, 0.42), "hazard_trim").rotation.z = 0.3
+	for rail: Array in [["PocketGuard", Vector3(6.9, 0, 3.6)], ["CabinGuard", Vector3(6.9, 0, 13.0)],
+			["ScaleGuard", Vector3(6.9, 0, 6.2)]]:
+		var guard := solid(handling, rail[0], Vector3(0.14, 1.05, 2.0), rail[1] + Vector3.UP * 0.525, "")
+		fitting(guard, "Rail", "guard_rail", Vector3(0, -0.525, 0), -90.0)
+	tyre_marks(handling, "ShaftTurn", Vector3(-1.2, 0, 7.8), Vector3(-4.6, 0, 12.6), 0.9)
+	tyre_marks(handling, "ScaleTurn", Vector3(1.4, 0, 10.6), Vector3(4.6, 0, 8.4), -0.6)
+	tyre_marks(handling, "PocketTurn", Vector3(2.0, 0, 1.6), Vector3(5.8, 0, 3.6), 0.5)
+	cable_run(handling, "EastTray", Vector3(7.0, TRAY_HEIGHT, 0.4), Vector3(7.0, TRAY_HEIGHT, 12.4), -90.0)
+	fitting(handling, "FirePoint", "fire_point", Vector3(7.0, 0.95, 0.9), -90.0)
+	egress_sign(handling, "EgressToLift", "EXIT  >  L1 LIFT", Vector3(3.2, 2.2, 13.96), 180.0)
+
+
+## B-01 perimeter services: trays on the end walls, a fire point and the
+## partition's board, so the room reads as one serviced plant hall.
+func maintenance_perimeter(root: Node3D) -> void:
+	var services := group(root, "PerimeterServices")
+	cable_run(services, "NorthTrayWest", Vector3(-10.6, TRAY_HEIGHT, 10.6), Vector3(-2.0, TRAY_HEIGHT, 10.6), 180.0)
+	cable_run(services, "NorthTrayEast", Vector3(2.0, TRAY_HEIGHT, 10.6), Vector3(5.4, TRAY_HEIGHT, 10.6), 180.0)
+	cable_run(services, "SouthTray", Vector3(0.0, TRAY_HEIGHT, -13.8), Vector3(10.6, TRAY_HEIGHT, -13.8), 0.0)
+	fitting(services, "PartitionBoard", "distribution_board", Vector3(5.6, 0.92, -1.0), -90.0)
+	tubing(services, "PartitionFeed", Vector3(5.51, 2.09, -1.0), Vector3(5.51, ROOM_CEILING, -1.0), 0.034, "pipe")
+	var tag := sign_label(services, "PartitionTag", "DB-B1/4  ISLANDS", Vector3(5.345, 1.92, -1.0), -90, SIGN_TEXT)
+	tag.pixel_size = 0.0019
+	tag.outline_size = 0
+	fitting(services, "FirePoint", "fire_point", Vector3(-6.0, 0.95, 10.6), 180.0)
+	egress_sign(services, "EgressToSecurity", "EXIT  >  B-02", Vector3(-2.3, 2.2, 10.56), 180.0)
+	tyre_marks(services, "TrolleyTurn", Vector3(-6.2, 0, -1.0), Vector3(-1.5, 0, 4.5), 0.8)

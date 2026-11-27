@@ -1,8 +1,19 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ORMMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/panel_blue/albedo.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/panel_blue/normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/panel_blue/orm.png" id="3"]
 
 [resource]
 resource_name = "Industrial Blue"
-albedo_color = Color(0.1882, 0.2745, 0.3255, 1)
-metallic = 0.0
-roughness = 0.62
-
+albedo_color = Color(0.36, 0.46, 0.5, 1)
+albedo_texture = ExtResource("1")
+orm_texture = ExtResource("3")
+metallic = 0.3
+ao_enabled = true
+normal_enabled = true
+normal_scale = 0.55
+normal_texture = ExtResource("2")
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+uv1_triplanar = true
+uv1_world_triplanar = true

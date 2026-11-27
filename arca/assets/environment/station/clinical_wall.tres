@@ -1,12 +1,18 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+[gd_resource type="ORMMaterial3D" load_steps=4 format=3]
 
-[ext_resource type="Texture2D" path="res://arca/assets/environment/station/neutral_grain.tres" id="1_grain"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/office/paint_color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/office/paint_normal.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/office/paint_arm.jpg" id="3"]
 
 [resource]
 resource_name = "Clinical White Wall"
-albedo_color = Color(0.7725, 0.7725, 0.7098, 1)
-albedo_texture = ExtResource("1_grain")
-roughness = 0.78
+albedo_color = Color(0.74, 0.78, 0.77, 1)
+albedo_texture = ExtResource("1")
+orm_texture = ExtResource("3")
+ao_enabled = true
+normal_enabled = true
+normal_scale = 0.24
+normal_texture = ExtResource("2")
 uv1_scale = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
 uv1_world_triplanar = true

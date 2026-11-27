@@ -14,7 +14,7 @@ The introductory paragraph of `02_SPECIFICA_ARTISTICA_STAZIONE.md` describes hab
 
 ## Continuity Station Map and Interior Guide
 
-Filename: `ARCA_Continuity_Station_Map_and_Interior_Guide_EN.pdf`. SHA-256: `78e144d83365b885f116e3dfb022296153a6637a257ebe36dc88e6203fbbf349`.
+File: [`docs/design/ARCA_Continuity_Station_Map_and_Interior_Guide_EN.pdf`](../design/ARCA_Continuity_Station_Map_and_Interior_Guide_EN.pdf). SHA-256: `78e144d83365b885f116e3dfb022296153a6637a257ebe36dc88e6203fbbf349`.
 
 - Sheets 1–4 show the hillside concept, the implemented Sector B route at baseline `848522a`, and the proposed freight, habitation and plant connections. Sheet 3 locates the proposed plant portal and distinguishes it from the valley regulator.
 - Sheet 5 describes environmental work for B-01, B-02 and B-04. Sheet 6 shows the proposed care wing, Paula's discovery cue, children in life support, quarantine and the plant.

@@ -182,10 +182,11 @@ From the title screen choose **Pack Training** to face three Velociraptors in a 
 | <kbd>Backspace</kbd> | Restart the mission or drill |
 | <kbd>Esc</kbd> | Pause / resume |
 | <kbd>F3</kbd> | Toggle debug telemetry |
+| <kbd>F4</kbd> | Cycle the frame limit between uncapped, 120 FPS and 60 FPS |
 
 ### Setting
 
-All four interior spaces share one station finish: steel skirting, a grey-green washable band, clinical white walls, a dark resin floor and a 0.60 m panel ceiling at 2.65 m (2.50 m in the security corridor). The control office monitors the habitats and Third Energy; the security recess and freight approach show different traces of the emergency. See the [environment style guide](ENVIRONMENT_STYLE_GUIDE.md).
+The four interior spaces share steel skirting, a grey-green washable band, clinical white walls and a dark resin floor. Painted concrete soffits cover maintenance and freight, steel pans line security and the lift cabin, and an acoustic grid covers the control office. The office monitors the habitats and Third Energy. The security recess and freight approach show different traces of the emergency. See the [environment style guide](ENVIRONMENT_STYLE_GUIDE.md) and the [interior task record](docs/tasks/S2-15.md).
 
 ## Project structure
 

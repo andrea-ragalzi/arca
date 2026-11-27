@@ -4,7 +4,7 @@ Continuity Station is a scientific and industrial facility. Give each asset a jo
 
 ## Architecture
 
-Maintenance, security, the control office and the lift hall read as adjoining departments of one research station. They share one wall family, floor, ceiling and luminaire; furnishings, light and local wear give each room its character. Measure every height from the local finished floor.
+Maintenance, security, the control office and the lift hall read as adjoining departments of one research station. They share the wall family, resin floor and luminaire. Soffit construction, furnishings, light and local wear follow each room’s function. Measure every height from the local finished floor.
 
 | Element | Convention |
 | --- | --- |
@@ -14,12 +14,12 @@ Maintenance, security, the control office and the lift hall read as adjoining de
 | Raised bays | 3.10 m over the corridor crate leap and the maintenance diagnostic table. Close each change of height with a white soffit step and a steel edge. |
 | Openings | Route openings stay 3.0 m wide for the predators' navigation (0.6 m agent radius) and the existing 3.2 m door leaves. The head is 2.40 m so the default TPS arm does not contract on each threshold. Frames use industrial blue. The inner jamb face projects 2 mm past the wall return on a standard opening to prevent coplanar faces. The live-cargo hatch head is 2.25 m to carry its sign. |
 | Floor | One continuous opaque dark-steel resin per footprint, with mottled wear. Align finish elevation at thresholds. Use the shallow steel tread where doors divide circulation zones. |
-| Ceiling | Clinical white 0.60 m square panels with readable joints. World triplanar mapping keeps one grid phase and orientation across connected spaces. Collision is a downward-facing plane at the soffit. |
+| Ceiling | Painted concrete with shallow ribs in maintenance and freight, steel pans in security and the lift cabin, and a 0.60 m acoustic grid in the control office. World triplanar mapping keeps the texture scale consistent. Collision is a downward-facing plane at the soffit. |
 | Services | Support exposed spans from the wall. End conduits at a cabinet, manifold, junction or penetration with a visible collar or flange. Put rust and damp under joints that can leak. |
 
 ## Material and signal palette
 
-The shared StandardMaterial3D resources live in `arca/assets/environment/station/`. Colours are sRGB albedo under neutral light; textures are neutral so they do not shift the palette.
+The shared material resources live in `arca/assets/environment/station/`. Colours are sRGB albedo under neutral light; textures are neutral so they do not shift the palette.
 
 | Resource | HEX | Use | Roughness / metallic |
 | --- | --- | --- | --- |
@@ -46,9 +46,9 @@ Put looped audio at equipment or leaks with a short audible radius. Distinguish 
 | Use | Source |
 | --- | --- |
 | Walls | `station/wall_bay.tscn` for a full bay, `wall_opening.tscn` for the frame and header infill of an opening, `wall_corner.tscn` for an external corner guard and `wall_corner_joint.tscn` for the internal corner cove |
-| Floor and ceiling | `station/floor_resin.tres`, `station/ceiling_panel.tres` (`ceiling_panel_grid.png` from `arca/tools/assets/build_station_textures.gd`) |
+| Floor and ceiling | `station/floor_resin.tres`, `station/ceiling_soffit.tres`, `station/ceiling_pan.tres` and `station/ceiling_panel.tres` |
 | Lighting | `station/ceiling_luminaire.tscn` and `station/ceiling_luminaire_unlit.tscn` |
-| Utilities and fittings | `kit/vent_grille.tscn`, `kit/pillar.tscn`; pipes, flanges and trunking from `build_areas.gd` |
+| Utilities and fittings | `kit/vent_grille.tscn`, `kit/pillar.tscn`; pipes, flanges and trunking from `build_areas.gd`, plus the shared `station/fittings/` trays, boards and guards |
 | Controls | `kit/console.tscn` for a standing station, `kit/instrument_display.tscn` for mountable telemetry |
 | Identification | `station_sign()` in `arca/tools/build_areas.gd` for the enamel plate, stencil and stripe |
 

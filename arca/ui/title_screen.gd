@@ -9,6 +9,8 @@ const MISSION := "res://arca/mission_room.tscn"
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	ArcaPerformanceOverlay.apply_command_line()
+	add_child(ArcaPerformanceOverlay.new())
 	new_game.pressed.connect(_start_scene.bind(MISSION))
 	%PackTraining.pressed.connect(_start_scene.bind(PACK_ARENA))
 	%Controls.pressed.connect(func(): controls_text.visible = not controls_text.visible)

@@ -74,6 +74,7 @@ func _ready() -> void:
 	lift_gate.slider.opened.connect(_sync_lift_reader)
 	_sync_lift_reader()
 	_sync_security_power()
+	add_child(ArcaRenderWarmup.new())
 	player.shot_fired.connect(func(): shots_fired += 1)
 	player.health_component.damaged.connect(func(amount: int): damage_taken += amount)
 	hud.get_node("Frame/Subtitle").text = "CONTINUITY STATION   /   POWER RESTORATION"
@@ -457,6 +458,13 @@ func _sync_security_power() -> void:
 	$SecurityCorridor/Lights/LightEntry.visible = power_restored
 	$SecurityCorridor/Dressing/PoweredEntryStrip.visible = power_restored
 	$SecurityCorridor/Dressing/StandbyEntryStrip.visible = not power_restored
+	# Generated areas tag fixtures on the Sector B circuit (Sheet 07, local restore).
+	for fixture: Node in get_tree().get_nodes_in_group(&"arca_sector_b_powered"):
+		if is_ancestor_of(fixture):
+			fixture.visible = power_restored
+	for fixture: Node in get_tree().get_nodes_in_group(&"arca_sector_b_standby"):
+		if is_ancestor_of(fixture):
+			fixture.visible = not power_restored
 
 
 func _advance_extract(delta: float) -> void:

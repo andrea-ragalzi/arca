@@ -395,18 +395,21 @@ position = Vector3(7, 2.38, 5)
 omni_range = 8.5
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 1.15
+shadow_enabled = false
 
 [node name="UtilityLight2" parent="."]
 position = Vector3(-6, 2.38, 8)
 omni_range = 8.5
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 1.15
+shadow_enabled = false
 
 [node name="UtilityLight3" parent="."]
 position = Vector3(5, 2.38, -9)
 omni_range = 8.5
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 1.15
+shadow_enabled = false
 
 [node name="FillLight" parent="."]
 light_color = Color(0.73, 0.77, 0.72, 1)
@@ -526,14 +529,14 @@ position = Vector3(8.3, 2.3, -4.6)
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 1.0
 omni_range = 5.0
-shadow_enabled = true
+shadow_enabled = false
 
 [node name="AlcoveLight" type="OmniLight3D" parent="ServiceCorridor"]
 position = Vector3(8.5, 2.3, 8.8)
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 0.95
 omni_range = 4.5
-shadow_enabled = true
+shadow_enabled = false
 
 [node name="ReturnSign" type="Label3D" parent="ServiceCorridor"]
 position = Vector3(8.3, 2.52, -5.14)
@@ -597,7 +600,7 @@ position = Vector3(3.9, 2.3, 8.55)
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 0.8
 omni_range = 4.0
-shadow_enabled = true
+shadow_enabled = false
 
 [node name="EndSound" type="AudioStreamPlayer" parent="."]
 process_mode = 3

@@ -25,3 +25,4 @@ One self-contained brief per task. Paste the **Brief** section into the assigned
 | [LORE-01](LORE-01.md) | Narrative continuity knowledge base | Codex | `s2/narrative-lore` | `../ARCA-wt/s2-lore` |
 | [VIS-01](VIS-01.md) | Experimental visual technology sandbox | Codex | `vis/01-visual-sandbox` | `../ARCA-wt/vis-01` |
 | [S2-INTEGRATION](S2-INTEGRATION.md) | Continuity Station, lore and VIS-01 | Codex | `s2/integration-station` | `../ARCA-wt/integration-station` |
+| [S2-15](S2-15.md) | Continuity Station playable interiors | Codex | `s2/station-interiors` | `../ARCA-wt/station-interiors` |

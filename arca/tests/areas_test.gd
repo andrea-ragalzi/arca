@@ -130,8 +130,9 @@ func check_area(area_name: String, area: Node3D) -> void:
 		var mesh := roof.get_node_or_null("Visual") as MeshInstance3D
 		check(mesh != null and mesh.get_aabb().size.x > 2.0 and mesh.get_aabb().size.z > 2.0,
 			str(roof.name) + " retains its rendered footprint after the headless bake")
-		check(mesh != null and mesh.mesh.surface_get_material(0).resource_path == STATION + "ceiling_panel.tres",
-			str(roof.name) + " uses the shared ceiling panel")
+		var finish := ceiling_finish(area_name, str(roof.name))
+		check(mesh != null and mesh.mesh.surface_get_material(0).resource_path == STATION + finish + ".tres",
+			"%s uses the %s finish for its function" % [roof.name, finish])
 	check_ceilings(space, area_name)
 	check_finishes(area, area_name)
 	check_overhead(area, area_name)
@@ -216,6 +217,16 @@ func check_finishes(area: Node3D, area_name: String) -> void:
 		area_name, bays, openings])
 
 
+## Soffits follow room function: the acoustic grid only in the habitat office,
+## steel pans in corridors and the cabin, painted concrete in plant and freight.
+func ceiling_finish(area_name: String, roof: String) -> String:
+	if area_name == "control_office":
+		return "ceiling_panel"
+	if roof in ["MainCeiling", "FarCeiling", "RecessCeiling", "CabinCeiling"]:
+		return "ceiling_pan"
+	return "ceiling_soffit"
+
+
 func check_wall_family() -> void:
 	var bay: Node3D = load(STATION + "wall_bay.tscn").instantiate()
 	for part: String in BAND_LIMITS:
@@ -229,7 +240,7 @@ func check_wall_family() -> void:
 	for part: String in expected:
 		var material := (bay.get_node(part) as MeshInstance3D).mesh.surface_get_material(0)
 		check(material.resource_path == STATION + expected[part] + ".tres", "Wall bay %s uses %s" % [part, expected[part]])
-		check(material is StandardMaterial3D and (material as StandardMaterial3D).uv1_world_triplanar
+		check(material is BaseMaterial3D and (material as BaseMaterial3D).uv1_world_triplanar
 			or expected[part] == "steel_painted", "Wall bay %s keeps world-space texture density" % part)
 	bay.free()
 	var opening: Node3D = load(STATION + "wall_opening.tscn").instantiate()
@@ -255,6 +266,15 @@ func check_station_systems(area: Node3D, area_name: String) -> void:
 		if node.scene_file_path.begins_with(STATION + "systems/"):
 			shells += 1
 	check(shells >= 1, "%s uses the shared station systems family (%d shells)" % [area_name, shells])
+	# S2-15: the serviced rooms share the Blender fittings family (trays, boards,
+	# fire points, rails) and keep a lit egress marker on the arrival circuit.
+	if area_name in ["maintenance_dressing", "exit_lift"]:
+		var fittings := 0
+		for node: Node in area.find_children("*", "Node3D", true, false):
+			if node.scene_file_path.begins_with(STATION + "fittings/"):
+				fittings += 1
+		check(fittings >= 8, "%s uses the shared service fittings family (%d pieces)" % [area_name, fittings])
+		check(not area.find_children("Egress*", "Node3D", true, false).is_empty(), area_name + " shows an egress marker")
 
 
 ## Nothing visible hangs below 2.30 m over the main path.

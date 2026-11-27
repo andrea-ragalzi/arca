@@ -285,3 +285,10 @@ Current sprint: [SPRINT_01.md](SPRINT_01.md). Workflow: [docs/PARALLEL_DEVELOPME
 - Status: Local integration checkpoint on `s2/integration-station`.
 - Validation: Station, EX-07, lore and VIS-01 verification recorded in [S2-INTEGRATION](docs/tasks/S2-INTEGRATION.md).
 - Remaining: Human listening, display cadence and laboratory art acceptance.
+
+## S2-15: Continuity Station interiors
+
+- Status: Sector B interior pass ready for review on the dedicated worktree from `61f32d1`.
+- Branch: `s2/station-interiors`
+- Validation: Full gate 3,933/0. Release route 106/0 uncapped and 71/0 at a 120 FPS cap. Warm gameplay stage p99 at most 5.66 ms. See [S2-15](docs/tasks/S2-15.md).
+- Remaining: Manual display cadence and positional audio review on the user setup.

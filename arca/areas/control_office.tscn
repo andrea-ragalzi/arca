@@ -1923,6 +1923,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.38, 5.5)
 light_color = Color(1, 0.84, 0.65, 1)
 light_energy = 2.55
 shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 18.0
+distance_fade_shadow = 9.0
+distance_fade_length = 3.0
 omni_attenuation = 1.4
 
 [node name="LightConsoles" type="OmniLight3D" parent="Lights"]

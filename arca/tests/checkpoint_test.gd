@@ -119,4 +119,8 @@ func reader_state() -> String:
 
 
 func entry_strip_active() -> bool:
-	return room.get_node("SecurityCorridor/Dressing/PoweredEntryStrip").visible
+	var strip: bool = room.get_node("SecurityCorridor/Dressing/PoweredEntryStrip").visible
+	var airlock: bool = room.get_node("MaintenanceDressing/MaintenanceWorkLights/AirlockPowered").visible
+	var standby: bool = room.get_node("MaintenanceDressing/MaintenanceWorkLights/AirlockStandby").visible
+	check(strip == airlock and airlock != standby, "Sector B airlock and security fixtures share one circuit state")
+	return strip

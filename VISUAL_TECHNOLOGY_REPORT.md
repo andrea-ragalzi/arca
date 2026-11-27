@@ -32,3 +32,9 @@ A 7.33-second [TPS recording](.artifacts/vis-01/lab-motion.mp4) covers the corri
 ## Remaining scope
 
 The independent technique panel, complete presets, live profiler, reactive lab effects, procedural animation, repeated paced and combat runs, and outdoor scenes remain open. Laboratory acceptance precedes forest and shore development.
+
+## Mission adoption (S2-15)
+
+The mission adopts the VIS-01 material work with **F1 (baseline) lighting**. The scanned PBR sets replace the procedural station finishes on walls, floors, soffits, frames, painted steel and oxidation, using world triplanar mapping so every generated room shares one texel density.
+
+F2 stays a sandbox technique. A matched TPS motion pass recorded both modes on the same input timeline (`.artifacts/s2-15/vis/lab-F1-vs-F2.mp4` in the S2-15 worktree). In motion, F2 only adds a faint warm bounce on the corridor walls; doors, props and the predator read the same in both modes. A UV2 diffuse bake also conflicts with the mission: Sheet 07 power states turn fixtures on and off at the fuse and the keycard gate, and a static bake would keep their bounce light in the wrong state. The mission instead adapts direct light to room function and to its power state (see [S2-15](docs/tasks/S2-15.md)).
