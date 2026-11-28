@@ -74,3 +74,64 @@ Evidence: matched TPS stills under `.artifacts/art/before`, `pass1`–`pass3`, `
 Verification: `station_detail_test.gd` (34 checks) covers route and lane clearance, the camera band, the light, shadow and ambience budget, finish use, coverage of every wing room and door approaches. The full gate passed 4,028/0. The headless full-station walkthrough passed 21/0 and finished at 100 HP.
 
 **Honest assessment.** The rooms now carry structure-level services, functional furniture, instruments, consumables, signage and positional hum. Central floors in the large wing rooms remain open. Surfaces rely on triplanar CC0 finishes rather than authored trim sheets, decals or baked lighting. No reference footage was viewed in this session. This is a substantial density pass, not Resident Evil 2 (2019) parity, which still needs human art review.
+
+### Release verification
+
+Final gate on the committed tree: 4,029 assertions, 0 failures (`.artifacts/consolidation/gate-final.log`).
+
+Linux Release export of this tree (official 4.5.1 template, temporary preset,
+`.artifacts/consolidation/final/release/`). RTX 3050 Laptop, driver
+580.159.03, X11, Compatibility, fullscreen 1920 × 1080, VSync off. Benchmarks
+use Dummy audio and no capture. *Cold* means the NVIDIA disk cache is disabled
+and Godot's `shader_cache` is removed before the process.
+
+| PERF-01 maintenance leg (Release) | Cover | Play p99 | Play max | > 16.7 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Mission cold, run 1 / 2 | 10.1 / 2.2 s | 5.32 / 5.18 ms | 61.9 / 8.1 ms | 1 / 0 |
+| Mission warm, run 1 / 2 | 1.4 / 0.7 s | 5.63 / 5.80 ms | 8.7 / 9.9 ms | 0 / 0 |
+| Full station cold, run 1 / 2 | 13.4 / 4.0 s | 3.46 / 3.49 ms | 5.0 / 5.2 ms | 0 / 0 |
+| Full station warm, run 1 / 2 | 2.0 / 1.9 s | 3.59 / 3.67 ms | 5.4 / 4.7 ms | 0 / 0 |
+
+The single cold 61.9 ms frame is at the fuse pickup.
+
+**S2-12 release route** (`review_station_lighting.gd route 3`, New Game,
+106/0): route p99 6.39–6.46 ms, max 10.6–11.1 ms, no frame above 16.7 ms.
+The worst stage is T2-threshold at 7.74–8.27 ms p99. The S2-FULL release
+measured 5.96 ms, so the Sector B detail layer costs about 2 ms at the
+heaviest stage while staying inside the 8.33 ms budget.
+
+**Full-station walkthrough, uncapped** (`station_walkthrough.gd --runs=2`,
+42/0, 100 HP both runs). The first measurement exposed L1, L2 and S3
+stages at 9.9–10.2 ms p99, because the new layers were not on the interior
+dressing render layer that S2-FULL masks in exterior and lift views.
+`full_station.gd` now tags them, and the detail test checks it (795
+untagged meshes fail the check without the fix). After the fix:
+
+| Run | Mean FPS | Route p99 | Worst stage p99 | Max | > 16.7 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First (driver cache warm) | 454 | 5.54 ms | 8.15 ms (S3) | 140.3 ms | 1 |
+| Warm | 426 | 5.75 ms | 7.80 ms (S3) | 13.4 ms | 0 |
+
+S2-FULL measured route p99 4.98–5.44 ms on the same route. Every stage now
+meets 8.33 ms p99. The isolated 140 ms frame falls about 3.7 s into B-01 on
+the first run of the process only. It is unattributed and recorded as open.
+
+**Targets.** 60 FPS is met everywhere with large margin. 144 FPS (6.94 ms)
+is met by the route p99 on both benchmarks, but not by every stage: B-02
+threshold and S3 reach 7.7–8.3 ms p99. First-traversal stutter is removed for
+warm caches. A cold first launch moves compilation behind the cover.
+
+**Video.** `.artifacts/consolidation/final/ARCA-Consolidated-Full-Station.mp4`:
+6:51 at 1920 × 1080 and 30 fps, stereo AAC, PulseAudio master-bus recording,
+120 FPS cap, real title-to-surface input route (21/0, 100 HP). The 64
+chapter stills from the same run are beside it in `final/video/`. This run
+used the export before the render-layer fix; the fix affects lift and
+surface frame time only.
+
+### Open after this pass
+
+- Human checks in the [consolidated playtest](../PLAYTESTS.md#consolidated-playtest-for-s2-consolidation).
+- Art: open wing centres, no trim sheets, decals or baked lighting, and no reference footage reviewed.
+- Pre-existing: lift door status labels sit at 2.39 m, in the TPS camera band, and fill the view at the L2 landing. N1 bedding and the lower EX-07 physical handoffs remain open (S2-FULL).
+- Performance: the unattributed 140 ms first-run frame in B-01, and the 7.7–8.3 ms B-02 threshold and S3 stages against the 144 FPS goal.
+- Old task worktrees under `../ARCA-wt/` and the `refs/backup/2026-11-27/*` refs can be removed after `main` contains this branch.

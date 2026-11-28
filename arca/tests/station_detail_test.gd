@@ -157,6 +157,12 @@ func wing_checks() -> void:
 			if Rect2(centre - half, half * 2.0).intersects(footprint) and absf(bounds.position.y - floor_level(door)) < 1.0:
 				blocked.append("%s at door %s" % [body.name, door])
 	check(blocked.is_empty(), "%d wing colliders keep routes and doors clear %s" % [bodies.size(), blocked])
+	var untagged := 0
+	for path: String in ["WingDetail", "ExitLift/LogisticsDetail", "SecurityCorridor/SecurityDetail"]:
+		for mesh: VisualInstance3D in station.get_node(path).find_children("*", "VisualInstance3D", true, false):
+			if not mesh is Light3D and mesh.layers != station.INTERIOR_DRESSING_LAYER:
+				untagged += 1
+	check(untagged == 0, "Detail layers sit on the interior dressing layer hidden from exterior views (%d untagged)" % untagged)
 	var lights := wings.find_children("*", "Light3D", true, false)
 	check(lights.is_empty(), "The wing layer adds no lights to the existing light bays")
 	station.stop_audio()

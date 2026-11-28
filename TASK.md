@@ -7,8 +7,8 @@ Workflow: [docs/PARALLEL_DEVELOPMENT.md](docs/PARALLEL_DEVELOPMENT.md). Briefs a
 ## S2-CONSOLIDATION: One build with every Sprint 2 task
 
 - Status: Integration branch `s2/consolidation` from `a0008e0`. Contains S2-12, S2-13, S2-14, S2-14-AUDIO, EXT-01, EXT-02, DOC-01, VIS-01, LORE-01, S2-15 and S2-FULL. Not yet merged into `main`.
-- Validation: Full gate 3,969/0 and lore 21 records / 15 sources on the consolidated tree. See [S2-CONSOLIDATION](docs/tasks/S2-CONSOLIDATION.md).
-- Remaining: Merge into `main` after the user's playtest of this branch.
+- Validation: Final gate 4,029/0, lore 21/15; Release runs: S2-12 route 106/0, full walkthrough 42/0 (route p99 5.5–5.8 ms, all stages ≤ 8.33 ms), 6:51 video with audio. See [S2-CONSOLIDATION](docs/tasks/S2-CONSOLIDATION.md#release-verification).
+- Remaining: Consolidated human playtest ([checklist](docs/PLAYTESTS.md#consolidated-playtest-for-s2-consolidation)), then merge into `main`.
 
 ## PERF-01: Fuse-corridor and power-restore stalls
 

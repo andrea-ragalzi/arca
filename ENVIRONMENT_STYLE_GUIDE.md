@@ -109,3 +109,23 @@ The reference study, area inventory and measurements are in the [S2-14 record](d
 EX-07 uses a rectangular blue casing with dark steel joints, inspection collars and the same stencil wherever the run comes back into view. The round pipes at P-02 serve liquid transfer. V1 is above the maintenance bench, V2 bypasses the security gate, and V3 is beside the freight shutter. The damaged N2 and N1 access panels suggest a resting pocket above the security recess and a sheltered den above freight. Leave the central walking lane and the B-03 recess approach clear below the chase.
 
 Keep the switched security entrance on Sector B power. Let the reader and header bar follow the keycard gate. Keep the torn shutter and the sealed freight bulkhead visibly distinct. EX-07 has no machinery hum. A short sequence of positional contacts travels between its fittings and moves the associated grille once per pass through the mission.
+
+## Station detail layer and wing dressing
+
+The detail family in `arca/assets/environment/station/detail/` holds the working furniture, equipment and consumables. Its world-triplanar finishes live in `station/finishes/`. Rebuild it in this order:
+
+```sh
+python3 -I tools/assets/write_station_finishes.py
+PYTHONPATH=<numpy site-packages> blender -b --python-exit-code 1 --python-use-system-env --python tools/blender/build_station_detail.py
+"$GODOT_BIN" --headless --editor --import --path .
+python3 -I tools/assets/remap_glb_materials.py
+"$GODOT_BIN" --headless --editor --import --path .
+"$GODOT_BIN" --headless --path . -s res://arca/tools/build_station_detail.gd
+"$GODOT_BIN" --headless --path . -s res://arca/tools/build_wing_detail.gd
+"$GODOT_BIN" --headless --path . -s res://arca/tools/bake_mission_navigation.gd
+```
+
+- Name Blender materials after a key in `remap_glb_materials.py`, so the model receives the shared finish instead of a flat colour.
+- Keep floor props off the walked routes and lanes. The camera rides at about 2.4 m, so nothing visual may hang from 1.9 m to the soffit within 0.9 m of a route. Put overhead runs within 0.45 m of a wall. `arca/tests/station_detail_test.gd` enforces these rules.
+- Each Sector B area adds at most one narrative light (no shadow) and one positional ambience. Wing rooms add none and keep their existing light bays.
+- Review with `arca/tools/review_station_interiors.gd` (Sector B poses) and `arca/tools/review_wing_rooms.gd [--bare]` (one still per wing room, with or without the layer).

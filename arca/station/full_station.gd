@@ -129,8 +129,12 @@ func tag_interior_render_layers() -> void:
 				if child is Node3D and child.name != "Shell":
 					tag_interior_meshes(child)
 	for path: String in ["SecurityCorridor/Dressing", "ExitLift/Dressing", "ControlOffice/Dressing",
-			"SecurityCorridor/ExtractChase", "ExitLift/ExtractChase"]:
-		tag_interior_meshes(get_node(path))
+			"SecurityCorridor/ExtractChase", "ExitLift/ExtractChase", "WingDetail",
+			"MaintenanceDressing/MaintenanceDetail", "SecurityCorridor/SecurityDetail",
+			"ControlOffice/OfficeDetail", "ExitLift/LogisticsDetail"]:
+		# The S2-CONSOLIDATION detail layers are enclosed dressing too.
+		if has_node(path):
+			tag_interior_meshes(get_node(path))
 
 
 func tag_interior_meshes(scope: Node) -> void:
