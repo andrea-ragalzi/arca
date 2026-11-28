@@ -2,6 +2,61 @@
 
 This page keeps the detailed feature notes and manual **F5/F6** checklists that support the [README](../README.md). Each section records what a human tester should look at, and which results the user has already accepted. Automated coverage is described in [VALIDATION.md](VALIDATION.md); headless checks cannot confirm visual quality, audio mix or GPU performance.
 
+## Consolidated playtest for `s2/consolidation`
+
+One pass covers every human check still open on the integration branch. Use
+the real game with **F5** on the RTX 3050 setup at 1080p. Note each result
+and timestamp. Automated results are recorded in
+[S2-CONSOLIDATION](tasks/S2-CONSOLIDATION.md).
+
+**Before starting:** for one cold run, clear the shader caches
+(`~/.local/share/godot/app_userdata/ARCA/shader_cache` and
+`~/.cache/nvidia/GLCache`). Then play a second, warm run.
+
+1. **Loading (PERF-01).** Choose **New Game**. Time the black *PREPARING
+   STATION* cover. Expect about 0.7 s warm and up to 12 s cold. Then confirm
+   the first turn into the fuse corridor and the power restoration have no
+   visible hitch.
+2. **B-01 maintenance.** From spawn, read the room as a pump hall with a
+   repair in progress: manifold over the pumps, tool chest, diagnostic cart,
+   switchboard and spares racks on the south wall, lockers and permits board
+   by the airlock. Check that the centre stays clear for the hatch ambush, and
+   that the camera does not clip through the service runs along the walls.
+3. **Fuse corridor.** Check the auxiliary switchboard, stores and cylinder
+   cage on the west wall. The walked lane should feel unobstructed.
+4. **Ambush and pack.** Restore power, survive or evade the hatch raptor and
+   judge combat readability around the new perimeter props. Note any raptor
+   that snags on a prop (the navigation was rebaked).
+5. **B-02 security.** From the recess, check that *SECURITY CONTROL*, the
+   camera index, the live monitor feeds, the archive and the key press read
+   at TPS distance. Check the corridor procedure boards and the checkpoint
+   header. Aim tight against a wall (the upstream arm offset can clip).
+6. **B-03 office.** Confirm the reference room still reads as before, and
+   that the keycard sightline is intact.
+7. **B-04 logistics.** Check the weigh station, forklift charging bay, staging
+   bays A1–A4, roll cages and floor markings. The lane to the lift and the
+   freight raptor's run from the west doorway must stay open. Confirm the
+   evacuation lift stays legible during pursuit.
+8. **EX-07 and Troodon cues.** Trigger V1, V2 and V3. Judge direction and
+   balance from both sides of the lift gate (S2-14, S2-14-AUDIO).
+9. **Full station.** Choose **New Game / Full Station** and follow the S2-FULL
+   manual path ([S2-FULL](tasks/S2-FULL.md#manual-review-path)). In each
+   wing room, judge whether the furniture programme reads (ward, quarters,
+   washrooms, laboratory, air handling, plant, freight, pens, stairs). Note
+   empty central floors and any prop that blocks a door or a camera turn.
+10. **Display cadence.** At 144 Hz, toggle **F4** between uncapped, 120 and
+    60 FPS. Note tearing, judder or uneven pacing (S2-12, EXT-02, S2-15).
+11. **Audio mix.** Listen for the switchboard and terminal hum, the monitor
+    hum at the security post and the station loops against combat and the
+    alarm.
+12. **Lifecycle.** Pause, die, restart and retry from the checkpoint during
+    an EX-07 cue and during the ambush. Nothing should play or move after
+    death or completion.
+
+Known open items: N1 bedding and the lower EX-07 physical handoff (S2-FULL),
+the laboratory art acceptance (VIS-01), narrative approvals (LORE-01) and a
+surface sign that renders through the Q-01 lid.
+
 ## Mission playtests
 
 ### Earlier maintenance-sector playtest

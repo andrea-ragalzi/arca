@@ -24,6 +24,9 @@ const INTERIOR_POSES := [
 	["b01-panel", Vector3(-7.4, 0.05, 3.2), -0.6, -0.12, "standby"],
 	["b01-airlock-standby", Vector3(-1.0, 0.05, 6.2), 0.0, -0.08, "standby"],
 	["b01-airlock-powered", Vector3(-1.0, 0.05, 6.2), 0.0, -0.08, "powered"],
+	["b01-switchboard", Vector3(1.6, 0.05, -10.6), PI, -0.06, "standby"],
+	["b01-fuse-stores", Vector3(8.6, 0.05, -1.0), -PI * 0.5, -0.06, "standby"],
+	["b01-southeast-stores", Vector3(8.0, 0.05, -10.2), PI * 0.85, -0.08, "standby"],
 	# B-02 Security corridor
 	["b02-threshold", Vector3(0.35, 0.05, 12.25), 0.03, -0.09, "powered"],
 	["b02-entry", Vector3(0.0, 0.05, 16.6), 0.0, -0.06, "powered"],
@@ -33,6 +36,8 @@ const INTERIOR_POSES := [
 	["b02-reader", Vector3(0.0, 0.05, 41.4), 0.12, -0.06, "powered"],
 	["b02-reverse", Vector3(0.0, 0.05, 40.0), PI, -0.06, "powered"],
 	["b02-gate-cleared", Vector3(0.0, 0.05, 41.4), 0.0, -0.06, "cleared"],
+	["b02-security-post", Vector3(-3.2, 0.05, 25.0), PI, -0.12, "powered"],
+	["b02-security-stores", Vector3(-3.4, 0.05, 25.4), 0.0, -0.04, "powered"],
 	# B-03 Habitat control (reference room)
 	["b03-entry", Vector3(-6.7, 0.05, 25.2), -PI * 0.5, -0.07, "powered"],
 	["b03-office", Vector3(-8.75, 0.05, 22.85), -1.01, -0.03, "powered"],
@@ -47,6 +52,9 @@ const INTERIOR_POSES := [
 	["b04-racking", Vector3(2.2, 0.05, 52.0), -1.2, -0.08, "cleared"],
 	["b04-cabin", Vector3(0.0, 0.05, 58.4), 0.0, -0.04, "cleared"],
 	["b04-reverse", Vector3(0.0, 0.05, 59.0), PI, -0.05, "cleared"],
+	["b04-weigh-station", Vector3(2.4, 0.05, 50.6), PI * 0.5, -0.06, "cleared"],
+	["b04-charging-bay", Vector3(-2.2, 0.05, 48.8), -PI * 0.62, -0.06, "cleared"],
+	["b04-staging", Vector3(-1.6, 0.05, 50.4), PI * 0.9, -0.08, "cleared"],
 ]
 
 var filter := ""
@@ -82,6 +90,7 @@ func render_plan() -> void:
 	await scene_changed
 	room = current_scene
 	# Let the mission restore its player camera after the covered warm-up.
+	await wait_for_render_warmup()
 	for drawn_frame: int in range(5):
 		await RenderingServer.frame_post_draw
 	room.stop_all_predators()
@@ -120,6 +129,7 @@ func render_poses() -> void:
 	await scene_changed
 	room = current_scene
 	check(room.scene_file_path == "res://arca/mission_room.tscn", "New Game opens the mission")
+	await wait_for_render_warmup()
 	await frames(15)
 	room.stop_all_predators()
 	# Scripted poses are independent of physical mouse motion during capture.

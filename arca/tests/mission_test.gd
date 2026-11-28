@@ -20,6 +20,13 @@ func reset_mission() -> void:
 	room.player.player_input.toggled_aim = false
 	room.player.player_input.aiming_timer = 0.0
 
+## Rendered tools: wait until the covered loading warmup has handed back the
+## TPS camera and unpaused the tree. Headless runs return at once.
+func wait_for_render_warmup() -> void:
+	while is_instance_valid(room) and room.has_method(&"is_render_warming") and room.is_render_warming():
+		await process_frame
+	await frames(2)
+
 func move_player(position: Vector3) -> void:
 	room.player.position = position
 	room.player.velocity = Vector3.ZERO

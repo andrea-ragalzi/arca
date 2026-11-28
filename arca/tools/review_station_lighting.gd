@@ -73,6 +73,7 @@ func review_run(mode: String) -> void:
 	await scene_changed
 	room = current_scene
 	check(room.scene_file_path == "res://arca/mission_room.tscn", "New Game opens the mission")
+	await wait_for_render_warmup()
 	await frames(15)
 	if timed:
 		await walk_route(room.get_node("ControlOffice"))

@@ -67,6 +67,7 @@ func profile_run(run_number: int) -> void:
 			if node is ArcaRenderWarmup:
 				node.free()
 		room.player.player_input.camera_camera.current = true
+	await wait_for_render_warmup()
 	await frames(15)
 	room.stop_all_predators()
 	stage = "T1-maintenance"

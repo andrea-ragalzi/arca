@@ -18,9 +18,9 @@ Workflow: [docs/PARALLEL_DEVELOPMENT.md](docs/PARALLEL_DEVELOPMENT.md). Briefs a
 
 ## S2-ART: Station detail and wing dressing
 
-- Status: Detail family, finish library and import remap added; Sector B and wing placement follow in the next commit.
-- Validation: Blender 4.0.2 bake of 36 GLBs; 59 imports remapped to the shared finishes. See [S2-CONSOLIDATION](docs/tasks/S2-CONSOLIDATION.md#station-art-pass).
-- Remaining: Placement, rendered review and human art acceptance.
+- Status: Sector B detail layer and 612 programme modules across all 30 wing rooms on `s2/consolidation`.
+- Validation: Gate 4,028/0, detail test 34/0, full-station walkthrough 21/0, 62 matched before/after stills. See [S2-CONSOLIDATION](docs/tasks/S2-CONSOLIDATION.md#station-art-pass).
+- Remaining: Human art acceptance; wing centres stay open; no trim sheets, decals or baked lighting yet.
 
 ## Completed and integrated
 

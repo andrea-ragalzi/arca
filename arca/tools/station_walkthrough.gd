@@ -145,6 +145,7 @@ func run() -> void:
 			"Input starts the selected mission through the real title (%s)" % path)
 		if failures:
 			break
+		await wait_for_render_warmup()
 		await frames(60)
 		physics_frame.connect(log_cue)
 		if geometry_only:

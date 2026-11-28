@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3]
+[gd_scene load_steps=57 format=3]
 
 [ext_resource type="PackedScene" path="res://arca/raptor_room.tscn" id="1"]
 
@@ -40,6 +40,10 @@
 
 [ext_resource type="Environment" path="res://arca/assets/environment/atmosphere/station_interior.tres" id="20_station_env"]
 [ext_resource type="Material" path="res://arca/assets/environment/station/floor_resin.tres" id="21_floor_resin"]
+[ext_resource type="PackedScene" path="res://arca/areas/detail/b01_maintenance_detail.tscn" id="detail_b01"]
+[ext_resource type="PackedScene" path="res://arca/areas/detail/b02_security_detail.tscn" id="detail_b02"]
+[ext_resource type="PackedScene" path="res://arca/areas/detail/b03_office_detail.tscn" id="detail_b03"]
+[ext_resource type="PackedScene" path="res://arca/areas/detail/b04_logistics_detail.tscn" id="detail_b04"]
 
 [sub_resource type="StandardMaterial3D" id="Partition"]
 albedo_color = Color(0.13, 0.19, 0.21, 1)
@@ -660,3 +664,11 @@ rotation = Vector3(0, -1.5707963, 0)
 
 [node name="AmmoPickup" parent="ExitLift" instance=ExtResource("9_ammo")]
 position = Vector3(5.9, 0.1, 1.6)
+
+[node name="MaintenanceDetail" parent="MaintenanceDressing" instance=ExtResource("detail_b01")]
+
+[node name="SecurityDetail" parent="SecurityCorridor" instance=ExtResource("detail_b02")]
+
+[node name="OfficeDetail" parent="ControlOffice" instance=ExtResource("detail_b03")]
+
+[node name="LogisticsDetail" parent="ExitLift" instance=ExtResource("detail_b04")]

@@ -475,6 +475,14 @@ func _sync_security_power() -> void:
 			fixture.visible = not power_restored
 
 
+## True while the covered loading warmup holds the tree paused.
+func is_render_warming() -> bool:
+	for child: Node in get_children():
+		if child is ArcaRenderWarmup and not child.is_queued_for_deletion():
+			return true
+	return false
+
+
 ## Probe points for [ArcaRenderWarmup].
 func render_warmup_probes() -> PackedVector3Array:
 	return WARMUP_PROBES.duplicate()
