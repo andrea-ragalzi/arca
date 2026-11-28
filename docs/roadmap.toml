@@ -31,11 +31,11 @@
 goal = "A playable 15–20 minute vertical slice aboard the station, with Regina and the Troodon."
 method = "One active milestone, at most two tasks in progress, at most three next tasks."
 
-stable_build = "None designated yet (M1.06). Candidate: `s2/consolidation` @ `52ac997`, gate 4,029/0 and release benchmark on 2026-11-28, under owner-delegated automated rendered review. Last merge into `main`: `848522a` (2026-11-25). All Git backups are kept."
+stable_build = "main @ `8fd05b20152dfaddab6d12b9142b73a060167e1c`, gate 4,038/0, release benchmark 2026-11-28"
 
 blockers = [
 	"Owner review remains open for M2.03, M2.04 and M3.05.",
-	"The delegated [M1 automated review](docs/tasks/S2-CONSOLIDATION.md#m1-automated-review-2026-11-28) gates M1.04 and M1.06.",
+
 ]
 
 parking = "Advanced RPG systems, complex companions, new species, final cinematics, full voice acting, advanced crafting and engine changes stay out of scope. New ideas go to the existing backlog and do not become active tasks automatically."
@@ -82,9 +82,11 @@ evidence = [
 [[milestone.task]]
 id = "M1.04"
 title = "Resolve conflicts, duplicates and regressions."
-status = "review"
-note = "No conflicts or duplicate drafts remained; PERF-01 and the render-layer regression are fixed. Fixed the obsolete static cabin blocking the L1 camera in Full Station and the B-02 overhead pipe collision. Final rendered verification is underway. One first-process 140 ms B-01 interval remains unattributed; it did not recur in matched cold and warm traces."
+status = "done"
+note = "Owner delegated the M1 review session to an automated rendered review on 2026-11-28. Corrected the L1 and B-02 camera obstructions. The original B-01 outlier did not recur and remains unattributed."
 evidence = [
+	"[M1 automated review](docs/tasks/S2-CONSOLIDATION.md#m1-automated-review-2026-11-28)",
+	"`8db84c2`, final gate 4,038/0",
 	"[PERF-01](docs/tasks/PERF-01.md)",
 	"[uncommitted work audit](docs/tasks/S2-CONSOLIDATION.md#uncommitted-work)",
 	"`d62153c`, `52ac997`",
@@ -115,9 +117,15 @@ evidence = [
 [[milestone.task]]
 id = "M1.06"
 title = "Create a stable reference build."
-status = "in_progress"
+status = "done"
 depends = ["M1.04", "M1.05", "M1.07"]
-note = "Fix the blocking defects from the M1 review session (art imperfections go to M2), rerun the affected checks and the final gate, launch the game, merge `s2/consolidation` into `main` locally (no push) and record the reference commit here. Keep every Git backup (`refs/backup/2026-11-27/*`, the pre-consolidation stash, the old worktrees); remove them only with your explicit authorization."
+note = "Merged locally and verified the standalone title on main. Every Git backup was retained."
+evidence = [
+	"`8fd05b20152dfaddab6d12b9142b73a060167e1c`, gate 4,038/0",
+	"S2-12 Release 106/0, Full Station 42/0, worst playable p99 8.228 ms",
+	"video `.artifacts/m1-review/ARCA-M1-Full-Station.mp4`",
+	"[M1 automated review](docs/tasks/S2-CONSOLIDATION.md#m1-automated-review-2026-11-28)",
+]
 
 # ---------------------------------------------------------------------------
 [[milestone]]

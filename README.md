@@ -25,19 +25,19 @@ Restore power, outthink a pack of predators and reach the evacuation lift with t
 
 | | |
 | --- | --- |
-| **Overall (M1–M5)** | `██░░░░░░░░░░░░░░░░░░` **12%** · 5/42 tasks done |
-| **Active milestone** | **M1 — Build consolidation** · 5/7 (71%) |
-| **In progress** | **M1.06** Create a stable reference build |
-| **Waiting for your review** | **M1.04** Resolve conflicts, duplicates and regressions<br>**M2.03** Complete and approve a sample room<br>**M2.04** Consolidate the modular library of architecture, furniture and materials<br>**M3.05** Complete health, damage, death and restart |
+| **Overall (M1–M5)** | `███░░░░░░░░░░░░░░░░░` **17%** · 7/42 tasks done |
+| **Active milestone** | **M2 — Station and interior environments** · 0/11 (0%) |
+| **In progress** | None by agents; waiting for your review below |
+| **Waiting for your review** | **M2.03** Complete and approve a sample room<br>**M2.04** Consolidate the modular library of architecture, furniture and materials<br>**M3.05** Complete health, damage, death and restart |
 | **Next three** | 1. **M2.01** Define the vertical slice perimeter and narrative path<br>2. **M2.09** Specify the slice puzzles, encounters, interactions and required mechanics<br>3. **M2.10** Specify the Troodon spatial requirements |
-| **Last stable build** | None designated yet (M1.06). Candidate: `s2/consolidation` @ `52ac997`, gate 4,029/0 and release benchmark on 2026-11-28, under owner-delegated automated rendered review. Last merge into `main`: `848522a` (2026-11-25). All Git backups are kept. |
-| **Blockers** | ⚠ Owner review remains open for M2.03, M2.04 and M3.05.<br>⚠ The delegated [M1 automated review](docs/tasks/S2-CONSOLIDATION.md#m1-automated-review-2026-11-28) gates M1.04 and M1.06. |
+| **Last stable build** | main @ `8fd05b20152dfaddab6d12b9142b73a060167e1c`, gate 4,038/0, release benchmark 2026-11-28 |
+| **Blockers** | ⚠ Owner review remains open for M2.03, M2.04 and M3.05. |
 | **Last updated** | 2026-11-28 |
 
 | Milestone | Done | Progress | State |
 | --- | ---: | --- | --- |
-| M1 — Build consolidation | 5/7 | `███████░░░` 71% | **Active** |
-| M2 — Station and interior environments | 0/11 | `░░░░░░░░░░` 0% | Queued |
+| M1 — Build consolidation | 7/7 | `██████████` 100% | Done |
+| M2 — Station and interior environments | 0/11 | `░░░░░░░░░░` 0% | **Active** |
 | M3 — Regina and core gameplay | 0/8 | `░░░░░░░░░░` 0% | Queued |
 | M4 — Troodon | 0/8 | `░░░░░░░░░░` 0% | Queued |
 | M5 — First vertical slice | 0/8 | `░░░░░░░░░░` 0% | Queued |
@@ -46,20 +46,22 @@ Restore power, outthink a pack of predators and reach the evacuation lift with t
 
 `[x]` done: verified, integrated and approved where needed. `[ ]` not yet validated, which does not mean no work exists; the note says what is there. `REVIEW` waits for your visual or playtest approval, `IN_PROGRESS` is being worked on, `BLOCKED` names its blocker.
 
-#### ▶ M1 — Build consolidation · 5/7 (71%)
+<details>
+<summary><b>M1 — Build consolidation · 7/7 (100%)</b></summary>
 
 *Goal: One stable, reproducible build.*
 
 - [x] **M1.01** — Inventory branches, worktrees and local changes.<br><sub>Evidence: [S2-CONSOLIDATION starting state](docs/tasks/S2-CONSOLIDATION.md#starting-state-2026-11-27) · `fc7f384` · backup refs `refs/backup/2026-11-27/*` · re-checked 2026-11-28: no branch unmerged into `s2/consolidation`</sub>
 - [x] **M1.02** — Integrate the graphics work.<br><sub>S2-12 to S2-15, EXT-01/02, VIS-01 and the station art pass are on `s2/consolidation`. Art approval is tracked under M2.</sub><br><sub>Evidence: `fc7f384`, `19271fc`, `b9c18f1`, `52ac997` · [station art pass](docs/tasks/S2-CONSOLIDATION.md#station-art-pass) · gate 4,029/0 (`.artifacts/consolidation/gate-final.log`)</sub>
 - [x] **M1.03** — Integrate the gameplay work.<br><sub>S2-FULL, S2-14-AUDIO and the PERF-01 warmup fix are on `s2/consolidation`.</sub><br><sub>Evidence: `fc7f384`, `d62153c` · [integration branch](docs/tasks/S2-CONSOLIDATION.md#integration-branch) · gate 4,029/0</sub>
-- [ ] **M1.04** — Resolve conflicts, duplicates and regressions. **`REVIEW`**<br><sub>No conflicts or duplicate drafts remained; PERF-01 and the render-layer regression are fixed. Fixed the obsolete static cabin blocking the L1 camera in Full Station and the B-02 overhead pipe collision. Final rendered verification is underway. One first-process 140 ms B-01 interval remains unattributed; it did not recur in matched cold and warm traces.</sub><br><sub>Evidence: [PERF-01](docs/tasks/PERF-01.md) · [uncommitted work audit](docs/tasks/S2-CONSOLIDATION.md#uncommitted-work) · `d62153c`, `52ac997`</sub>
+- [x] **M1.04** — Resolve conflicts, duplicates and regressions.<br><sub>Owner delegated the M1 review session to an automated rendered review on 2026-11-28. Corrected the L1 and B-02 camera obstructions. The original B-01 outlier did not recur and remains unattributed.</sub><br><sub>Evidence: [M1 automated review](docs/tasks/S2-CONSOLIDATION.md#m1-automated-review-2026-11-28) · `8db84c2`, final gate 4,038/0 · [PERF-01](docs/tasks/PERF-01.md) · [uncommitted work audit](docs/tasks/S2-CONSOLIDATION.md#uncommitted-work) · `d62153c`, `52ac997`</sub>
 - [x] **M1.05** — Run tests and benchmarks on the integrated build.<br><sub>Evidence: [release verification](docs/tasks/S2-CONSOLIDATION.md#release-verification) · gate 4,029/0; S2-12 release route 106/0; full-station walkthrough 42/0 · video `.artifacts/consolidation/final/ARCA-Consolidated-Full-Station.mp4` · `52ac997`</sub>
 - [x] **M1.07** — Confirm the renderer against the recorded Forward+ benchmarks.<br><sub>Owner decision 2026-11-28: target 120 FPS at 1080p (8.33 ms p99 per stage), Compatibility kept. Compatibility meets that budget on every stage, uses half the video memory, and the slice needs no Forward+-only feature. Forward+ needed 25–45% less frame time, so revisit only on the conditions in the record, with a fresh matched A/B on the current build.</sub><br><sub>Evidence: [renderer coherence check](docs/tasks/S2-CONSOLIDATION.md#renderer-coherence-check-2026-11-28) · [S2-13 renderer decision](docs/tasks/S2-13.md#renderer-decision) · [VIS-01 report](VISUAL_TECHNOLOGY_REPORT.md)</sub>
-- [ ] **M1.06** — Create a stable reference build. **`IN_PROGRESS`**<br><sub>Needs M1.04, M1.05, M1.07. Fix the blocking defects from the M1 review session (art imperfections go to M2), rerun the affected checks and the final gate, launch the game, merge `s2/consolidation` into `main` locally (no push) and record the reference commit here. Keep every Git backup (`refs/backup/2026-11-27/*`, the pre-consolidation stash, the old worktrees); remove them only with your explicit authorization.</sub>
+- [x] **M1.06** — Create a stable reference build.<br><sub>Needs M1.04, M1.05, M1.07. Merged locally and verified the standalone title on main. Every Git backup was retained.</sub><br><sub>Evidence: `8fd05b20152dfaddab6d12b9142b73a060167e1c`, gate 4,038/0 · S2-12 Release 106/0, Full Station 42/0, worst playable p99 8.228 ms · video `.artifacts/m1-review/ARCA-M1-Full-Station.mp4` · [M1 automated review](docs/tasks/S2-CONSOLIDATION.md#m1-automated-review-2026-11-28)</sub>
 
-<details>
-<summary><b>M2 — Station and interior environments · 0/11 (0%)</b></summary>
+</details>
+
+#### ▶ M2 — Station and interior environments · 0/11 (0%)
 
 *Goal: A traversable, coherent and visually credible station, built only after the slice is specified.*
 
@@ -74,8 +76,6 @@ Restore power, outthink a pack of predators and reach the evacuation lift with t
 - [ ] **M2.06** — Furnish the slice spaces with environmental storytelling and service continuity.<br><sub>Needs M2.03, M2.04, M2.05. Partial: Sector B and all wing rooms are dressed (`b9c18f1`). M1 art review: H-01 and H-02 centres are open and H-02 storage dominates its TPS view. Inspect the detached-looking dark piece next to B-01 Transfer Diagnostics at yaw 270 degrees. See the M1 report.</sub>
 - [ ] **M2.07** — Complete materials, lighting and atmosphere of the slice spaces.<br><sub>Needs M2.05. Partial: task lighting and wet finishes ([S2-12](docs/tasks/S2-12.md)). M1 art review: L1/L2 doorway labels loom at TPS distance and B-01 diagnostics lettering shows speckling in the stills. No trim sheets, decals or baked lighting. Keep Compatibility.</sub>
 - [ ] **M2.08** — Verify the slice environments with a TPS traversal and benchmark.<br><sub>Needs M2.06, M2.07. Environment traversal with the existing encounters. The full slice playthrough belongs to M5.08.</sub>
-
-</details>
 
 <details>
 <summary><b>M3 — Regina and core gameplay · 0/8 (0%)</b></summary>

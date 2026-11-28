@@ -346,3 +346,11 @@ quality of the reactions and the owner's art judgment open.
 `bash scripts/run.sh --nvidia` opened the ARCA / CONTINUITY STATION
 title in the normal standalone window. The launcher was stopped after
 the smoke capture. [Branch title](../../.artifacts/m1-review/branch-launch.png)
+
+**Stable reference.** Candidate `8db84c2` was locally merged into
+`main` as `8fd05b20152dfaddab6d12b9142b73a060167e1c`. The merge tree matches the candidate.
+`python3 scripts/update_progress.py --check` passed on main, and
+`bash scripts/run.sh --nvidia` opened the standalone title there.
+All five backup refs, the pre-consolidation stash and every external
+worktree match the starting inventories. Only the primary checkout
+advanced to main. [Main title](../../.artifacts/m1-review/main-launch.png)

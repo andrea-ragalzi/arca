@@ -8,9 +8,9 @@ Workflow: [docs/PARALLEL_DEVELOPMENT.md](docs/PARALLEL_DEVELOPMENT.md). Briefs a
 
 ## S2-CONSOLIDATION: One build with every Sprint 2 task
 
-- Status: Integration branch `s2/consolidation` from `a0008e0`. Contains S2-12, S2-13, S2-14, S2-14-AUDIO, EXT-01, EXT-02, DOC-01, VIS-01, LORE-01, S2-15 and S2-FULL. Not yet merged into `main`.
-- Validation: Final gate 4,029/0, lore 21/15; Release runs: S2-12 route 106/0, full walkthrough 42/0 (route p99 5.5–5.8 ms, all stages ≤ 8.33 ms), 6:51 video with audio. See [S2-CONSOLIDATION](docs/tasks/S2-CONSOLIDATION.md#release-verification).
-- Remaining: Owner's [M1 review session](docs/PLAYTESTS.md#m1-review-session), blocking fixes only (art goes to M2), then local merge into `main` (M1.06). Target 120 FPS at 1080p on Compatibility. All Git backups are kept.
+- Status: Integration branch `s2/consolidation` from `a0008e0`. Contains S2-12, S2-13, S2-14, S2-14-AUDIO, EXT-01, EXT-02, DOC-01, VIS-01, LORE-01, S2-15 and S2-FULL. Merged into `main` at `8fd05b2`.
+- Validation: Final gate 4,038/0, Release S2-12 106/0 and Full Station 42/0, 1080p30 walkthrough with stereo audio. [M1 automated review](docs/tasks/S2-CONSOLIDATION.md#m1-automated-review-2026-11-28).
+- Remaining: Owner art and lifecycle presentation reviews, tracked as M2.03, M2.04 and M3.05.
 
 ## PERF-01: Fuse-corridor and power-restore stalls
 
@@ -32,9 +32,9 @@ Workflow: [docs/PARALLEL_DEVELOPMENT.md](docs/PARALLEL_DEVELOPMENT.md). Briefs a
 
 ## M1.06
 
-- Status: In progress on `s2/consolidation`, with the L1 and B-02 camera blockers corrected and the owner-delegated rendered review underway.
-- Validation: [M1 automated review](docs/tasks/S2-CONSOLIDATION.md#m1-automated-review-2026-11-28).
-- Remaining: Complete the final release walkthrough, capture, gate and local merge after acceptance.
+- Status: Stable reference merged locally into `main` at `8fd05b20152dfaddab6d12b9142b73a060167e1c`.
+- Validation: Gate 4,038/0, S2-12 Release 106/0, Full Station 42/0, New Game 41/0, and standalone title on main. [M1 automated review](docs/tasks/S2-CONSOLIDATION.md#m1-automated-review-2026-11-28).
+- Remaining: Owner visual review of M2.03, M2.04 and M3.05. Every Git backup was retained.
 
 ## Completed and integrated
 
