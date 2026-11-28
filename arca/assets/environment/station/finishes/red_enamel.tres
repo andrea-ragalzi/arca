@@ -1,0 +1,19 @@
+[gd_resource type="ORMMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://arca/assets/environment/office/paint_color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/office/paint_normal.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/office/paint_arm.jpg" id="3"]
+
+[resource]
+resource_name = "Emergency enamel"
+albedo_color = Color(0.62, 0.08, 0.06, 1)
+metallic = 0.1
+roughness = 0.5
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 0.35
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+uv1_triplanar = true
+uv1_world_triplanar = true

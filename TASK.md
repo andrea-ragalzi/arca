@@ -16,6 +16,12 @@ Workflow: [docs/PARALLEL_DEVELOPMENT.md](docs/PARALLEL_DEVELOPMENT.md). Briefs a
 - Validation: Warm mission and full-station legs have 0 frames > 16.7 ms (max 9.6 ms); cold power restore 1,953 → 7.5 ms. Warmup test 25/0. See [PERF-01](docs/tasks/PERF-01.md#cause-and-fix-s2-consolidation-2026-11-27).
 - Remaining: Cold first launch holds the cover 9–13 s; one intermittent cold-only 66–94 ms frame at a scripted camera snap.
 
+## S2-ART: Station detail and wing dressing
+
+- Status: Detail family, finish library and import remap added; Sector B and wing placement follow in the next commit.
+- Validation: Blender 4.0.2 bake of 36 GLBs; 59 imports remapped to the shared finishes. See [S2-CONSOLIDATION](docs/tasks/S2-CONSOLIDATION.md#station-art-pass).
+- Remaining: Placement, rendered review and human art acceptance.
+
 ## Completed and integrated
 
 S1-00 to S1-13, D-01 to D-05 and S2-01 to S2-11 are on `main`; S2-12 to S2-FULL are on `s2/consolidation`. Each has its record in `docs/tasks/`. Open human checks from those records are collected in [docs/PLAYTESTS.md](docs/PLAYTESTS.md).

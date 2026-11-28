@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3]
+
+[resource]
+resource_name = "Shrink wrap"
+albedo_color = Color(0.8, 0.84, 0.86, 0.42)
+metallic = 0.0
+roughness = 0.18
+transparency = 1
+cull_mode = 2

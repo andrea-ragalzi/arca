@@ -1,0 +1,19 @@
+[gd_resource type="ORMMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://arca/assets/environment/office/paint_color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/office/paint_normal.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/office/paint_arm.jpg" id="3"]
+
+[resource]
+resource_name = "Workwear textile"
+albedo_color = Color(0.1, 0.13, 0.2, 1)
+metallic = 0.0
+roughness = 0.95
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+uv1_scale = Vector3(3.0, 3.0, 3.0)
+uv1_triplanar = true
+uv1_world_triplanar = true
