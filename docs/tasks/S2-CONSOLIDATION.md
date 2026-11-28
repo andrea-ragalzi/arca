@@ -170,8 +170,179 @@ the current build in both renderers before any change.
 
 ### Open after this pass
 
+The [automated M1 review](#m1-automated-review-2026-11-28) records the follow-up to these items.
+
 - Human checks in the [M1 review session](../PLAYTESTS.md#m1-review-session), which replaces the consolidated playtest as the gate.
 - Art: open wing centres, no trim sheets, decals or baked lighting, and no reference footage reviewed.
 - Pre-existing: lift door status labels sit at 2.39 m, in the TPS camera band, and fill the view at the L2 landing. N1 bedding and the lower EX-07 physical handoffs remain open (S2-FULL).
 - Performance: the unattributed 140 ms first-run frame in B-01. B-02 threshold and S3 (7.7–8.3 ms p99) meet the 120 FPS target with little margin.
 - Keep the old task worktrees under `../ARCA-wt/`, the `refs/backup/2026-11-27/*` refs and the pre-consolidation stash until the stable reference build (M1.06) is validated. Remove them only with the owner's authorization.
+
+### M1 automated review (2026-11-28)
+
+Owner authorizations:
+
+> - I have not played the build. I delegate the M1 review session to you as an automated rendered
+>   review. Your recorded evidence counts as my acceptance for M1.04 only.
+> - M2.03, M2.04 (art) and M3.05 stay "review": do not move them to done. Attach the evidence you
+>   gather for them to their notes.
+> - You may create local commits and merge s2/consolidation into main locally. Do NOT push, change remotes,
+>   upgrade Godot or switch renderer (Compatibility stays, see M1.07).
+> - Keep every Git backup: refs/backup/2026-11-27/*, stash@{0}, every worktree under ../ARCA-wt and
+>   ../worktrees. Do not delete or clean any of them.
+
+**Build and setup.** The runtime diff against `52ac997` was empty at the
+start. The checkpoint `22e20c9` contains PROG-01, including the Claude skill
+symlink. The local Claude settings file remains ignored. The test apparatus
+uses Godot 4.5.1 Standard / Linux Release on the RTX 3050 Laptop,
+NVIDIA 580.159.03, X11 via XWayland, native 1920 × 1080 and Compatibility.
+Timing runs are uncapped with VSync off and Dummy audio. Captures use
+PulseAudio. The latest release PCK from the previous consolidation contains
+the render-layer fix. The protected Git refs, stash and worktrees were
+inventoried before review. The gameplay checks cover lore records
+`ARCA-003` and `ARCA-004`, with the traversable wing layout from `PROP-001`.
+
+**PERF-01.** Used the existing `profile_fuse_corridor.gd` on the Release
+export for two routes per process and scene. For cold processes, moved
+`~/.local/share/godot/app_userdata/ARCA/shader_cache` into the evidence
+directory and set `__GL_SHADER_DISK_CACHE=0`. Kept both caches enabled for
+warm processes. The first turn window runs from arrival at the mouth to one
+metre north of it. Restore uses the last 25 recorded frames around the E
+interaction. Each profiler process passed 22/0.
+
+| Mode | First turn max (ms, runs 1 / 2) | Restore max (ms, runs 1 / 2) | Whole maintenance max (ms, runs 1 / 2) |
+| --- | ---: | ---: | ---: |
+| Mission, cold | 7.367 / 7.481 | 6.410 / 6.668 | 63.06 / 9.31 |
+| Mission, warm | 7.479 / 6.546 | 6.326 / 7.067 | 8.92 / 10.08 |
+| Full Station, cold | 3.405 / 3.688 | 3.329 / 3.047 | 4.46 / 4.87 |
+| Full Station, warm | 3.745 / 4.106 | 4.184 / 3.713 | 5.07 / 8.22 |
+
+The separate 63.06 ms cold-only sample occurred on the return at X=1.36,
+Z=−9.51, yaw −1.53. Its 1.55 ms measured GPU work and 0.97 ms render CPU
+time are consistent with the cold scripted snap residual in PERF-01. It was
+outside the cover and absent in both warm modes. [Per-frame evidence and commands](../../.artifacts/m1-review/)
+
+**Art references.** B-03 reads as the operations office through the desk,
+consoles and keycard staging. H-01 reads as an infirmary through the beds
+and clinical stock. H-06 reads as washrooms through the sinks. H-02 reads
+more as storage than lived-in quarters on the captured approach. H-01 and
+H-02 have open centres (A, M2.06). The L1/L2 status labels sit close to the
+TPS camera path and loom in transition views (A, M2.07). Owner approval
+remains pending for the sample office, the common finish and asset library,
+and the damage/checkpoint/death presentation. [B-03, Sector B and wing stills](../../.artifacts/m1-review/video/) · [Lift sequence stills](../../.artifacts/m1-review/l1-baseline/)
+
+**140 ms investigation.** The source CSV places the 140.327 ms interval at
+4.404 s from the first recorded frame and 0.159 s after the first B-01 stage
+marker, during the first northbound walk in Full Station. The original
+process had a warm NVIDIA disk cache. The original sample has no markers
+for GL, loading or host scheduling, so it cannot establish a cause. The
+abbreviated walkthrough repeated that exact input prefix twice with both
+caches enabled and twice after clearing Godot's cache and disabling
+NVIDIA's cache. A GLX interposer timed shader compilation and linking,
+first draws and swaps, and the driver sampled viewport, physics and
+resource counters on slow gameplay frames. The cold trace recorded OpenGL
+link calls over 100 ms during preparation. No instrumented B-01 interval
+after the cover hit 17 ms. Warm maxima were 10.939 and 7.326 ms and cold
+maxima were 7.520 and 8.516 ms. There is no reproduction tying the original
+140 ms interval to a particular call. Treat it as an open attribution for
+a single first-process sample, with no reproduced warm-play blocker.
+[Trace harness and data](../../.artifacts/m1-review/)
+
+**Release comparison.** The final Linux Release with the two camera fixes
+repeated `review_station_lighting.gd -- OUTPUT route 3`, 106/0.
+Worst playable stage p99 was 7.546 ms at T2-threshold
+(`52ac997` reference 8.27 ms). The longest individual playable interval
+was 10.653 ms. T0 includes scene loading and covered preparation.
+
+The final export ran
+`station_walkthrough.gd -- OUTPUT --arca-fps-limit=0 --arca-vsync=off --runs=2`
+at 42/0 and 100 HP on both routes. L1 p99 was 7.502 / 7.556 ms
+(reference 7.205 / 7.431), terrace/Surface p99 5.804 / 5.555 ms
+(reference 5.245 / 5.366), and worst playable stage p99 7.611 / 8.228 ms
+on S3 (reference 8.146 / 7.803). The longest warm playable interval was
+11.238 ms in S3. Final B-01 maxima were 9.312 / 8.068 ms. Every playable
+stage met 8.33 ms.
+[Frame statistics](../../.artifacts/m1-review/stage-stats.txt)
+
+**Blocking finding B — L1 camera occlusion, fixed.** The ordinary L1
+walkthrough pose faces the entry from the command position
+`(0.92, 0.02, 60.94)`. The TPS camera was clear of colliders, but the
+rendered old B-04 static cabin covered Regina. Its `BackLiner` AABB
+intersected the line from the camera at `(0.92, 2.125, 62.376)` to her
+upper body. Hiding that part exposed a second obstruction mounted to it.
+Added the obsolete `EvacuationCarriage` assembly to the existing Full
+Station replacement list. The moving L1, its collision, and the static
+cabin in New Game retain their existing behavior. The focused
+`full_station_test.gd` check failed 37/1 before the fix and passed 37/0
+after it. A matched render shows Regina and the approach again.
+[Before](../../.artifacts/m1-review/lift-liner/L1-liner-visible.png) ·
+[After](../../.artifacts/m1-review/lift-fixed/L1-liner-absent.png)
+
+**Blocking finding B — B-02 overhead camera occlusion, fixed.** The
+normal TPS turn toward V2 from the reader at Z=42.6 hid Regina's head
+behind the east pipe. A mesh-triangle ray hit
+`EastRunFar/Module3/overhead_services` with the spring arm past the
+obstruction. The same sightline test failed along the near run.
+Added two level-layer box shapes fitted to the existing east service
+runs. The spring arm retracts against the pipe envelope, leaving the
+floor lane and render meshes in place. The route suite went from 115/2
+to 115/0, with station detail clearance 35/0. The generated resource and
+its builder both carry the same collider dimensions.
+[Before](../../.artifacts/m1-review/video-l1-only/V2.png) ·
+[After](../../.artifacts/m1-review/video/V2.png)
+
+**M1 checklist.** Timings are reported from uncapped Release data. Screen
+readback, PNG compression and video capture contribute their own stalls,
+so the FPS overlay in review images is unsuitable for benchmarking.
+
+```text
+M1 REVIEW SESSION   date: 2026-11-28   build: s2/consolidation
+OK / B = blocking / A = art for M2   + note
+
+[M1.04] B-01 camera turn: no clipping through service runs ......... OK, 180 camera collision and spring-arm samples and 12 stills at 30° intervals.
+[M1.04] Fuse corridor first turn: no freeze ......................... OK, 7.479 ms worst warm turn, including both modes.
+[M1.04] Power restore: no freeze .................................... OK, 7.067 ms worst warm restore, including both modes.
+[M1.04] Ambush: nobody snags on props, lanes clear .................. OK, continuous emergence without wall contact, three pursuit routes reached range, at most 28 stationary physics ticks per pursuit.
+[M1.04] B-02 camera at service runs and reader ..................... B fixed, spring arm retracts before the near and far pipes.
+[M1.04] B-04: lane to lift and raptor run open ...................... OK, player waypoints and completion, freight detection and physical path through the west shutter.
+[M1.04] L1 and terrace: no freeze or slow frames .................... B fixed, obsolete static lift dressing removed. Final L1 p99 7.502 / 7.556 ms and terrace 5.804 / 5.555 ms, both rides completed.
+[M1.04] Three wing rooms passable from D1 ........................... OK, automated Infirmary, Staff Quarters and Washrooms traversal.
+[M2.03] B-03 approved as the sample room (yes / no + why) ........... A, owner approval pending, see office still.
+[M2.04] Sector B finish and props read as one family ................ A, shared finish visible, inspect detached-looking item and speckled diagnostics station lettering in B-01.
+[M2.04] Three wing rooms read their purpose, same family ............ A, Infirmary and Washrooms read at TPS distance, Staff Quarters reads as storage from its approach.
+[M2.04] Library approved (yes / no + why) ........................... A, owner approval pending.
+[M3.05] Bite: health drops, red flash, Regina reacts ................ OK automated, actual bite 100 to 80 and red HUD flash, separate chest one-shot motion check.
+[M3.05] Medkit raises health ........................................ OK automated, office medkit 20 to 60 before saving.
+[M3.05] Checkpoint saves at the office terminal ..................... OK automated, real E and CHECKPOINT SAVED notice.
+[M3.05] Death reaction, nothing moves after death ................... OK automated, falling and final poses, frozen body and combat, cancelled EX-07 cues and SIGNAL LOST summary.
+[M3.05] Retry restores office, keycard, health, ammo ................ OK automated, office spawn, saved inventory fixture, 60 HP, 7/9 ammunition, removed medkit and settled hatch. The real keycard is collected and consumed by the completion traversal.
+[M3.05] Restart resets the whole mission ............................ OK automated, Backspace from DEMO COMPLETE restores fuse, closed hatch and 12/12 ammunition.
+Lowest FPS seen (warm run) and where: 89.0 instantaneous on S3, 121.5 FPS equivalent at the worst warm stage p99 (S3).
+Other defects: A, L1/L2 status labels loom in the TPS view. No art changes in this pass.
+```
+
+**Consolidated gate and launch.** `bash scripts/check.sh` passed 4,038
+assertions, 0 failures, including both camera regressions and the extended
+bite, medkit and pursuit checks. Ran the rendered
+`m1_rendered_review.gd -- OUTPUT --historic --arca-fps-limit=0 --arca-vsync=off`
+through the title and the ordinary New Game route to DEMO COMPLETE, then
+Backspace, 41/0 and 100 HP. Regina had at most ten stationary ticks in
+a commanded walk sample. The rendered harness emitted Godot's camera
+interpolation warnings during injected input. No script errors occurred
+in the verified run. Reviewed its 12 yaw stills and the completion and
+restart views. [Gate](../../.artifacts/m1-review/gate-final.log) · [New Game log and stills](../../.artifacts/m1-review/new-game-verified/)
+
+**Video and inspection.** Ran the existing
+`capture_station.gd -- OUTPUT --arca-fps-limit=120 --arca-vsync=off --capture`
+on the same final Release, 21/0 and 100 HP. The full traversal includes
+the real title, Sector B, the wings, terrace and L1 both ways. Reviewed
+the 55 captured stills and motion samples around B-03 and the three wing
+views. The label scale and speckling in the review notes remain for M2.
+Logged the B-01 diagnostics piece as a possible art placement issue
+from the yaw 270° still. The automated lifecycle checks leave the visual
+quality of the reactions and the owner's art judgment open.
+[Video, 6:51 at 1080p30 with stereo audio](../../.artifacts/m1-review/ARCA-M1-Full-Station.mp4) · [Stills](../../.artifacts/m1-review/video/)
+
+`bash scripts/run.sh --nvidia` opened the ARCA / CONTINUITY STATION
+title in the normal standalone window. The launcher was stopped after
+the smoke capture. [Branch title](../../.artifacts/m1-review/branch-launch.png)

@@ -12,6 +12,8 @@ func run() -> void:
 		room = current_scene
 		check(room.scene_file_path == "res://arca/full_station.tscn", "Full Station loads the continuous mission")
 		check(room.get_node_or_null("Station") != null, "Full Station contains the new wings")
+		check(not room.has_node("ExitLift/Dressing/EvacuationCarriage"),
+			"The working L1 replaces the static carriage that blocks the TPS view")
 		check(not room.power_restored and not room.lift_gate.slider.is_open,
 			"Full Station begins at the cold Sector B entry")
 		await lifecycle()

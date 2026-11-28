@@ -63,7 +63,12 @@ func retry_checks(terminal: Node3D) -> void:
 	check(reader_state() == "CLEARED", "The B-02 reader shows CLEARED once the gate opens")
 	room.enemy.health_component.current = 1
 	room.enemy.hit()
-	room.player.take_damage(40)
+	room.player.take_damage(80)
+	var medkit := room.get_node("ControlOffice/MedkitPickup") as Node3D
+	await move_player(medkit.global_position + Vector3(-1, -0.05, 0))
+	await press_e()
+	check(room.player.health_component.current == 60 and not is_instance_valid(medkit),
+		"The office medkit heals Regina by 40 HP before saving")
 	room.player.ammo_component.magazine = 7
 	room.player.ammo_component.reserve = 9
 	room.add_key_item(&"override_card")
@@ -97,6 +102,7 @@ func retry_checks(terminal: Node3D) -> void:
 	check(reader_state() == "CLEARED", "Retry restores the cleared B-02 reader with the open gate")
 	check(not is_instance_valid(room.fuse) and not is_instance_valid(room.enemy) and room.get_mission_summary()["kills"] == 1,
 		"Consumed pickups and killed predators are absent after retry")
+	check(not room.has_node("ControlOffice/MedkitPickup"), "Retry does not restore the used office medkit")
 	check(room.mission_seconds >= saved_clock - 0.1 and room.mission_seconds < saved_clock + 0.5,
 		"Retry continues the mission clock from the saved time")
 	await frames(60)

@@ -235,6 +235,9 @@ func run() -> void:
 			break
 		await frames(1)
 	check(room.player.health_component.current == 80, "One bite subtracts exactly 20 HP")
+	var flash := room.hud.get_node("Frame/DamageFlash") as ColorRect
+	check(room.hud.health_bar.value == 80 and flash.color.r > flash.color.g and flash.color.a > 0.0,
+		"The real bite updates the health bar and shows a red flash")
 	await frames(25)
 	check(room.player.health_component.current == 80, "The bite does not damage the player every frame")
 

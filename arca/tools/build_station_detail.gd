@@ -303,6 +303,9 @@ func build_b02() -> Node3D:
 	# Services run along the east wall, outside the lane, and skip the raised crate bay.
 	overhead_run(corridor, "EastRunNear", Vector3(1.55, 0, 0.6), Vector3(1.55, 0, 16.4), CORRIDOR_CEILING)
 	overhead_run(corridor, "EastRunFar", Vector3(1.55, 0, 22.6), Vector3(1.55, 0, 29.6), CORRIDOR_CEILING)
+	# Match the service meshes so the TPS spring arm retracts before them.
+	solid(corridor, "EastRunNearCollision", Vector3(0.56, 0.33, 15.825), Vector3(1.55, 2.335, 8.5), "")
+	solid(corridor, "EastRunFarCollision", Vector3(0.56, 0.33, 7.25), Vector3(1.55, 2.335, 26.1), "")
 	print_label(corridor, "CheckpointHeader", "CHECKPOINT  /  PRESENT BADGE", Vector3(1.97, 2.12, 25.0), -90, 0.0034, SIGN_TEXT)
 
 	var paint := group(root, "FloorPaint")

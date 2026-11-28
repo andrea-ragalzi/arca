@@ -30,6 +30,12 @@ Workflow: [docs/PARALLEL_DEVELOPMENT.md](docs/PARALLEL_DEVELOPMENT.md). Briefs a
 - Validation: gate 4,029/0 with the new progress check; validator rejects a stale block, done without evidence, a third in-progress task, broken links, unknown commits and frozen-milestone work. See [PROG-01](docs/tasks/PROG-01.md).
 - Remaining: None for tracking. Roadmap revised on 2026-11-28: slice design tasks M2.01/M2.09–M2.11 before environment work, `depends` validation, renderer check M1.07, backups kept.
 
+## M1.06
+
+- Status: In progress on `s2/consolidation`, with the L1 and B-02 camera blockers corrected and the owner-delegated rendered review underway.
+- Validation: [M1 automated review](docs/tasks/S2-CONSOLIDATION.md#m1-automated-review-2026-11-28).
+- Remaining: Complete the final release walkthrough, capture, gate and local merge after acceptance.
+
 ## Completed and integrated
 
 S1-00 to S1-13, D-01 to D-05 and S2-01 to S2-11 are on `main`; S2-12 to S2-FULL are on `s2/consolidation`. Each has its record in `docs/tasks/`. Open human checks from those records are collected in [docs/PLAYTESTS.md](docs/PLAYTESTS.md).

@@ -31,10 +31,11 @@
 goal = "A playable 15–20 minute vertical slice aboard the station, with Regina and the Troodon."
 method = "One active milestone, at most two tasks in progress, at most three next tasks."
 
-stable_build = "None designated yet (M1.06). Candidate: `s2/consolidation` @ `52ac997`, gate 4,029/0 and release benchmark on 2026-11-28, waiting for your playtest. Last merge into `main`: `848522a` (2026-11-25). All Git backups are kept."
+stable_build = "None designated yet (M1.06). Candidate: `s2/consolidation` @ `52ac997`, gate 4,029/0 and release benchmark on 2026-11-28, under owner-delegated automated rendered review. Last merge into `main`: `848522a` (2026-11-25). All Git backups are kept."
 
 blockers = [
-	"Your [M1 review session](docs/PLAYTESTS.md#m1-review-session) (one F5 playtest) decides M1.04, M2.03, M2.04 and M3.05, and gates M1.06. Only blocking defects are fixed in M1; art imperfections go to M2.",
+	"Owner review remains open for M2.03, M2.04 and M3.05.",
+	"The delegated [M1 automated review](docs/tasks/S2-CONSOLIDATION.md#m1-automated-review-2026-11-28) gates M1.04 and M1.06.",
 ]
 
 parking = "Advanced RPG systems, complex companions, new species, final cinematics, full voice acting, advanced crafting and engine changes stay out of scope. New ideas go to the existing backlog and do not become active tasks automatically."
@@ -82,7 +83,7 @@ evidence = [
 id = "M1.04"
 title = "Resolve conflicts, duplicates and regressions."
 status = "review"
-note = "No conflicts or duplicate drafts remained; PERF-01 and the render-layer regression are fixed. Confirm in the M1 review session that the new props cause no camera clipping, blocked lanes or raptor snagging. Open: one unattributed 140 ms first-run frame in B-01."
+note = "No conflicts or duplicate drafts remained; PERF-01 and the render-layer regression are fixed. Fixed the obsolete static cabin blocking the L1 camera in Full Station and the B-02 overhead pipe collision. Final rendered verification is underway. One first-process 140 ms B-01 interval remains unattributed; it did not recur in matched cold and warm traces."
 evidence = [
 	"[PERF-01](docs/tasks/PERF-01.md)",
 	"[uncommitted work audit](docs/tasks/S2-CONSOLIDATION.md#uncommitted-work)",
@@ -114,7 +115,7 @@ evidence = [
 [[milestone.task]]
 id = "M1.06"
 title = "Create a stable reference build."
-status = "todo"
+status = "in_progress"
 depends = ["M1.04", "M1.05", "M1.07"]
 note = "Fix the blocking defects from the M1 review session (art imperfections go to M2), rerun the affected checks and the final gate, launch the game, merge `s2/consolidation` into `main` locally (no push) and record the reference commit here. Keep every Git backup (`refs/backup/2026-11-27/*`, the pre-consolidation stash, the old worktrees); remove them only with your explicit authorization."
 
@@ -162,14 +163,14 @@ note = "Headless collision and route suites pass on the current build. Lift stat
 id = "M2.03"
 title = "Complete and approve a sample room."
 status = "review"
-note = "B-03 control office benchmark room is built. Needs your art approval in the M1 review session."
+note = "B-03 needs owner approval as the sample room. Review the control office at TPS distance (workstation, wet floor, lighting and keycard visibility) in the M1 report and .artifacts/m1-review/video/B-03.png."
 evidence = ["[S2-13](docs/tasks/S2-13.md)"]
 
 [[milestone.task]]
 id = "M2.04"
 title = "Consolidate the modular library of architecture, furniture and materials."
 status = "review"
-note = "Environment kit, shared station finish, detail family and finish library exist. Needs your art acceptance in the M1 review session."
+note = "The environment kit and common station finish still need owner acceptance. Inspect B-01, B-02 and B-04 and compare H-01 Infirmary, H-02 Staff Quarters and H-06 Washrooms in .artifacts/m1-review/video/."
 evidence = [
 	"[D-01](docs/tasks/D-01.md), [S2-11](docs/tasks/S2-11.md)",
 	"`19271fc`",
@@ -187,14 +188,14 @@ id = "M2.06"
 title = "Furnish the slice spaces with environmental storytelling and service continuity."
 status = "todo"
 depends = ["M2.03", "M2.04", "M2.05"]
-note = "Partial: Sector B and all wing rooms are dressed (`b9c18f1`); wing centres stay open."
+note = "Partial: Sector B and all wing rooms are dressed (`b9c18f1`). M1 art review: H-01 and H-02 centres are open and H-02 storage dominates its TPS view. Inspect the detached-looking dark piece next to B-01 Transfer Diagnostics at yaw 270 degrees. See the M1 report."
 
 [[milestone.task]]
 id = "M2.07"
 title = "Complete materials, lighting and atmosphere of the slice spaces."
 status = "todo"
 depends = ["M2.05"]
-note = "Partial: task lighting and wet finishes ([S2-12](docs/tasks/S2-12.md)). No trim sheets, decals or baked lighting. Stay on Compatibility; baking lightmaps needs a temporary Forward+ editor copy (S2-13)."
+note = "Partial: task lighting and wet finishes ([S2-12](docs/tasks/S2-12.md)). M1 art review: L1/L2 doorway labels loom at TPS distance and B-01 diagnostics lettering shows speckling in the stills. No trim sheets, decals or baked lighting. Keep Compatibility."
 
 [[milestone.task]]
 id = "M2.08"
@@ -238,7 +239,7 @@ note = "Vertical aim accepted on 2026-11-22 and the ammunition economy on 2026-1
 id = "M3.05"
 title = "Complete health, damage, death and restart."
 status = "review"
-note = "Health, damage, death reaction, restart and the in-memory checkpoint are implemented and in the gate. Needs your F5 check in the M1 review session."
+note = "Owner review remains open for bite and death presentation. Automated suites verified the bite and red HUD flash, hit/death clips, office medkit, checkpoint replay and reset. See the M1 report and .artifacts/m1-review/suites/."
 evidence = [
 	"[S1-06](docs/tasks/S1-06.md), [S1-08](docs/tasks/S1-08.md)",
 	"suites `economy`, `checkpoint`, `regina_player` in the 4,029/0 gate",
