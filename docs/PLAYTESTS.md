@@ -2,7 +2,152 @@
 
 This page keeps the detailed feature notes and manual **F5/F6** checklists that support the [README](../README.md). Each section records what a human tester should look at, and which results the user has already accepted. Automated coverage is described in [VALIDATION.md](VALIDATION.md); headless checks cannot confirm visual quality, audio mix or GPU performance.
 
+## M1 review session
+
+One F5 session of about 40 minutes decides four roadmap tasks: **M1.04**
+(no regressions in the consolidated build), **M2.03** (B-03 sample room art),
+**M2.04** (modular library and station finish) and **M3.05** (health, damage,
+death and restart). It replaces the consolidated playtest below as the gate
+for the stable build. That checklist's audio, EX-07 listening and display
+cadence items move to M4.06, M5.06 and M2.07.
+
+### 1. Start the build
+
+1. Close every Godot window.
+2. In a terminal:
+
+   ```bash
+   cd ~/Workspace/ARCA
+   git branch --show-current     # expect: s2/consolidation
+   git diff --stat 52ac997 -- arca player enemies menu effects_shared addons project.godot
+                                 # expect: no output (game identical to 52ac997)
+   bash scripts/editor.sh --nvidia
+   ```
+
+3. Wait for the editor's import bar to finish, then press **F5**. The title
+   reads *ARCA / CONTINUITY STATION*.
+4. Play at 1920 × 1080 with sound on. Leave the frame limit uncapped (**F4**
+   cycles uncapped, 120 and 60). Press **F3** to read FPS when something
+   feels slow. A black *PREPARING STATION* cover of about 1 s is
+   expected (up to 12 s on a cold first launch).
+
+### 2. Part A: New Game, Sector B (about 25 minutes)
+
+Choose **New Game**. The tag in brackets says which task each step decides.
+
+1. **B-01 maintenance, spawn.** Turn the camera slowly through a full circle.
+   Look at the walls, floor, ceiling and the repair props: manifold, pumps,
+   tool chest, cart, switchboard, spares racks, lockers. *[M2.04, M1.04]*
+2. **Fuse corridor.** Enter the yellow *SERVICE / FUSE ACCESS* corridor, find
+   the fuse behind the far screen and take it with **E**. Watch for a freeze
+   on the first turn into the corridor. *[M1.04]*
+3. **Power and hatch.** Install the fuse at the panel with **E**. Watch for a
+   freeze when power returns. When the raptor comes out of the hatch, **let it
+   bite you once**: the health bar must drop, the screen flash red and Regina
+   react. Then fight (right mouse to aim, left to fire) or evade. Watch whether
+   the raptor, Regina or the camera catch on props. *[M3.05, M1.04]*
+4. **B-02 security.** Go through the powered door. Do not linger near the
+   sleeping raptor. Check that *SECURITY CONTROL* and the boards are readable
+   from the normal camera. *[M2.04]*
+5. **B-03 control office (sample room).** Stop at the door for ten seconds,
+   then walk around the room once. Judge it as the quality bar for every
+   other room: does it read as a working station control office, are the
+   materials, furniture, lighting and wet floor credible at TPS distance, is
+   anything floating, flickering or out of scale? *[M2.03]*
+6. **Office items.** Take the keycard from the back workstation. If you are
+   hurt, take the medkit and check that health rises. Save at the checkpoint
+   terminal with **E** and read the confirmation. *[M3.05]*
+7. **Die on purpose.** Head towards the exit lift and stand still when a
+   raptor attacks until Regina dies. Check: she plays a death reaction (no
+   frozen pose), the raptor stops, nothing keeps moving or playing, and the
+   panel shows the run summary. *[M3.05]*
+8. **Retry.** Choose **RETRY FROM CHECKPOINT**. Check: you are back in the
+   office with the keycard, the same health and ammunition as when you saved,
+   the medkit you used is gone and the hatch stays settled. *[M3.05]*
+9. **B-04 logistics and lift.** Look at the weigh station, forklift bay,
+   staging bays and floor markings. The lane to the lift and the raptor's run
+   from the west doorway must stay open. Use the keycard on the far door and
+   step onto the green marker in the cabin: *DEMO COMPLETE*. *[M1.04, M2.04]*
+10. **Restart.** On the *DEMO COMPLETE* panel press **Backspace**. Check that
+    the mission starts from the beginning with the fuse back in place, full
+    starting ammunition and a closed hatch. Then press **F8** in the editor to
+    stop the game and **F5** to start it again. *[M3.05]*
+
+### 3. Part B: Full Station (about 15 minutes)
+
+1. Choose **New Game / Full Station**. Repeat Sector B quickly: fuse, power,
+   keycard, the B-02 reader, then enter the B-04 hall. The HUD then says
+   *SECURITY CLEARED / Return to the D1 habitation reader in B-02*.
+2. Open D1 and walk through **three wing rooms** (for example ward,
+   quarters and washrooms). For each, ask: does the furniture tell you what
+   the room is for, and does it match the Sector B family? Note props that
+   block a door or a camera turn. *[M2.04, M1.04]*
+3. Go back to B-04, take lift **L1** up to the terrace and back down once.
+   Watch for a freeze or slow frames in the lift and on the terrace. *[M1.04]*
+
+### 4. Defects to report
+
+Report anything below with the room, what you saw and how to repeat it.
+A screenshot (Print Screen) helps.
+
+- Crash, soft-lock, or an objective or door that will not respond.
+- Camera passing through walls or props, or a prop hiding Regina.
+- Regina or a raptor stuck on a prop; a prop blocking a door or lane.
+- A visible freeze (half a second or more), or F3 staying below 120 FPS in a warm run (the target is 120 FPS at 1080p).
+- Floating, sunken, flickering or wrongly sized props; missing or pink textures.
+- Signs or labels unreadable from the normal camera.
+- Death: frozen pose, damage after death, sound or movement continuing.
+- Retry or restart restoring the wrong health, ammunition, items or doors.
+- Anything in B-03 or the wing rooms that you would not accept as final art.
+
+### 5. Blocking or art?
+
+Only **blocking** defects are fixed before the stable build (M1.06). **Art**
+imperfections are recorded and handled in M2.
+
+| Blocking: fixed in M1 | Art: recorded for M2 |
+| --- | --- |
+| Crash, soft-lock, objective, door or interaction that fails | Material, colour, wear or lighting you dislike |
+| Regina, a raptor or the camera stuck; a prop blocking a door or the route | Props that look sparse, repetitive, generic or out of place but do not block play |
+| Camera that hides Regina or the threat during play | Minor intersections or small floating props away from the path |
+| Freeze of half a second or more, or a warm run below 120 FPS | Signs that read poorly but do not hide where to go |
+| Health, damage, death, retry or restart giving the wrong result; anything moving after death | Death or hit animation quality (M3) when the result is correct |
+| Something that worked on `main` and no longer works | B-03 or library not approved as final art (M2.03 and M2.04 return to M2 with your notes) |
+
+When unsure, mark it **B** and add a note; I will classify it and tell you.
+
+### 6. Checklist
+
+Copy this into your reply and fill it in while you play. Mark each line
+**OK**, **B** (blocking) or **A** (art, for M2) and add a short note.
+
+```text
+M1 REVIEW SESSION   date: ______   build: s2/consolidation @ 52ac997
+OK / B = blocking / A = art for M2   + note
+
+[M1.04] B-01 camera turn: no clipping through service runs ......... __
+[M1.04] Fuse corridor first turn: no freeze ......................... __
+[M1.04] Power restore: no freeze .................................... __
+[M1.04] Ambush: nobody snags on props, lanes clear .................. __
+[M1.04] B-04: lane to lift and raptor run open ...................... __
+[M1.04] L1 and terrace: no freeze or slow frames .................... __
+[M2.03] B-03 approved as the sample room (yes / no + why) ........... __
+[M2.04] Sector B finish and props read as one family ................ __
+[M2.04] Three wing rooms read their purpose, same family ............ __
+[M2.04] Library approved (yes / no + why) ........................... __
+[M3.05] Bite: health drops, red flash, Regina reacts ................ __
+[M3.05] Medkit raises health ........................................ __
+[M3.05] Checkpoint saves at the office terminal ..................... __
+[M3.05] Death reaction, nothing moves after death ................... __
+[M3.05] Retry restores office, keycard, health, ammo ................ __
+[M3.05] Restart resets the whole mission ............................ __
+Lowest FPS seen (warm run) and where: ______
+Other defects: ______
+```
+
 ## Consolidated playtest for `s2/consolidation`
+
+Superseded as the stable-build gate by the [M1 review session](#m1-review-session). Kept for reference.
 
 One pass covers every human check still open on the integration branch. Use
 the real game with **F5** on the RTX 3050 setup at 1080p. Note each result

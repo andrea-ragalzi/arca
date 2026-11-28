@@ -128,10 +128,50 @@ chapter stills from the same run are beside it in `final/video/`. This run
 used the export before the render-layer fix; the fix affects lift and
 surface frame time only.
 
+### Renderer coherence check (2026-11-28)
+
+Question: is keeping Compatibility consistent with the Forward+ results
+already recorded? No renderer setting was changed and no new benchmark was
+run; this compares the existing evidence.
+
+| Evidence | Compatibility | Forward+ | Source |
+| --- | ---: | ---: | --- |
+| S2-12 route, warm p99 (four runs) | 5.80–6.37 ms | 3.07–4.51 ms | [S2-13](S2-13.md#renderer-decision) |
+| S2-12 route, first-run max | 28.33 ms | 8.89 ms | [S2-13](S2-13.md#renderer-decision) |
+| B-03 art sweep, engine video memory | 163.8 MiB | 331.7 MiB | [S2-13](S2-13.md#renderer-decision) |
+| VIS-01 sandbox, baseline p99 by stage | 3.42–4.03 ms | 2.47–3.10 ms | [VIS-01 report](../../VISUAL_TECHNOLOGY_REPORT.md) |
+| Current build (Compatibility only), route / worst stage p99 | 5.5–6.5 / 7.7–8.3 ms | not measured | [release verification](#release-verification) |
+
+Findings:
+
+- The decision is consistent with the evidence. Forward+ needed 25–45% less
+  frame time, but Compatibility meets the 8.33 ms per-stage budget used by the S2-12
+  benchmark on every stage of the current build, with half the video memory
+  on the 4 GiB RTX 3050 Laptop. The higher Compatibility first-run maximum is
+  consistent with the OpenGL shader-variant stalls diagnosed in PERF-01,
+  which the warmup now removes for warm caches.
+- No slice feature needs Forward+. SSAO gave only a subtle contact benefit in
+  B-03; SSR, SSIL and volumetric fog are not used. Lightmap playback works on
+  Compatibility; only baking needs a RenderingDevice editor, which S2-13
+  already handles with a temporary Forward+ copy.
+- Two limits: the Forward+ numbers predate the Sector B detail layer (about
+  +2 ms at the heaviest stage), so there is no A/B on the current build; and
+  B-02 threshold and S3 miss the 144 FPS (6.94 ms) figure that the release
+  notes call a goal. The budget that the benchmark enforces is 8.33 ms.
+
+**Owner decision (2026-11-28):** the binding performance target is **120 FPS
+at 1920 × 1080**, an 8.33 ms p99 per benchmark stage, on Compatibility. The
+144 FPS figure is not a target. Every stage of the current build meets it.
+
+Revisit the renderer only if the slice needs a Forward+-only effect that the
+owner approves, or if a slice stage stays above its frame budget on
+Compatibility after optimization. Either case needs a fresh matched A/B of
+the current build in both renderers before any change.
+
 ### Open after this pass
 
-- Human checks in the [consolidated playtest](../PLAYTESTS.md#consolidated-playtest-for-s2-consolidation).
+- Human checks in the [M1 review session](../PLAYTESTS.md#m1-review-session), which replaces the consolidated playtest as the gate.
 - Art: open wing centres, no trim sheets, decals or baked lighting, and no reference footage reviewed.
 - Pre-existing: lift door status labels sit at 2.39 m, in the TPS camera band, and fill the view at the L2 landing. N1 bedding and the lower EX-07 physical handoffs remain open (S2-FULL).
-- Performance: the unattributed 140 ms first-run frame in B-01, and the 7.7–8.3 ms B-02 threshold and S3 stages against the 144 FPS goal.
-- Old task worktrees under `../ARCA-wt/` and the `refs/backup/2026-11-27/*` refs can be removed after `main` contains this branch.
+- Performance: the unattributed 140 ms first-run frame in B-01. B-02 threshold and S3 (7.7–8.3 ms p99) meet the 120 FPS target with little margin.
+- Keep the old task worktrees under `../ARCA-wt/`, the `refs/backup/2026-11-27/*` refs and the pre-consolidation stash until the stable reference build (M1.06) is validated. Remove them only with the owner's authorization.

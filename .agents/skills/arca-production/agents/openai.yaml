@@ -1,0 +1,4 @@
+interface:
+  display_name: "ARCA Production"
+  short_description: "Keep the roadmap and README progress current"
+  default_prompt: "Use $arca-production to reconcile docs/roadmap.toml with the finished work and regenerate the README progress section."

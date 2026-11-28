@@ -4,11 +4,13 @@ Workflow: [docs/PARALLEL_DEVELOPMENT.md](docs/PARALLEL_DEVELOPMENT.md). Briefs a
 
 **Rule:** each branch edits only its own section below, in the same commit as its work. Keep each section to four lines. Put details in `docs/tasks/<ID>.md` under `## Record`.
 
+**Milestones:** this board tracks technical execution tasks. Milestone (M) status lives only in [docs/roadmap.toml](docs/roadmap.toml), shown as the progress section at the top of [README.md](README.md#development-progress); see the `arca-production` skill.
+
 ## S2-CONSOLIDATION: One build with every Sprint 2 task
 
 - Status: Integration branch `s2/consolidation` from `a0008e0`. Contains S2-12, S2-13, S2-14, S2-14-AUDIO, EXT-01, EXT-02, DOC-01, VIS-01, LORE-01, S2-15 and S2-FULL. Not yet merged into `main`.
 - Validation: Final gate 4,029/0, lore 21/15; Release runs: S2-12 route 106/0, full walkthrough 42/0 (route p99 5.5–5.8 ms, all stages ≤ 8.33 ms), 6:51 video with audio. See [S2-CONSOLIDATION](docs/tasks/S2-CONSOLIDATION.md#release-verification).
-- Remaining: Consolidated human playtest ([checklist](docs/PLAYTESTS.md#consolidated-playtest-for-s2-consolidation)), then merge into `main`.
+- Remaining: Owner's [M1 review session](docs/PLAYTESTS.md#m1-review-session), blocking fixes only (art goes to M2), then local merge into `main` (M1.06). Target 120 FPS at 1080p on Compatibility. All Git backups are kept.
 
 ## PERF-01: Fuse-corridor and power-restore stalls
 
@@ -21,6 +23,12 @@ Workflow: [docs/PARALLEL_DEVELOPMENT.md](docs/PARALLEL_DEVELOPMENT.md). Briefs a
 - Status: Sector B detail layer and 612 programme modules across all 30 wing rooms on `s2/consolidation`.
 - Validation: Gate 4,028/0, detail test 34/0, full-station walkthrough 21/0, 62 matched before/after stills. See [S2-CONSOLIDATION](docs/tasks/S2-CONSOLIDATION.md#station-art-pass).
 - Remaining: Human art acceptance; wing centres stay open; no trim sheets, decals or baked lighting yet.
+
+## PROG-01: README development progress
+
+- Status: Roadmap M1–M7 in `docs/roadmap.toml`, reconciled with the repository on 2026-11-28; `scripts/update_progress.py` generates the README section; `--check` runs in `scripts/check.sh`. Rules in AGENTS.md, CLAUDE.md and `.agents/skills/arca-production/`.
+- Validation: gate 4,029/0 with the new progress check; validator rejects a stale block, done without evidence, a third in-progress task, broken links, unknown commits and frozen-milestone work. See [PROG-01](docs/tasks/PROG-01.md).
+- Remaining: None for tracking. Roadmap revised on 2026-11-28: slice design tasks M2.01/M2.09–M2.11 before environment work, `depends` validation, renderer check M1.07, backups kept.
 
 ## Completed and integrated
 

@@ -1,0 +1,478 @@
+# ARCA roadmap: the single source of truth for milestone (M) task status.
+#
+# Edit only this file, then regenerate the README progress section:
+#   python3 scripts/update_progress.py          # rewrite README.md
+#   python3 scripts/update_progress.py --check  # validate; part of scripts/check.sh
+#
+# status: "todo" | "in_progress" | "review" | "blocked" | "done"
+#   done        verified, integrated and, where needed, approved by the owner.
+#               Requires at least one evidence entry (commit, test, report,
+#               screenshot or video) and every dependency done.
+#   review      complete, waiting for the owner's visual or playtest approval.
+#               Requires a note saying what to approve.
+#   blocked     requires a note naming the blocker.
+#   in_progress at most two at a time, only in the active milestone unless the
+#               note documents a blocking dependency.
+#   todo        not yet validated; work may already exist (say so in the note).
+# Partially finished work stays "todo" with a note.
+#
+# Task IDs are stable and never renumbered. The order of tasks in this file is
+# the execution order: `depends` may only name tasks listed earlier, which
+# rules out forward and circular dependencies.
+#
+# Design-before-build rule: the slice perimeter, narrative path, puzzles,
+# encounters, interactions, mechanics and Troodon spatial requirements are
+# specified in M2 (documents only). M3, M4 and M5 implement those
+# specifications; nothing from a later milestone is implemented early.
+#
+# Technical detail lives in docs/tasks/<ID>.md and TASK.md; link to it from
+# evidence instead of repeating it here. Paths are relative to the repository root.
+
+goal = "A playable 15–20 minute vertical slice aboard the station, with Regina and the Troodon."
+method = "One active milestone, at most two tasks in progress, at most three next tasks."
+
+stable_build = "None designated yet (M1.06). Candidate: `s2/consolidation` @ `52ac997`, gate 4,029/0 and release benchmark on 2026-11-28, waiting for your playtest. Last merge into `main`: `848522a` (2026-11-25). All Git backups are kept."
+
+blockers = [
+	"Your [M1 review session](docs/PLAYTESTS.md#m1-review-session) (one F5 playtest) decides M1.04, M2.03, M2.04 and M3.05, and gates M1.06. Only blocking defects are fixed in M1; art imperfections go to M2.",
+]
+
+parking = "Advanced RPG systems, complex companions, new species, final cinematics, full voice acting, advanced crafting and engine changes stay out of scope. New ideas go to the existing backlog and do not become active tasks automatically."
+
+# ---------------------------------------------------------------------------
+[[milestone]]
+id = "M1"
+title = "Build consolidation"
+goal = "One stable, reproducible build."
+
+[[milestone.task]]
+id = "M1.01"
+title = "Inventory branches, worktrees and local changes."
+status = "done"
+evidence = [
+	"[S2-CONSOLIDATION starting state](docs/tasks/S2-CONSOLIDATION.md#starting-state-2026-11-27)",
+	"`fc7f384`",
+	"backup refs `refs/backup/2026-11-27/*`",
+	"re-checked 2026-11-28: no branch unmerged into `s2/consolidation`",
+]
+
+[[milestone.task]]
+id = "M1.02"
+title = "Integrate the graphics work."
+status = "done"
+note = "S2-12 to S2-15, EXT-01/02, VIS-01 and the station art pass are on `s2/consolidation`. Art approval is tracked under M2."
+evidence = [
+	"`fc7f384`, `19271fc`, `b9c18f1`, `52ac997`",
+	"[station art pass](docs/tasks/S2-CONSOLIDATION.md#station-art-pass)",
+	"gate 4,029/0 (`.artifacts/consolidation/gate-final.log`)",
+]
+
+[[milestone.task]]
+id = "M1.03"
+title = "Integrate the gameplay work."
+status = "done"
+note = "S2-FULL, S2-14-AUDIO and the PERF-01 warmup fix are on `s2/consolidation`."
+evidence = [
+	"`fc7f384`, `d62153c`",
+	"[integration branch](docs/tasks/S2-CONSOLIDATION.md#integration-branch)",
+	"gate 4,029/0",
+]
+
+[[milestone.task]]
+id = "M1.04"
+title = "Resolve conflicts, duplicates and regressions."
+status = "review"
+note = "No conflicts or duplicate drafts remained; PERF-01 and the render-layer regression are fixed. Confirm in the M1 review session that the new props cause no camera clipping, blocked lanes or raptor snagging. Open: one unattributed 140 ms first-run frame in B-01."
+evidence = [
+	"[PERF-01](docs/tasks/PERF-01.md)",
+	"[uncommitted work audit](docs/tasks/S2-CONSOLIDATION.md#uncommitted-work)",
+	"`d62153c`, `52ac997`",
+]
+
+[[milestone.task]]
+id = "M1.05"
+title = "Run tests and benchmarks on the integrated build."
+status = "done"
+evidence = [
+	"[release verification](docs/tasks/S2-CONSOLIDATION.md#release-verification)",
+	"gate 4,029/0; S2-12 release route 106/0; full-station walkthrough 42/0",
+	"video `.artifacts/consolidation/final/ARCA-Consolidated-Full-Station.mp4`",
+	"`52ac997`",
+]
+
+[[milestone.task]]
+id = "M1.07"
+title = "Confirm the renderer against the recorded Forward+ benchmarks."
+status = "done"
+note = "Owner decision 2026-11-28: target 120 FPS at 1080p (8.33 ms p99 per stage), Compatibility kept. Compatibility meets that budget on every stage, uses half the video memory, and the slice needs no Forward+-only feature. Forward+ needed 25–45% less frame time, so revisit only on the conditions in the record, with a fresh matched A/B on the current build."
+evidence = [
+	"[renderer coherence check](docs/tasks/S2-CONSOLIDATION.md#renderer-coherence-check-2026-11-28)",
+	"[S2-13 renderer decision](docs/tasks/S2-13.md#renderer-decision)",
+	"[VIS-01 report](VISUAL_TECHNOLOGY_REPORT.md)",
+]
+
+[[milestone.task]]
+id = "M1.06"
+title = "Create a stable reference build."
+status = "todo"
+depends = ["M1.04", "M1.05", "M1.07"]
+note = "Fix the blocking defects from the M1 review session (art imperfections go to M2), rerun the affected checks and the final gate, launch the game, merge `s2/consolidation` into `main` locally (no push) and record the reference commit here. Keep every Git backup (`refs/backup/2026-11-27/*`, the pre-consolidation stash, the old worktrees); remove them only with your explicit authorization."
+
+# ---------------------------------------------------------------------------
+[[milestone]]
+id = "M2"
+title = "Station and interior environments"
+goal = "A traversable, coherent and visually credible station, built only after the slice is specified."
+
+[[milestone.task]]
+id = "M2.01"
+title = "Define the vertical slice perimeter and narrative path."
+status = "todo"
+note = "Design only, in [DESIGN](docs/DESIGN.md), checked against the [lore records](docs/lore/README.md): start and end, the spaces crossed, story beats and a 15–20 minute timing. Needs your approval. Sector B and the full station already exist ([S2-15](docs/tasks/S2-15.md), [S2-FULL](docs/tasks/S2-FULL.md))."
+
+[[milestone.task]]
+id = "M2.09"
+title = "Specify the slice puzzles, encounters, interactions and required mechanics."
+status = "todo"
+depends = ["M2.01"]
+note = "Design only: the list M3, M4 and M5 must implement, marking what already works (fuse, keycard, EX-07, T-02, checkpoint, raptor encounters). No implementation of later milestones."
+
+[[milestone.task]]
+id = "M2.10"
+title = "Specify the Troodon spatial requirements."
+status = "todo"
+depends = ["M2.01"]
+note = "Reference body size and clearances for service voids, the den and resting pocket, grilles, sightlines, encounter rooms and navigation. The current duct capsule is 0.58 × 0.74 m and must be checked against the animal (Q-005). The owner decides Troodon role, routes and placement (PROP-003, Q-005 in [OPEN_QUESTIONS](docs/lore/OPEN_QUESTIONS.md)) during this task."
+
+[[milestone.task]]
+id = "M2.11"
+title = "Classify every existing space as slice, future chapter or parked."
+status = "todo"
+depends = ["M2.01"]
+note = "Sector B, the 30 wing rooms, terrace, freight yard and plant. Only slice spaces receive further work in M2; the rest stay as they are."
+
+[[milestone.task]]
+id = "M2.02"
+title = "Validate greybox, dimensions, collisions, camera and encounter spaces of the slice."
+status = "todo"
+depends = ["M2.09", "M2.10", "M2.11"]
+note = "Headless collision and route suites pass on the current build. Lift status labels sit in the TPS camera band."
+
+[[milestone.task]]
+id = "M2.03"
+title = "Complete and approve a sample room."
+status = "review"
+note = "B-03 control office benchmark room is built. Needs your art approval in the M1 review session."
+evidence = ["[S2-13](docs/tasks/S2-13.md)"]
+
+[[milestone.task]]
+id = "M2.04"
+title = "Consolidate the modular library of architecture, furniture and materials."
+status = "review"
+note = "Environment kit, shared station finish, detail family and finish library exist. Needs your art acceptance in the M1 review session."
+evidence = [
+	"[D-01](docs/tasks/D-01.md), [S2-11](docs/tasks/S2-11.md)",
+	"`19271fc`",
+]
+
+[[milestone.task]]
+id = "M2.05"
+title = "Complete and freeze the architecture of the slice rooms and corridors."
+status = "todo"
+depends = ["M2.02"]
+note = "Freeze point for the station layout, after the Troodon requirements are in. Sector B and 30 wing rooms already exist."
+
+[[milestone.task]]
+id = "M2.06"
+title = "Furnish the slice spaces with environmental storytelling and service continuity."
+status = "todo"
+depends = ["M2.03", "M2.04", "M2.05"]
+note = "Partial: Sector B and all wing rooms are dressed (`b9c18f1`); wing centres stay open."
+
+[[milestone.task]]
+id = "M2.07"
+title = "Complete materials, lighting and atmosphere of the slice spaces."
+status = "todo"
+depends = ["M2.05"]
+note = "Partial: task lighting and wet finishes ([S2-12](docs/tasks/S2-12.md)). No trim sheets, decals or baked lighting. Stay on Compatibility; baking lightmaps needs a temporary Forward+ editor copy (S2-13)."
+
+[[milestone.task]]
+id = "M2.08"
+title = "Verify the slice environments with a TPS traversal and benchmark."
+status = "todo"
+depends = ["M2.06", "M2.07"]
+note = "Environment traversal with the existing encounters. The full slice playthrough belongs to M5.08."
+
+# ---------------------------------------------------------------------------
+[[milestone]]
+id = "M3"
+title = "Regina and core gameplay"
+goal = "A character that is pleasant to control, with the mechanics the slice specification requires."
+
+[[milestone.task]]
+id = "M3.01"
+title = "Complete Regina's model, rig and materials."
+status = "todo"
+note = "Prototype integration in the field outfit ([S2-03](docs/tasks/S2-03.md)); shoulder and costume clipping, placeholder handgun, F6 acceptance pending ([REGINA](docs/REGINA.md))."
+
+[[milestone.task]]
+id = "M3.02"
+title = "Polish TPS movement and camera."
+status = "todo"
+note = "Upstream TPS controller with Regina; lateral movement accepted in F5 on 2026-11-24. Open: the arm clips when aiming tight against a wall."
+
+[[milestone.task]]
+id = "M3.03"
+title = "Complete essential animations and transitions."
+status = "todo"
+note = "Locomotion, hit, death, sidestep and break-free exist; knockdown and claw poses are prototypes ([S2-02](docs/tasks/S2-02.md))."
+
+[[milestone.task]]
+id = "M3.04"
+title = "Polish aiming, weapons and combat."
+status = "todo"
+depends = ["M2.09"]
+note = "Vertical aim accepted on 2026-11-22 and the ammunition economy on 2026-11-24; the handgun is placeholder geometry."
+
+[[milestone.task]]
+id = "M3.05"
+title = "Complete health, damage, death and restart."
+status = "review"
+note = "Health, damage, death reaction, restart and the in-memory checkpoint are implemented and in the gate. Needs your F5 check in the M1 review session."
+evidence = [
+	"[S1-06](docs/tasks/S1-06.md), [S1-08](docs/tasks/S1-08.md)",
+	"suites `economy`, `checkpoint`, `regina_player` in the 4,029/0 gate",
+]
+
+[[milestone.task]]
+id = "M3.06"
+title = "Complete the inventory and the items the slice requires."
+status = "todo"
+depends = ["M2.09"]
+note = "Key items ([S1-04](docs/tasks/S1-04.md)), fuse, keycard, badge, ammunition and medkits work on the current route."
+
+[[milestone.task]]
+id = "M3.07"
+title = "Complete the interactions and HUD the slice requires."
+status = "todo"
+depends = ["M2.09"]
+note = "Interaction contract ([S1-01](docs/tasks/S1-01.md)) and HUD exist."
+
+[[milestone.task]]
+id = "M3.08"
+title = "Playtest and fix blocking issues."
+status = "todo"
+note = "The two-run F5 playtest in [S1-12](docs/tasks/S1-12.md) has never been filled in."
+
+# ---------------------------------------------------------------------------
+[[milestone]]
+id = "M4"
+title = "Troodon"
+goal = "A credible, working and dangerous predator that fits the M2.10 spatial requirements."
+
+[[milestone.task]]
+id = "M4.01"
+title = "Complete model, materials and rig."
+status = "todo"
+depends = ["M2.10"]
+note = "Only a primitive silhouette on a duct capsule exists ([S2-FULL](docs/tasks/S2-FULL.md)). The model must fit the M2.10 envelope."
+
+[[milestone.task]]
+id = "M4.02"
+title = "Complete animations and locomotion."
+status = "todo"
+depends = ["M4.01"]
+note = "None; the duct runner follows authored waypoints."
+
+[[milestone.task]]
+id = "M4.03"
+title = "Implement or validate sight and hearing."
+status = "todo"
+note = "The raptor sight and hearing ([S2-02](docs/tasks/S2-02.md)) can be reused."
+
+[[milestone.task]]
+id = "M4.04"
+title = "Implement or validate animal behavior."
+status = "todo"
+depends = ["M2.09", "M2.10"]
+note = "Scripted duct runner only."
+
+[[milestone.task]]
+id = "M4.05"
+title = "Complete attacks, reactions and combat."
+status = "todo"
+depends = ["M2.09"]
+
+[[milestone.task]]
+id = "M4.06"
+title = "Integrate calls and communication."
+status = "todo"
+note = "EX-07 environmental cues exist ([S2-14-AUDIO](docs/tasks/S2-14-AUDIO.md)), listening check pending; no creature-driven calls."
+
+[[milestone.task]]
+id = "M4.07"
+title = "Balance difficulty and behavior."
+status = "todo"
+
+[[milestone.task]]
+id = "M4.08"
+title = "Verify the Troodon encounters in the slice environments."
+status = "todo"
+depends = ["M2.08", "M4.04", "M4.05"]
+
+# ---------------------------------------------------------------------------
+[[milestone]]
+id = "M5"
+title = "First vertical slice"
+goal = "15–20 minutes of complete play that represents ARCA, built from the M2 specifications."
+
+[[milestone.task]]
+id = "M5.01"
+title = "Integrate the narrative sequence defined in M2.01."
+status = "todo"
+depends = ["M2.01"]
+note = "Lore base exists ([LORE-01](docs/tasks/LORE-01.md)); narrative approvals are pending."
+
+[[milestone.task]]
+id = "M5.02"
+title = "Implement the objectives and puzzles specified in M2.09."
+status = "todo"
+depends = ["M2.09", "M3.06", "M3.07"]
+note = "Fuse, keycard, EX-07 and T-02 chains exist for the current route."
+
+[[milestone.task]]
+id = "M5.03"
+title = "Place resources and pickups."
+status = "todo"
+depends = ["M2.09"]
+note = "Ammunition boxes and medkits are placed on the current route."
+
+[[milestone.task]]
+id = "M5.04"
+title = "Integrate the dinosaur encounters specified in M2.09."
+status = "todo"
+depends = ["M2.09", "M4.08"]
+note = "Three raptor encounters on the current route; no Troodon encounter."
+
+[[milestone.task]]
+id = "M5.05"
+title = "Integrate essential documents and dialogue."
+status = "todo"
+depends = ["M2.01"]
+note = "Readable station logs ([S1-13](docs/tasks/S1-13.md)); no dialogue."
+
+[[milestone.task]]
+id = "M5.06"
+title = "Complete ambient audio and music."
+status = "todo"
+note = "Station loops and EX-07 cues ([S1-09](docs/tasks/S1-09.md), [S2-14-AUDIO](docs/tasks/S2-14-AUDIO.md)); no music."
+
+[[milestone.task]]
+id = "M5.07"
+title = "Implement checkpoints and essential saves."
+status = "todo"
+depends = ["M2.09"]
+note = "In-memory checkpoint only ([S1-08](docs/tasks/S1-08.md)); nothing persists to disk."
+
+[[milestone.task]]
+id = "M5.08"
+title = "Full playtest, fixes, export and internal release."
+status = "todo"
+depends = ["M5.01", "M5.02", "M5.03", "M5.04", "M5.05", "M5.06", "M5.07"]
+
+# ---------------------------------------------------------------------------
+[[milestone]]
+id = "M6"
+title = "Forest, dam and raptors"
+goal = "Second playable chapter."
+frozen = true
+
+[[milestone.task]]
+id = "M6.01"
+title = "Map and level design."
+status = "todo"
+note = "Station spaces classified as future chapter in M2.11 are parked here or in M7, unchanged."
+
+[[milestone.task]]
+id = "M6.02"
+title = "Terrain and modular vegetation."
+status = "todo"
+
+[[milestone.task]]
+id = "M6.03"
+title = "External industrial structures."
+status = "todo"
+
+[[milestone.task]]
+id = "M6.04"
+title = "Dylan and controller reuse."
+status = "todo"
+
+[[milestone.task]]
+id = "M6.05"
+title = "Raptor models and animations."
+status = "todo"
+note = "Base exists: Ferocious Velociraptor, accepted in F5 on 2026-11-22."
+
+[[milestone.task]]
+id = "M6.06"
+title = "Social and pack behavior."
+status = "todo"
+note = "Base exists: pack AI from [S2-02](docs/tasks/S2-02.md) and [S2-06](docs/tasks/S2-06.md), Pack Training drill."
+
+[[milestone.task]]
+id = "M6.07"
+title = "Gameplay, encounters and narrative."
+status = "todo"
+
+[[milestone.task]]
+id = "M6.08"
+title = "Playtest and optimization."
+status = "todo"
+
+# ---------------------------------------------------------------------------
+[[milestone]]
+id = "M7"
+title = "Delta and Spinosaurus"
+goal = "Third playable chapter."
+frozen = true
+
+[[milestone.task]]
+id = "M7.01"
+title = "Delta map and level design."
+status = "todo"
+
+[[milestone.task]]
+id = "M7.02"
+title = "Water, banks and structures."
+status = "todo"
+
+[[milestone.task]]
+id = "M7.03"
+title = "Pumps, locks and environmental interactions."
+status = "todo"
+
+[[milestone.task]]
+id = "M7.04"
+title = "Spinosaurus model and animations."
+status = "todo"
+
+[[milestone.task]]
+id = "M7.05"
+title = "Territorial behavior."
+status = "todo"
+
+[[milestone.task]]
+id = "M7.06"
+title = "Encounters and escape sequences."
+status = "todo"
+
+[[milestone.task]]
+id = "M7.07"
+title = "Narrative and progression."
+status = "todo"
+
+[[milestone.task]]
+id = "M7.08"
+title = "Playtest and optimization."
+status = "todo"
