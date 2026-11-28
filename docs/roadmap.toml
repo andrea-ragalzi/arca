@@ -83,7 +83,7 @@ evidence = [
 id = "M1.04"
 title = "Resolve conflicts, duplicates and regressions."
 status = "done"
-note = "Owner delegated the M1 review session to an automated rendered review on 2026-11-28. Corrected the L1 and B-02 camera obstructions. The original B-01 outlier did not recur and remains unattributed."
+note = "Owner delegated the M1 review session to an automated rendered review on 2026-11-28; the owner confirmed the M1 closure the same day. Corrected the L1 and B-02 camera obstructions. The original B-01 outlier did not recur and remains unattributed."
 evidence = [
 	"[M1 automated review](docs/tasks/S2-CONSOLIDATION.md#m1-automated-review-2026-11-28)",
 	"`8db84c2`, final gate 4,038/0",
