@@ -30,7 +30,8 @@ const OVERHEAD_CLEARANCE := 2.30
 const CEILING_PROBES := {
 	"security_corridor": [[Vector3(0, 0, 5), CORRIDOR_CEILING], [Vector3(-4, 0, 11), CORRIDOR_CEILING],
 		[Vector3(0, 0, 29.6), CORRIDOR_CEILING], [Vector3(-1.0, 0, 19.5), RAISED_CEILING]],
-	"control_office": [[Vector3(0, 0, 0.8), ROOM_CEILING], [Vector3(4, 0, 7), ROOM_CEILING]],
+	"control_office": [[Vector3(0, 0, 0.8), ROOM_CEILING], [Vector3(4, 0, 7), ROOM_CEILING],
+		[Vector3(0.59, 0, 7.89), ROOM_CEILING]],
 	"exit_lift": [[Vector3(0, 0, 6), ROOM_CEILING], [Vector3(-10, 0, 12), ROOM_CEILING],
 		[Vector3(0, 0, 16), ROOM_CEILING]],
 	"maintenance_dressing": [[Vector3(0, 0, 0), ROOM_CEILING], [Vector3(8.3, 0, 2), ROOM_CEILING],
@@ -82,6 +83,10 @@ func run() -> void:
 		await check_area(area_name, area)
 	if areas.size() == REQUIRED_MARKERS.size():
 		await check_connections(areas)
+	if areas.has("exit_lift"):
+		root.add_child(areas["exit_lift"])
+		check_freight_pocket(areas["exit_lift"])
+		root.remove_child(areas["exit_lift"])
 	await check_maintenance_shell()
 	for area: Node3D in areas.values():
 		area.free()
@@ -95,6 +100,7 @@ func check_area(area_name: String, area: Node3D) -> void:
 	check(area.transform.is_equal_approx(Transform3D.IDENTITY), area_name + " has a floor-level entry origin")
 	for marker_name: String in REQUIRED_MARKERS[area_name]:
 		check(area.find_child(marker_name, true, false) is Marker3D, area_name + " has marker " + marker_name)
+	check_station_systems(area, area_name)
 	var bodies := area.find_children("*", "CollisionObject3D", true, false)
 	check(not bodies.is_empty(), area_name + " has collision")
 	for body: CollisionObject3D in bodies:
@@ -124,16 +130,59 @@ func check_area(area_name: String, area: Node3D) -> void:
 		var mesh := roof.get_node_or_null("Visual") as MeshInstance3D
 		check(mesh != null and mesh.get_aabb().size.x > 2.0 and mesh.get_aabb().size.z > 2.0,
 			str(roof.name) + " retains its rendered footprint after the headless bake")
-		check(mesh != null and mesh.mesh.surface_get_material(0).resource_path == STATION + "ceiling_panel.tres",
-			str(roof.name) + " uses the shared ceiling panel")
+		var finish := ceiling_finish(area_name, str(roof.name))
+		check(mesh != null and mesh.mesh.surface_get_material(0).resource_path == STATION + finish + ".tres",
+			"%s uses the %s finish for its function" % [roof.name, finish])
 	check_ceilings(space, area_name)
 	check_finishes(area, area_name)
 	check_overhead(area, area_name)
+	if area_name == "control_office":
+		await check_office_route(area, space)
 	for opening: Vector3 in DOORWAYS[area_name]:
 		var along := Vector3.RIGHT if opening.x != 0.0 else Vector3.BACK
 		check_passage(space, opening - along * 1.2, opening + along * 1.2, "%s doorway at %s" % [area_name, opening])
 	stop_looping_audio(area)
 	root.remove_child(area)
+
+
+func check_office_route(area: Node3D, space: PhysicsDirectSpaceState3D) -> void:
+	var entry := Vector3(0, 0, 1.6)
+	var turn := Vector3(5.2, 0, 1.6)
+	var approach := Vector3(5.2, 0, 7.35)
+	check_passage(space, entry, turn, "Office entry to the east aisle", 0.45)
+	check_passage(space, turn, approach, "East aisle to the keycard desk", 0.45)
+	var chair_ray := PhysicsRayQueryParameters3D.create(Vector3(-4.95, 0.3, 7.50), Vector3(-4.95, 0.3, 8.85), 1)
+	var hit := space.intersect_ray(chair_ray)
+	check(not hit.is_empty() and hit.collider.name == &"OverturnedChair",
+		"The overturned chair blocks movement in the filing recess")
+
+	var pickup: ArcaInteractionPoint = preload("res://arca/interactables/key_item_pickup.tscn").instantiate()
+	pickup.position = area.get_node("Markers/Pickup_Keycard").position
+	area.add_child(pickup)
+	var actor := CharacterBody3D.new()
+	actor.collision_layer = 2
+	actor.collision_mask = 0
+	var shape := CollisionShape3D.new()
+	shape.shape = CapsuleShape3D.new()
+	shape.position.y = 1.0
+	actor.add_child(shape)
+	actor.position = approach
+	area.add_child(actor)
+	await physics_frame
+	await physics_frame
+	check(pickup.is_available_to(actor), "The keycard is in reach and visible from the east aisle")
+	actor.position = Vector3(2.8, 0, 8.6)
+	await physics_frame
+	await physics_frame
+	check(pickup.overlaps_body(actor) and not pickup.is_available_to(actor),
+		"The glass partition hides the keycard even within reach")
+	actor.position = entry
+	await physics_frame
+	await physics_frame
+	check(not pickup.overlaps_body(actor) and not pickup.is_available_to(actor),
+		"The keycard cannot be used from the office entrance")
+	actor.free()
+	pickup.free()
 
 
 func check_ceilings(space: PhysicsDirectSpaceState3D, area_name: String) -> void:
@@ -168,6 +217,16 @@ func check_finishes(area: Node3D, area_name: String) -> void:
 		area_name, bays, openings])
 
 
+## Soffits follow room function: the acoustic grid only in the habitat office,
+## steel pans in corridors and the cabin, painted concrete in plant and freight.
+func ceiling_finish(area_name: String, roof: String) -> String:
+	if area_name == "control_office":
+		return "ceiling_panel"
+	if roof in ["MainCeiling", "FarCeiling", "RecessCeiling", "CabinCeiling"]:
+		return "ceiling_pan"
+	return "ceiling_soffit"
+
+
 func check_wall_family() -> void:
 	var bay: Node3D = load(STATION + "wall_bay.tscn").instantiate()
 	for part: String in BAND_LIMITS:
@@ -181,7 +240,7 @@ func check_wall_family() -> void:
 	for part: String in expected:
 		var material := (bay.get_node(part) as MeshInstance3D).mesh.surface_get_material(0)
 		check(material.resource_path == STATION + expected[part] + ".tres", "Wall bay %s uses %s" % [part, expected[part]])
-		check(material is StandardMaterial3D and (material as StandardMaterial3D).uv1_world_triplanar
+		check(material is BaseMaterial3D and (material as BaseMaterial3D).uv1_world_triplanar
 			or expected[part] == "steel_painted", "Wall bay %s keeps world-space texture density" % part)
 	bay.free()
 	var opening: Node3D = load(STATION + "wall_opening.tscn").instantiate()
@@ -189,7 +248,33 @@ func check_wall_family() -> void:
 	check(is_equal_approx((head.transform * head.get_aabb()).position.y, DOOR_HEAD), "Opening head sits at 2.40 m")
 	check(head.mesh.surface_get_material(0).resource_path == STATION + "industrial_blue.tres",
 		"Openings share the industrial blue frame")
+	# The inner jamb faces lead the wall return by 2 mm; coincident faces
+	# produced alternating strips of white wall and blue trim in the TPS view.
+	var west_jamb := opening.get_node("WestJamb") as MeshInstance3D
+	var east_jamb := opening.get_node("EastJamb") as MeshInstance3D
+	check(is_equal_approx((west_jamb.transform * west_jamb.get_aabb()).end.x, -1.498)
+		and is_equal_approx((east_jamb.transform * east_jamb.get_aabb()).position.x, 1.498),
+		"Jamb trim covers the wall return without coplanar faces")
 	opening.free()
+
+
+## S2-14: every department carries at least one shell of the shared
+## Ark-project equipment family, so the route reads as one station.
+func check_station_systems(area: Node3D, area_name: String) -> void:
+	var shells := 0
+	for node: Node in area.find_children("*", "Node3D", true, false):
+		if node.scene_file_path.begins_with(STATION + "systems/"):
+			shells += 1
+	check(shells >= 1, "%s uses the shared station systems family (%d shells)" % [area_name, shells])
+	# S2-15: the serviced rooms share the Blender fittings family (trays, boards,
+	# fire points, rails) and keep a lit egress marker on the arrival circuit.
+	if area_name in ["maintenance_dressing", "exit_lift"]:
+		var fittings := 0
+		for node: Node in area.find_children("*", "Node3D", true, false):
+			if node.scene_file_path.begins_with(STATION + "fittings/"):
+				fittings += 1
+		check(fittings >= 8, "%s uses the shared service fittings family (%d pieces)" % [area_name, fittings])
+		check(not area.find_children("Egress*", "Node3D", true, false).is_empty(), area_name + " shows an egress marker")
 
 
 ## Nothing visible hangs below 2.30 m over the main path.
@@ -216,6 +301,7 @@ func check_maintenance_shell() -> void:
 	await physics_frame
 	await physics_frame
 	var space := root.world_3d.direct_space_state
+	check_station_systems(dressing, "maintenance_dressing")
 	check_ceilings(space, "maintenance_dressing")
 	check_finishes(dressing, "maintenance_dressing")
 	check_overhead(dressing, "maintenance_dressing")
@@ -262,9 +348,12 @@ func check_connections(areas: Dictionary[String, Node3D]) -> void:
 	root.remove_child(corridor)
 
 
-func check_passage(space: PhysicsDirectSpaceState3D, start: Vector3, finish: Vector3, label: String) -> void:
+func check_passage(space: PhysicsDirectSpaceState3D, start: Vector3, finish: Vector3, label: String,
+		radius: float = 0.9) -> void:
+	var path_capsule := capsule.duplicate() as CapsuleShape3D
+	path_capsule.radius = radius
 	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = capsule
+	query.shape = path_capsule
 	query.collision_mask = 1
 	var lift := Vector3.UP * (capsule.height * 0.5 + 0.01)
 	query.transform.origin = start + lift
@@ -275,9 +364,32 @@ func check_passage(space: PhysicsDirectSpaceState3D, start: Vector3, finish: Vec
 	query.transform.origin = finish + lift
 	var finish_clear := space.intersect_shape(query, 1).is_empty()
 	check(start_clear and motion.size() == 2 and motion[0] >= 1.0 and finish_clear,
-		label + " fits a 0.9 m radius, 2.3 m tall capsule")
+		"%s fits a %.2f m radius, 2.3 m tall capsule" % [label, radius])
 
 
 func stop_looping_audio(area: Node3D) -> void:
 	for sound: AudioStreamPlayer3D in area.find_children("*", "AudioStreamPlayer3D", true, false):
 		sound.stop()
+
+
+func check_freight_pocket(area: Node3D) -> void:
+	var bay := area.get_node("ExtractChase/V3") as Node3D
+	var walls := bay.find_children("*", "MeshInstance3D", true, false)
+	# No Troodont model exists in the mission. Check the local opening and turn
+	# against a small crouched body envelope, independent of the encounter AI.
+	var size := Vector3(0.42, 0.46, 0.42)
+	var blocked := false
+	for point: Vector3 in [
+		Vector3(-5.50, 2.32, 8.20), Vector3(-5.82, 2.32, 8.20),
+		Vector3(-6.38, 2.32, 8.20), Vector3(-6.38, 2.32, 7.65),
+		Vector3(-6.38, 2.32, 8.70),
+	]:
+		var envelope := AABB(point - size * 0.5, size)
+		for part: MeshInstance3D in walls:
+			var transform := area.global_transform.affine_inverse() * part.global_transform
+			if envelope.intersects(transform * part.get_aabb()):
+				blocked = true
+	check(not blocked, "V3 opening and shelf turn clear the crouched body envelope")
+	for path: String in ["ExtractSection6", "FreightReturn/ExtractSection1"]:
+		var throat := area.get_node_or_null("ExtractChase/" + path)
+		check(throat != null and throat.get_child_count() == 4, path + " has an open rectangular section at the V3 pocket")

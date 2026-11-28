@@ -36,9 +36,11 @@ if ! command -v timeout >/dev/null || ! command -v grep >/dev/null; then
   echo 'The check command requires timeout (coreutils) and grep.' >&2
   exit 1
 fi
+# The README progress block must match docs/roadmap.toml (no engine needed).
+python3 "$ARCA_ROOT/scripts/update_progress.py" --check
 bash "$ARCA_ROOT/scripts/launcher_test.sh"
 run_check import --headless --editor --import --path "$ARCA_ROOT"
-for arca_suite in first_playable raptor mission ambush regina_player regina regina_locomotion economy multi_predator environment_kit areas route audio checkpoint title predator_perception physical_combat pack_arena; do
+for arca_suite in first_playable raptor mission ambush regina_player regina regina_locomotion economy multi_predator environment_kit areas route audio checkpoint title full_station render_warmup station_detail predator_perception physical_combat pack_arena visual_sandbox; do
   run_check "$arca_suite" --headless --audio-driver Dummy --fixed-fps 60 --path "$ARCA_ROOT" -s "res://arca/tests/${arca_suite}_test.gd"
 done
 for arca_asset_suite in props audio; do

@@ -11,6 +11,13 @@ const VELOCIRAPTOR_BEHAVIOR := preload("res://arca/enemies/velociraptor_behavior
 const MISSION_AUDIO := preload("res://arca/audio/mission_audio.tscn")
 const CHECKPOINT_SCENE := preload("res://arca/interactables/checkpoint.tscn")
 const Checkpoint := preload("res://arca/interactables/checkpoint.gd")
+## PERF-01: eye points along the Sector B route for the loading shader warmup.
+const WARMUP_PROBES: PackedVector3Array = [
+	Vector3(0, 0, -9), Vector3(3, 0, -9.5), Vector3(4.5, 0, -9.5), Vector3(9.4, 0, -9.5), Vector3(9.4, 0, 0),
+	Vector3(8.8, 0, 8.8), Vector3(-3, 0, -2), Vector3(-8.6, 0, -3.5), Vector3(-8.8, 0, 5.1),
+	Vector3(0.35, 0, 12.25), Vector3(0, 0, 20), Vector3(0, 0, 32), Vector3(-8.75, 0, 22.85),
+	Vector3(-11.5, 0, 28.5), Vector3(0, 0, 46.5), Vector3(0.4, 0, 54.6), Vector3(-4.75, 0, 56.2),
+]
 
 @export var ambush_delay: float = 1.4
 @onready var fuse: ArcaInteractionPoint = $FusePickup
@@ -45,6 +52,18 @@ var shots_fired: int = 0
 var damage_taken: int = 0
 var predators_killed: int = 0
 
+@onready var extract_chases: Array[Node3D] = [
+	$MaintenanceDressing/ExtractChase, $SecurityCorridor/ExtractChase, $ExitLift/ExtractChase,
+]
+var extract_played: Array[bool] = [false, false, false]
+var extract_active := -1
+var extract_elapsed := 0.0
+var extract_next := 0
+var extract_grille: Node3D
+var extract_shake_at := -1.0
+var _warmup_alarm: Array[bool] = []
+
+
 func _ready() -> void:
 	super._ready()
 	for predator: ArcaRaptor in get_predators():
@@ -60,6 +79,10 @@ func _ready() -> void:
 	$ExitZone.body_entered.connect(_on_exit_entered)
 	door.opened.connect(_on_door_opened)
 	lift_gate.slider.opened.connect(_update_objective)
+	lift_gate.slider.opened.connect(_sync_lift_reader)
+	_sync_lift_reader()
+	_sync_security_power()
+	add_child(ArcaRenderWarmup.new())
 	player.shot_fired.connect(func(): shots_fired += 1)
 	player.health_component.damaged.connect(func(amount: int): damage_taken += amount)
 	hud.get_node("Frame/Subtitle").text = "CONTINUITY STATION   /   POWER RESTORATION"
@@ -90,6 +113,7 @@ func _physics_process(delta: float) -> void:
 		reached_security = true
 		_update_objective()
 	_advance_ambush(delta)
+	_advance_extract(delta)
 	interaction_target = _find_interaction_target()
 	var text: String = ""
 	if player.is_downed():
@@ -196,6 +220,7 @@ func _on_panel_powered() -> void:
 	if power_restored or mission_complete or player.health_component.current <= 0:
 		return
 	power_restored = true
+	_sync_security_power()
 	$ServiceHatch/ContainedSnort.stop()
 	consume_key_item(&"fuse")
 	$PowerSound.play()
@@ -278,6 +303,7 @@ func play_note_feedback() -> void:
 
 
 func _on_player_died() -> void:
+	_cancel_extract()
 	_cancel_ambush()
 	super._on_player_died()
 	# Keep the death animation running while quieting the live world.
@@ -297,6 +323,7 @@ func _on_exit_entered(body: Node3D) -> void:
 	if player.health_component.current <= 0:
 		return
 	mission_complete = true
+	_cancel_extract()
 	player.ammo_component.cancel_reload()
 	_cancel_ambush()
 	stop_all_predators()
@@ -310,6 +337,7 @@ func _on_exit_entered(body: Node3D) -> void:
 	get_tree().paused = true
 
 func restart_room() -> void:
+	_cancel_extract()
 	if not Checkpoint.retry_pending:
 		Checkpoint.snapshot.clear()
 	_cancel_ambush()
@@ -367,12 +395,14 @@ func _restore_checkpoint(saved: Dictionary) -> void:
 			pickup.queue_free()
 
 	power_restored = true
+	_sync_security_power()
 	reached_security = true
 	panel.restore_powered()
 	door.restore_open()
 	if saved["lift_open"]:
 		lift_gate.enabled = false
 		lift_gate.slider.restore_open()
+		_sync_lift_reader()
 	ambush_triggered = true
 	_cancel_ambush()
 	hatch.position.y = hatch_closed_y + HATCH_LIFT
@@ -412,3 +442,133 @@ func _restore_checkpoint(saved: Dictionary) -> void:
 	predators_killed = saved["kills"]
 	_update_objective()
 	_notify("CHECKPOINT RESTORED")
+
+
+## The B-02 badge reader mirrors the keycard gate: red LOCKED, then green CLEARED.
+func _sync_lift_reader() -> void:
+	var reader := get_node_or_null("SecurityCorridor/Dressing/LiftGateReader") as Node3D
+	if reader == null:
+		return
+	var open: bool = lift_gate.slider.is_open
+	reader.get_node("LockedBar").visible = not open
+	reader.get_node("ClearedBar").visible = open
+	$SecurityCorridor/Dressing/LiftAlarmFixture.visible = not open
+	var state := reader.get_node("ReaderState") as Label3D
+	state.text = "CLEARED" if open else "LOCKED"
+	state.modulate = Color(0.55, 0.92, 0.70) if open else Color(0.95, 0.42, 0.34)
+	var screen := reader.get_node("ReaderScreen") as MeshInstance3D
+	var trace := (screen.mesh.surface_get_material(0) as ShaderMaterial).duplicate() as ShaderMaterial
+	trace.set_shader_parameter("phosphor", Color(0.48, 0.70, 0.41) if open else Color(0.85, 0.32, 0.25))
+	screen.material_override = trace
+
+
+func _sync_security_power() -> void:
+	$SecurityCorridor/Lights/LightEntry.visible = power_restored
+	$SecurityCorridor/Dressing/PoweredEntryStrip.visible = power_restored
+	$SecurityCorridor/Dressing/StandbyEntryStrip.visible = not power_restored
+	# Generated areas tag fixtures on the Sector B circuit (Sheet 07, local restore).
+	for fixture: Node in get_tree().get_nodes_in_group(&"arca_sector_b_powered"):
+		if is_ancestor_of(fixture):
+			fixture.visible = power_restored
+	for fixture: Node in get_tree().get_nodes_in_group(&"arca_sector_b_standby"):
+		if is_ancestor_of(fixture):
+			fixture.visible = not power_restored
+
+
+## True while the covered loading warmup holds the tree paused.
+func is_render_warming() -> bool:
+	for child: Node in get_children():
+		if child is ArcaRenderWarmup and not child.is_queued_for_deletion():
+			return true
+	return false
+
+
+## Probe points for [ArcaRenderWarmup].
+func render_warmup_probes() -> PackedVector3Array:
+	return WARMUP_PROBES.duplicate()
+
+
+## Skinned actors for [ArcaRenderWarmup]: Regina and every live predator.
+func render_warmup_actors() -> Array[Node3D]:
+	var actors: Array[Node3D] = [player]
+	for predator: ArcaRaptor in get_predators():
+		if is_instance_valid(predator) and predator not in actors:
+			actors.append(predator)
+	return actors
+
+
+## Alternate render states for [ArcaRenderWarmup]. Power restoration switches
+## the Sector B circuit, the security entry light and the breach alarm.
+func render_warmup_states() -> Array:
+	return [{"apply": _warmup_powered_look, "probes": WARMUP_PROBES.duplicate()}]
+
+
+func _warmup_powered_look(enabled: bool) -> void:
+	if enabled:
+		_warmup_alarm = [$AlarmLight.visible, $BreachWarning.visible]
+		$AlarmLight.show()
+		$BreachWarning.show()
+		$SecurityCorridor/Lights/LightEntry.visible = true
+		$SecurityCorridor/Dressing/PoweredEntryStrip.visible = true
+		$SecurityCorridor/Dressing/StandbyEntryStrip.visible = false
+		for fixture: Node in get_tree().get_nodes_in_group(&"arca_sector_b_powered"):
+			if is_ancestor_of(fixture):
+				fixture.visible = true
+		for fixture: Node in get_tree().get_nodes_in_group(&"arca_sector_b_standby"):
+			if is_ancestor_of(fixture):
+				fixture.visible = false
+		return
+	_sync_security_power()
+	if _warmup_alarm.size() == 2:
+		$AlarmLight.visible = _warmup_alarm[0]
+		$BreachWarning.visible = _warmup_alarm[1]
+
+
+func _advance_extract(delta: float) -> void:
+	if extract_active < 0:
+		var point: Vector3 = player.global_position
+		var corridor_point: Vector3 = security_corridor.to_local(point)
+		if not extract_played[0] and point.distance_squared_to(Vector3(-8.6, 0, -3.75)) < 12.25:
+			_start_extract(0, "V1")
+		elif power_restored and not extract_played[1] \
+				and absf(corridor_point.x) < 2.0 and corridor_point.z > 25.0 \
+				and corridor_point.z < 29.7:
+			_start_extract(1, "V2")
+		elif lift_gate.slider.is_open and not extract_played[2]:
+			var hall: Vector3 = $ExitLift.to_local(point)
+			if hall.z > 5.2 and hall.z < 9.9:
+				_start_extract(2, "V3")
+	if extract_active < 0:
+		return
+
+	var cues := extract_chases[extract_active].get_node("Cues")
+	extract_elapsed += delta
+	if extract_next < cues.get_child_count() and extract_elapsed >= extract_next * (0.46 if extract_active == 1 else 0.34):
+		(cues.get_child(extract_next) as AudioStreamPlayer3D).play()
+		var grille_step := cues.get_child_count() - 1 if extract_active == 2 else 0
+		if extract_next == grille_step:
+			extract_shake_at = extract_elapsed
+		extract_next += 1
+	var shake_age := extract_elapsed - extract_shake_at
+	if extract_shake_at >= 0.0 and shake_age < 0.23:
+		extract_grille.position.z = sin(shake_age * 90.0) * (1.0 - shake_age / 0.23) * (0.051 if extract_active == 0 else 0.026)
+	else:
+		extract_grille.position.z = 0.0
+	if extract_elapsed >= 1.12:
+		_cancel_extract()
+
+
+func _start_extract(index: int, access: String) -> void:
+	extract_played[index] = true
+	extract_active = index
+	extract_elapsed = 0.0
+	extract_next = 0
+	extract_shake_at = -1.0
+	extract_grille = extract_chases[index].get_node(access + "/Grille")
+
+
+func _cancel_extract() -> void:
+	if is_instance_valid(extract_grille):
+		extract_grille.position.z = 0.0
+		extract_grille = null
+	extract_active = -1

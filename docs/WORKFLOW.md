@@ -48,9 +48,9 @@ Open `.import` metadata and Markdown documentation in Zed, not as Godot resource
 1. Run `git status --short` and understand existing changes.
 2. Stop the game and save scene work.
 3. Give the agent one concrete task with a visible acceptance condition.
-4. Inspect `git diff --stat` and the relevant file changes.
-5. Run `bash scripts/check.sh` after gameplay changes. Do not run another import process during an active Godot import; wait for it to finish. With the editor open, `bash scripts/ai_check.sh` runs that existing gate in an isolated source snapshot; it does not capture unsaved scene buffers.
-6. In Godot, press F5 and test the actual player experience.
+4. Group related edits and inspect the relevant diff. Run the smallest check using the existing import cache when safe. Batch cosmetic changes for one rendered review.
+5. On the final implementation, collect the [consolidated verification](VALIDATION.md#verification-workflow). Run the full gate, play the real route, exercise relevant automated combinations, capture matched views and collect the S2-12 benchmark. Reuse valid evidence on identical inputs. With the editor open, the full `bash scripts/ai_check.sh` gate can use an isolated snapshot of saved sources.
+6. Record checks still needed in F5 and rerun only the checks affected by fixes.
 7. Update your task's own section in `TASK.md`, and the `## Record` in `docs/tasks/<ID>.md` when one exists. Stage them with the relevant files and include them in the same checkpoint commit when the result works.
 
 ```bash
@@ -69,7 +69,8 @@ Inspect `git status` before staging: when a change includes files outside `arca/
 | --- | --- |
 | `bash scripts/editor.sh --nvidia` | Open the editor with NVIDIA PRIME offload |
 | `bash scripts/run.sh --nvidia` | Import and launch the game directly |
-| `bash scripts/check.sh` | Import and run gameplay suites (ripgrep optional) |
+| `"$GODOT_BIN" --headless --audio-driver Dummy --fixed-fps 60 --path . -s res://arca/tests/areas_test.gd` | Example focused suite during iteration. Set `GODOT_BIN` to the portable Godot executable and use an imported checkout. |
+| `bash scripts/check.sh` | Import and run the full automated gate for final verification (ripgrep optional) |
 | `git worktree add -b s1/<id>-<slug> ../ARCA-wt/<id> main` | Create an isolated task worktree for a parallel agent |
 | `git worktree list` | List active task worktrees |
 | `bash scripts/ai_check.sh` | Run the same gate in an isolated source snapshot |

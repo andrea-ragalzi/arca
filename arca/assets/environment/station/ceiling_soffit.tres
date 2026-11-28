@@ -1,0 +1,18 @@
+[gd_resource type="ORMMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/ceiling_concrete/albedo.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/ceiling_concrete/normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/ceiling_concrete/orm.png" id="3"]
+
+[resource]
+resource_name = "Painted Concrete Soffit"
+albedo_color = Color(0.74, 0.82, 0.86, 1)
+albedo_texture = ExtResource("1")
+orm_texture = ExtResource("3")
+ao_enabled = true
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("2")
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true
+uv1_world_triplanar = true

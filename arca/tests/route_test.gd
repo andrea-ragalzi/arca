@@ -24,7 +24,7 @@ func run() -> void:
 			and final_raptor.state == ArcaRaptor.State.WAIT,
 			"The final raptor starts physically in the freight gallery beyond the breach")
 		await navigation_checks()
-		await camera_clearance_checks()
+		await camera_clearance_checks(office)
 		await walk_route(office)
 		await chase_checks()
 		await freight_discovery_check()
@@ -40,7 +40,7 @@ func run() -> void:
 
 ## The TPS spring arm keeps the camera near plane out of the lowered soffits,
 ## the walls beside a doorway and the floor at both pitch limits.
-func camera_clearance_checks() -> void:
+func camera_clearance_checks(office: Node3D) -> void:
 	room.stop_all_predators()
 	var input: Node = room.player.player_input
 	var camera: Camera3D = input.camera_camera
@@ -57,10 +57,11 @@ func camera_clearance_checks() -> void:
 	input.camera_animation.play("far")
 	input.camera_animation.seek(input.camera_animation.current_animation_length, true)
 	var spawn: Vector3 = room.player.position
-	# Corridor (2.50 m soffit) just past the entry door head, under the crate-bay
-	# soffit step, and the maintenance power panel (2.65 m soffit).
+	# Probe the corridor head and crate-bay step, the maintenance panel,
+	# and the office bore and exposed plenum.
 	for spot: Vector3 in [Vector3(0, 0.05, CORRIDOR_Z + 1.4), Vector3(0, 0.05, CORRIDOR_Z + 16.2),
-			Vector3(-8.8, 0.05, 5.1)]:
+			Vector3(-8.8, 0.05, 5.1), office.to_global(Vector3(0, 0.05, 1.2)),
+			office.to_global(Vector3(0.59, 0.05, 7.89))]:
 		await move_player(spot)
 		for pitch: float in [0.0, -1.2, 0.9]:
 			input.camera_rot.rotation.x = pitch
@@ -75,6 +76,17 @@ func camera_clearance_checks() -> void:
 					"TPS camera near plane clears geometry at %s pitch %.1f yaw step %d (camera %s)" % [
 						spot, pitch, step, camera.global_position])
 	input.camera_rot.rotation.x = 0.0
+	input.camera_base.rotation.y = -1.61
+	var corridor: Node = room.get_node("SecurityCorridor/SecurityDetail/Corridor")
+	for pose: Array in [["EastRunNear", 21.65], ["EastRunFar", 42.6]]:
+		await move_player(Vector3(0, 0.05, pose[1]))
+		var head: Vector3 = room.player.global_position + Vector3.UP * 1.58
+		var fixtures: Node = corridor.get_node(pose[0])
+		var clear := true
+		for mesh: MeshInstance3D in fixtures.find_children("*", "MeshInstance3D", true, false):
+			var bounds: AABB = mesh.global_transform * mesh.get_aabb()
+			clear = clear and bounds.intersects_segment(camera.global_position, head) == null
+		check(clear, "B-02 %s stays out of the camera sightline to Regina" % pose[0])
 	input.camera_base.rotation.y = 0.0
 	await move_player(spawn)
 
@@ -170,12 +182,23 @@ func chase_checks() -> void:
 		actor.attack_range = 0.1
 		actor.set_physics_process(true)
 		hold_navigation_target(actor, room.player.position)
+		var last_progress := actor.global_position
+		var stationary_ticks := 0
+		var longest_stall := 0
 		for frame: int in range(1500):
 			await frames(1)
 			if actor.global_position.distance_to(room.player.global_position) < 1.5 and actor.agent.is_navigation_finished():
 				break
+			if actor.global_position.distance_to(last_progress) >= 0.05:
+				last_progress = actor.global_position
+				stationary_ticks = 0
+			else:
+				stationary_ticks += 1
+				longest_stall = maxi(longest_stall, stationary_ticks)
 		check(actor.global_position.distance_to(room.player.global_position) < 1.5 and actor.agent.is_navigation_finished(),
 			"%s follows its path into pursuit range (actual %s)" % [actor.name, actor.global_position])
+		check(longest_stall <= Engine.physics_ticks_per_second,
+			"%s never stalls for over one second on that pursuit (%d ticks)" % [actor.name, longest_stall])
 		actor.stop_combat()
 		actor.collision_mask = 0
 

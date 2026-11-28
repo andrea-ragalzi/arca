@@ -26,6 +26,8 @@ var telemetry_origin: Node3D
 
 
 func _ready() -> void:
+	ArcaPerformanceOverlay.apply_command_line()
+	add_child(ArcaPerformanceOverlay.new())
 	$Frame/Modal/Center/Panel/Margin/VBox/Retry.pressed.connect(func(): retry_requested.emit())
 	$Frame/Modal/Center/Panel/Margin/VBox/ReturnToTitle.pressed.connect(_return_to_title)
 	$Frame/Modal/Center/Panel/Margin/VBox/Restart.pressed.connect(func(): restart_requested.emit())

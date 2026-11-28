@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3]
+[gd_scene load_steps=57 format=3]
 
 [ext_resource type="PackedScene" path="res://arca/raptor_room.tscn" id="1"]
 
@@ -40,6 +40,10 @@
 
 [ext_resource type="Environment" path="res://arca/assets/environment/atmosphere/station_interior.tres" id="20_station_env"]
 [ext_resource type="Material" path="res://arca/assets/environment/station/floor_resin.tres" id="21_floor_resin"]
+[ext_resource type="PackedScene" path="res://arca/areas/detail/b01_maintenance_detail.tscn" id="detail_b01"]
+[ext_resource type="PackedScene" path="res://arca/areas/detail/b02_security_detail.tscn" id="detail_b02"]
+[ext_resource type="PackedScene" path="res://arca/areas/detail/b03_office_detail.tscn" id="detail_b03"]
+[ext_resource type="PackedScene" path="res://arca/areas/detail/b04_logistics_detail.tscn" id="detail_b04"]
 
 [sub_resource type="StandardMaterial3D" id="Partition"]
 albedo_color = Color(0.13, 0.19, 0.21, 1)
@@ -339,9 +343,7 @@ visible = false
 visible = false
 
 [node name="EmergencyLight" parent="."]
-position = Vector3(0, 2.3, 12.4)
-light_energy = 0.45
-omni_range = 4.0
+visible = false
 
 [node name="LightStripL0" parent="."]
 visible = false
@@ -387,27 +389,31 @@ visible = false
 
 [node name="UtilityLight0" parent="."]
 position = Vector3(-7, 2.38, -7)
-omni_range = 8.5
-light_color = Color(1, 0.97, 0.92, 1)
-light_energy = 1.15
+omni_range = 7.7
+light_color = Color(0.82, 0.87, 0.92, 1)
+light_energy = 0.55
+shadow_enabled = false
 
 [node name="UtilityLight1" parent="."]
 position = Vector3(7, 2.38, 5)
 omni_range = 8.5
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 1.15
+shadow_enabled = false
 
 [node name="UtilityLight2" parent="."]
 position = Vector3(-6, 2.38, 8)
 omni_range = 8.5
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 1.15
+shadow_enabled = false
 
 [node name="UtilityLight3" parent="."]
 position = Vector3(5, 2.38, -9)
 omni_range = 8.5
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 1.15
+shadow_enabled = false
 
 [node name="FillLight" parent="."]
 light_color = Color(0.73, 0.77, 0.72, 1)
@@ -527,14 +533,14 @@ position = Vector3(8.3, 2.3, -4.6)
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 1.0
 omni_range = 5.0
-shadow_enabled = true
+shadow_enabled = false
 
 [node name="AlcoveLight" type="OmniLight3D" parent="ServiceCorridor"]
 position = Vector3(8.5, 2.3, 8.8)
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 0.95
 omni_range = 4.5
-shadow_enabled = true
+shadow_enabled = false
 
 [node name="ReturnSign" type="Label3D" parent="ServiceCorridor"]
 position = Vector3(8.3, 2.52, -5.14)
@@ -598,7 +604,7 @@ position = Vector3(3.9, 2.3, 8.55)
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 0.8
 omni_range = 4.0
-shadow_enabled = true
+shadow_enabled = false
 
 [node name="EndSound" type="AudioStreamPlayer" parent="."]
 process_mode = 3
@@ -658,3 +664,11 @@ rotation = Vector3(0, -1.5707963, 0)
 
 [node name="AmmoPickup" parent="ExitLift" instance=ExtResource("9_ammo")]
 position = Vector3(5.9, 0.1, 1.6)
+
+[node name="MaintenanceDetail" parent="MaintenanceDressing" instance=ExtResource("detail_b01")]
+
+[node name="SecurityDetail" parent="SecurityCorridor" instance=ExtResource("detail_b02")]
+
+[node name="OfficeDetail" parent="ControlOffice" instance=ExtResource("detail_b03")]
+
+[node name="LogisticsDetail" parent="ExitLift" instance=ExtResource("detail_b04")]

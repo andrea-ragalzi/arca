@@ -1,0 +1,17 @@
+[gd_resource type="ORMMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/panel_blue/normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/panel_blue/orm.png" id="3"]
+
+[resource]
+resource_name = "Steel Ceiling Pan"
+albedo_color = Color(0.66, 0.68, 0.65, 1)
+orm_texture = ExtResource("3")
+metallic = 0.25
+ao_enabled = true
+normal_enabled = true
+normal_scale = 0.45
+normal_texture = ExtResource("2")
+uv1_scale = Vector3(0.83, 0.83, 0.83)
+uv1_triplanar = true
+uv1_world_triplanar = true

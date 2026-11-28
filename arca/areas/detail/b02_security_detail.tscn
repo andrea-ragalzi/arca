@@ -1,0 +1,350 @@
+[gd_scene load_steps=28 format=4]
+
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/cctv_console.glb" id="1_ymyy7"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/office/operator_chair.glb" id="2_ri7gm"]
+[ext_resource type="Material" path="res://arca/assets/environment/station/industrial_blue.tres" id="3_kysyx"]
+[ext_resource type="Material" path="res://arca/assets/environment/station/safety.tres" id="4_w6fvn"]
+[ext_resource type="AudioStream" path="res://arca/audio/env/equipment_hum.wav" id="5_0n7ta"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/equipment_locker.glb" id="6_fsp1x"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/archive_shelf.glb" id="7_radep"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/key_cabinet.glb" id="8_apbxl"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/evacuation_board.glb" id="9_rqn8q"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/first_aid_cabinet.glb" id="10_26kgo"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/water_cooler.glb" id="11_hbyxk"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/monitor_wall.glb" id="12_t8y3b"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/emergency_phone.glb" id="13_ta5uq"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/cctv_camera.glb" id="14_nu6jo"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/wall_clock.glb" id="15_hwtq1"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/conduit_drop.glb" id="16_5ptwj"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/overhead_services.glb" id="17_i7xjr"]
+[ext_resource type="Material" path="res://arca/assets/environment/station/finishes/safety_enamel.tres" id="18_ffjwc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_EastRunNear"]
+size = Vector3(0.56, 0.33, 15.825)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_EastRunFar"]
+size = Vector3(0.56, 0.33, 7.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2j373"]
+size = Vector3(2.4, 0.8, 0.82)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iwoul"]
+material = ExtResource("3_kysyx")
+size = Vector3(2.4, 0.34, 0.085)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3g4at"]
+material = ExtResource("4_w6fvn")
+size = Vector3(0.064, 0.2652, 0.009)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wf57b"]
+size = Vector3(1, 1.95, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dfg7g"]
+size = Vector3(1, 2, 0.38)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2j65h"]
+size = Vector3(0.34, 1.5, 0.36)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_tog4p"]
+_surfaces = [{
+"aabb": AABB(-2, 0.004, 22.6, 4, 1e-05, 0.07999992),
+"attribute_data": PackedByteArray("AAAAwM3MtEHMzEy/zcy0QczMTL+kcLVBAAAAwM3MtEHMzEy/pHC1QQAAAMCkcLVBzcxMP83MtEEAAABAzcy0QQAAAECkcLVBzcxMP83MtEEAAABApHC1Qc3MTD+kcLVB"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAAAwG8SgzvNzLRBzMxMv28SgzvNzLRBzMxMv28SgzukcLVBAAAAwG8SgzvNzLRBzMxMv28SgzukcLVBAAAAwG8SgzukcLVBzcxMP28SgzvNzLRBAAAAQG8SgzvNzLRBAAAAQG8SgzukcLVBzcxMP28SgzvNzLRBAAAAQG8SgzukcLVBzcxMP28SgzukcLVB/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/")
+}]
+
+[node name="SecurityDetail" type="Node3D"]
+
+[node name="OperatorPost" type="Node3D" parent="."]
+
+[node name="SurveillanceConsole" type="StaticBody3D" parent="OperatorPost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0, 8.05)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="OperatorPost/SurveillanceConsole" instance=ExtResource("1_ymyy7")]
+
+[node name="Collision" type="CollisionShape3D" parent="OperatorPost/SurveillanceConsole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.41)
+shape = SubResource("BoxShape3D_2j373")
+
+[node name="OperatorChair" type="Node3D" parent="OperatorPost" instance=ExtResource("2_ri7gm")]
+transform = Transform3D(-0.90630776, 0, 0.42261833, 0, 1, 0, -0.42261833, 0, -0.90630776, -3.15, 0, 9.55)
+
+[node name="SignControl" type="Node3D" parent="OperatorPost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 2.2, 8.07)
+
+[node name="EnamelPlate" type="MeshInstance3D" parent="OperatorPost/SignControl"]
+mesh = SubResource("BoxMesh_iwoul")
+
+[node name="CodeStripe" type="MeshInstance3D" parent="OperatorPost/SignControl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.123, 0, 0.046)
+mesh = SubResource("BoxMesh_3g4at")
+
+[node name="Stencil" type="Label3D" parent="OperatorPost/SignControl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042, 0, 0.054)
+pixel_size = 0.0041
+double_sided = false
+modulate = Color(0.88, 0.86, 0.72, 1)
+outline_modulate = Color(0.02, 0.03, 0.04, 1)
+text = "B-02   /   SECURITY CONTROL"
+font_size = 44
+outline_size = 3
+
+[node name="CameraIndex" type="Label3D" parent="OperatorPost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 1.66, 8.1)
+pixel_size = 0.0018
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.75, 0.9, 0.86, 1)
+outline_modulate = Color(0.02, 0.03, 0.04, 1)
+text = "CAM 01 AIRLOCK   02 CORRIDOR   03 CHECKPOINT
+CAM 04 LIFT HALL   05 FREIGHT   06 OFFLINE"
+font_size = 40
+outline_size = 0
+
+[node name="DeskLamp" type="OmniLight3D" parent="OperatorPost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.68, 1.05, 8.72)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 0.55
+omni_range = 2.4
+omni_attenuation = 1.4
+
+[node name="MonitorHum" type="AudioStreamPlayer3D" parent="OperatorPost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 1.2, 8.3)
+stream = ExtResource("5_0n7ta")
+volume_db = -30.0
+unit_size = 2.0
+autoplay = true
+max_distance = 5.0
+attenuation_filter_cutoff_hz = 6000.0
+
+[node name="EquipmentLocker" type="StaticBody3D" parent="OperatorPost"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.3, 0, 13.97)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="OperatorPost/EquipmentLocker" instance=ExtResource("6_fsp1x")]
+
+[node name="Collision" type="CollisionShape3D" parent="OperatorPost/EquipmentLocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, 0.25)
+shape = SubResource("BoxShape3D_wf57b")
+
+[node name="ArchiveShelf" type="StaticBody3D" parent="OperatorPost"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.95, 0, 13.97)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="OperatorPost/ArchiveShelf" instance=ExtResource("7_radep")]
+
+[node name="Collision" type="CollisionShape3D" parent="OperatorPost/ArchiveShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.19)
+shape = SubResource("BoxShape3D_dfg7g")
+
+[node name="ArchiveTag" type="Label3D" parent="OperatorPost"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.95, 2.13, 13.72)
+pixel_size = 0.0027
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.88, 0.86, 0.72, 1)
+outline_modulate = Color(0.02, 0.03, 0.04, 1)
+text = "INCIDENT LOGS  /  ACCESS REGISTERS"
+font_size = 40
+outline_size = 0
+
+[node name="KeyCabinet" type="Node3D" parent="OperatorPost" instance=ExtResource("8_apbxl")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.5, 0, 13.3)
+
+[node name="KeyTag" type="Label3D" parent="OperatorPost"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.46, 1.92, 13.3)
+pixel_size = 0.0024
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.88, 0.86, 0.72, 1)
+outline_modulate = Color(0.02, 0.03, 0.04, 1)
+text = "KEY PRESS  /  SIGN OUT"
+font_size = 40
+outline_size = 0
+
+[node name="Corridor" type="Node3D" parent="."]
+
+[node name="EvacuationBoard" type="Node3D" parent="Corridor" instance=ExtResource("9_rqn8q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 7.2)
+
+[node name="EvacuationTitle" type="Label3D" parent="Corridor"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.97, 1.82, 7.2)
+pixel_size = 0.0024
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.95, 0.98, 0.95, 1)
+outline_modulate = Color(0.02, 0.03, 0.04, 1)
+text = "EVACUATION  /  SECTOR B"
+font_size = 40
+outline_size = 0
+
+[node name="ProcedureBoard" type="Node3D" parent="Corridor" instance=ExtResource("9_rqn8q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, 2.4)
+
+[node name="ProcedureTitle" type="Label3D" parent="Corridor"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.97, 1.82, 2.4)
+pixel_size = 0.0024
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.95, 0.98, 0.95, 1)
+outline_modulate = Color(0.02, 0.03, 0.04, 1)
+text = "LOCKDOWN PROCEDURE"
+font_size = 40
+outline_size = 0
+
+[node name="ProcedureSteps" type="Label3D" parent="Corridor"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.965, 1.5, 2.55)
+pixel_size = 0.0019
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.12, 0.13, 0.12, 1)
+outline_modulate = Color(0.02, 0.03, 0.04, 1)
+text = "1  SEAL B-01 AIRLOCK
+2  CONFIRM HEADCOUNT
+3  BADGE OUT AT B-04
+4  LIFT TO SURFACE"
+font_size = 40
+outline_size = 0
+
+[node name="FirstAid" type="Node3D" parent="Corridor" instance=ExtResource("10_26kgo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 19.3)
+
+[node name="WaterCooler" type="StaticBody3D" parent="Corridor"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.78, 0, 6.6)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="Corridor/WaterCooler" instance=ExtResource("11_hbyxk")]
+
+[node name="Collision" type="CollisionShape3D" parent="Corridor/WaterCooler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_2j65h")
+
+[node name="MonitorWall" type="Node3D" parent="Corridor" instance=ExtResource("12_t8y3b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 27.2)
+
+[node name="Phone" type="Node3D" parent="Corridor" instance=ExtResource("13_ta5uq")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, 28.8)
+
+[node name="KeyCabinet" type="Node3D" parent="Corridor" instance=ExtResource("8_apbxl")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, 27.5)
+
+[node name="Camera9" type="Node3D" parent="Corridor" instance=ExtResource("14_nu6jo")]
+transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 1.96, 2.38, 0.9)
+
+[node name="Camera292" type="Node3D" parent="Corridor" instance=ExtResource("14_nu6jo")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -1.96, 2.38, 29.2)
+
+[node name="Camera79" type="Node3D" parent="Corridor" instance=ExtResource("14_nu6jo")]
+transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, -1.96, 2.38, 7.9)
+
+[node name="Camera239" type="Node3D" parent="Corridor" instance=ExtResource("14_nu6jo")]
+transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, 1.96, 2.38, 23.9)
+
+[node name="Clock" type="Node3D" parent="Corridor" instance=ExtResource("15_hwtq1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 2.05, 18.6)
+
+[node name="ConduitDrop0" type="Node3D" parent="Corridor" instance=ExtResource("16_5ptwj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 9)
+
+[node name="ConduitDrop1" type="Node3D" parent="Corridor" instance=ExtResource("16_5ptwj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 15)
+
+[node name="ConduitDrop2" type="Node3D" parent="Corridor" instance=ExtResource("16_5ptwj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 21)
+
+[node name="ConduitDrop3" type="Node3D" parent="Corridor" instance=ExtResource("16_5ptwj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 27)
+
+[node name="EastRunNear" type="Node3D" parent="Corridor"]
+
+[node name="Module0" type="Node3D" parent="Corridor/EastRunNear" instance=ExtResource("17_i7xjr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.55, 2.5, 1.5875)
+
+[node name="Module1" type="Node3D" parent="Corridor/EastRunNear" instance=ExtResource("17_i7xjr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.55, 2.5, 3.5625)
+
+[node name="Module2" type="Node3D" parent="Corridor/EastRunNear" instance=ExtResource("17_i7xjr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.55, 2.5, 5.5375)
+
+[node name="Module3" type="Node3D" parent="Corridor/EastRunNear" instance=ExtResource("17_i7xjr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.55, 2.5, 7.5124993)
+
+[node name="Module4" type="Node3D" parent="Corridor/EastRunNear" instance=ExtResource("17_i7xjr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.55, 2.5, 9.4875)
+
+[node name="Module5" type="Node3D" parent="Corridor/EastRunNear" instance=ExtResource("17_i7xjr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.55, 2.5, 11.4625)
+
+[node name="Module6" type="Node3D" parent="Corridor/EastRunNear" instance=ExtResource("17_i7xjr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.55, 2.5, 13.4375)
+
+[node name="Module7" type="Node3D" parent="Corridor/EastRunNear" instance=ExtResource("17_i7xjr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.55, 2.5, 15.412499)
+
+[node name="EastRunFar" type="Node3D" parent="Corridor"]
+
+[node name="Module0" type="Node3D" parent="Corridor/EastRunFar" instance=ExtResource("17_i7xjr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.55, 2.5, 23.475)
+
+[node name="Module1" type="Node3D" parent="Corridor/EastRunFar" instance=ExtResource("17_i7xjr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.55, 2.5, 25.225)
+
+[node name="Module2" type="Node3D" parent="Corridor/EastRunFar" instance=ExtResource("17_i7xjr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.55, 2.5, 26.975)
+
+[node name="Module3" type="Node3D" parent="Corridor/EastRunFar" instance=ExtResource("17_i7xjr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.55, 2.5, 28.725)
+
+[node name="EastRunNearCollision" type="StaticBody3D" parent="Corridor"]
+position = Vector3(1.55, 2.335, 8.5)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Corridor/EastRunNearCollision"]
+shape = SubResource("BoxShape3D_EastRunNear")
+
+[node name="EastRunFarCollision" type="StaticBody3D" parent="Corridor"]
+position = Vector3(1.55, 2.335, 26.1)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Corridor/EastRunFarCollision"]
+shape = SubResource("BoxShape3D_EastRunFar")
+
+[node name="CheckpointHeader" type="Label3D" parent="Corridor"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.97, 2.12, 25)
+pixel_size = 0.0034
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.88, 0.86, 0.72, 1)
+outline_modulate = Color(0.02, 0.03, 0.04, 1)
+text = "CHECKPOINT  /  PRESENT BADGE"
+font_size = 40
+outline_size = 0
+
+[node name="FloorPaint" type="Node3D" parent="."]
+
+[node name="WaitLine" type="MeshInstance3D" parent="FloorPaint"]
+material_override = ExtResource("18_ffjwc")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_tog4p")
+
+[node name="Wait" type="Label3D" parent="FloorPaint"]
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, -1.4, 0.006, 22.2)
+pixel_size = 0.0045
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.86, 0.66, 0.18, 0.82)
+text = "WAIT HERE"
+font_size = 72
+outline_size = 0

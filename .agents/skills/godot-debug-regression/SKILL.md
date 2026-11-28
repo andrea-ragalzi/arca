@@ -9,8 +9,8 @@ This is a corrected adaptation of debugging/performance topics in [vl4dt/godot-s
 
 1. Capture the existing Git state, exact failing command, engine version and first relevant error before editing. Read `TASK.md` and `docs/VALIDATION.md` for known failures.
 2. Separate import/parse failures, runtime exceptions, failed behavior assertions and visual-quality failures. Godot can exit zero while printing a script error; inspect the log, not just the exit status.
-3. Reproduce with the smallest existing suite or read-only MCP inspection. Change code only after isolating a cause, then run the focused regression and the existing full gate.
-4. Run `bash scripts/check.sh` with the existing real-binary discovery. If the live editor is open, use `bash scripts/ai_check.sh` to check an isolated source snapshot instead of running a competing importer on the live `.godot` cache. This wrapper is documented in `docs/AI_ENVIRONMENT.md`.
+3. Reproduce with the smallest existing suite or read-only MCP inspection. Isolate the cause, batch the fix and rerun the focused regression. Reuse unaffected evidence.
+4. Reserve the full gate for consolidated verification under `docs/VALIDATION.md`. Reuse the existing import cache when the editor is closed or idle. If the live editor is open and isolation is needed for the final gate, use `bash scripts/ai_check.sh` on a saved source snapshot.
 5. Keep logs under ignored `.artifacts/`. Preserve failing assertions; never hide errors or broaden tolerances to claim success. The two existing Regina lateral contact failures are not an MCP regression.
 
 ## Version-safe diagnostics

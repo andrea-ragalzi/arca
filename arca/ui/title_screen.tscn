@@ -126,6 +126,13 @@ theme_override_styles/normal = SubResource("Primary")
 text = "New Game"
 alignment = 0
 
+[node name="FullStation" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "New Game / Full Station"
+alignment = 0
+
 [node name="PackTraining" type="Button" parent="Menu"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)

@@ -1,0 +1,60 @@
+SRC-CAPCOM-DC1:
+  kind: publisher
+  title: Capcom Town Store, Dino Crisis story synopsis
+  location: https://store.captown.capcom.com/en/products/1661434114-jp
+SRC-CAPCOM-DC2:
+  kind: publisher
+  title: Capcom's Dino Crisis 2 Steam story synopsis
+  location: https://store.steampowered.com/app/4249140/
+SRC-DC1-LAB:
+  kind: game_capture
+  title: "Dino Crisis, Dr. Kirk's Personal Lab scene (PS1 capture, 3:02:51)"
+  location: https://www.youtube.com/watch?v=zp_TILiZSJ8&t=10971s
+SRC-DC1-SCRIPT:
+  kind: transcript
+  title: Dino Crisis retail dialogue, fan transcription
+  location: https://gamefaqs.gamespot.com/ps/197128-dino-crisis/faqs/23851
+SRC-DC2-CAPTURE:
+  kind: game_capture
+  title: "Dino Crisis 2 PS1 capture, Noah's Ark Plan file at 5:39:03 and ending thereafter"
+  location: https://www.youtube.com/watch?v=MvMzO3Ef2uE&t=20343s
+SRC-DC2-SCRIPT:
+  kind: transcript
+  title: "Dino Crisis 2 retail dialogue, fan transcription, hologram and final evacuation"
+  location: https://gamefaqs.gamespot.com/ps/913995-dino-crisis-2/faqs/24087
+SRC-DC2-MEMO:
+  kind: transcript
+  title: "Dino Crisis 2 retail memos, including Noah's Ark Plan and Superintendent's Will, fan transcription"
+  location: https://gamefaqs.gamespot.com/ps/913995-dino-crisis-2/faqs/24024
+SRC-DC2-DRAFT:
+  kind: secondary
+  title: Project Umbrella's comparison of the pre-release scriptbook with the retail game
+  location: https://www.projectumbrella.net/dino-crisis-2-scriptbook-analysis.html
+SRC-ARCA-BRIEF:
+  kind: user_brief
+  title: "User's external-reuse brief, 2026-11-27, section 2, narrative constraints"
+  location: RECOVERED_SOURCES.md#user-brief
+SRC-S214:
+  kind: project_reference
+  title: "S2-14 art-direction packet, narrative introduction and DC2 reference study"
+  location: RECOVERED_SOURCES.md#s2-14-art-direction-packet
+SRC-STATION-MAP:
+  kind: project_reference
+  title: Continuity Station Map and Interior Guide
+  location: RECOVERED_SOURCES.md#continuity-station-map-and-interior-guide
+SRC-EARLIER-PLAN:
+  kind: project_reference
+  title: Earlier Continuity Station implementation plan
+  location: RECOVERED_SOURCES.md#earlier-plan
+SRC-DESIGN:
+  kind: project_repo
+  title: ARCA design
+  location: ../DESIGN.md
+SRC-ENCOUNTERS:
+  kind: project_repo
+  title: Environmental continuity encounter record
+  location: ../tasks/S2-01.md
+SRC-MISSION:
+  kind: project_repo
+  title: "Sector B playable scene, including the Control Office Log"
+  location: ../../arca/mission_room.tscn

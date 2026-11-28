@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://arca/assets/environment/station/steel_painted.tres" id="1"]
+[ext_resource type="Material" path="res://arca/assets/environment/station/steel_bare.tres" id="2"]
+
+[sub_resource type="BoxMesh" id="Bed"]
+material = ExtResource("1")
+size = Vector3(2.96, 0.012, 0.56)
+
+[sub_resource type="BoxMesh" id="WearEdge"]
+material = ExtResource("2")
+size = Vector3(2.96, 0.003, 0.038)
+
+[sub_resource type="BoxMesh" id="Tread"]
+material = ExtResource("2")
+size = Vector3(2.84, 0.002, 0.015)
+
+[node name="StationThresholdTread" type="Node3D"]
+
+[node name="Bed" type="MeshInstance3D" parent="."]
+mesh = SubResource("Bed")
+cast_shadow = 0
+
+[node name="NearEdge" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.006, -0.26)
+mesh = SubResource("WearEdge")
+cast_shadow = 0
+
+[node name="FarEdge" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.006, 0.26)
+mesh = SubResource("WearEdge")
+cast_shadow = 0
+
+[node name="TreadA" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.006, -0.115)
+mesh = SubResource("Tread")
+cast_shadow = 0
+
+[node name="TreadB" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.006, 0)
+mesh = SubResource("Tread")
+cast_shadow = 0
+
+[node name="TreadC" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.006, 0.115)
+mesh = SubResource("Tread")
+cast_shadow = 0

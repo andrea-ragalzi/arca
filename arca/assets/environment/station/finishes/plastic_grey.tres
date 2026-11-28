@@ -1,0 +1,19 @@
+[gd_resource type="ORMMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/imperfections/albedo.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/imperfections/normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/imperfections/orm.png" id="3"]
+
+[resource]
+resource_name = "Moulded polymer"
+albedo_color = Color(0.34, 0.36, 0.36, 1)
+metallic = 0.0
+roughness = 0.62
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+uv1_scale = Vector3(2.0, 2.0, 2.0)
+uv1_triplanar = true
+uv1_world_triplanar = true

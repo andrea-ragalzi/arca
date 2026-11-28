@@ -22,3 +22,10 @@ One self-contained brief per task. Paste the **Brief** section into the assigned
 | [D-03](D-03.md) | Audio preparation | Asset agent; user approves sources | `s1/d03-audio-prep` | ready |
 | [D-04](D-04.md) | Optional Blender automation pipeline | Asset agent; user installs Blender first | `s1/d04-blender-pipeline` | after dependencies |
 | [D-05](D-05.md) | Area dressing and atmosphere | Asset agent | `s1/d05-area-dressing` | after dependencies |
+| [LORE-01](LORE-01.md) | Narrative continuity knowledge base | Codex | `s2/narrative-lore` | `../ARCA-wt/s2-lore` |
+| [VIS-01](VIS-01.md) | Experimental visual technology sandbox | Codex | `vis/01-visual-sandbox` | `../ARCA-wt/vis-01` |
+| [S2-INTEGRATION](S2-INTEGRATION.md) | Continuity Station, lore and VIS-01 | Codex | `s2/integration-station` | `../ARCA-wt/integration-station` |
+| [S2-15](S2-15.md) | Continuity Station playable interiors | Codex | `s2/station-interiors` | `../ARCA-wt/station-interiors` |
+| [S2-FULL](S2-FULL.md) | Full Continuity Station | Codex | `s2/full-continuity-station` | `../ARCA-wt/full-continuity-station` |
+| [S2-CONSOLIDATION](S2-CONSOLIDATION.md) | One build, PERF-01 and the station art pass | Claude Code | `s2/consolidation` | main checkout |
+| [PROG-01](PROG-01.md) | README development progress from a single roadmap | Claude Code | `s2/consolidation` | main checkout |

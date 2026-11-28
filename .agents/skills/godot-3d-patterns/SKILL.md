@@ -5,7 +5,7 @@ description: Review or implement GDScript, modular scenes, signals, Resources, C
 
 # Godot 4.5.1 3D patterns
 
-Use `arca-godot` for repository workflow and acceptance checks. This skill is a focused, corrected adaptation of the architecture, GDScript, physics and state-management topics in [vl4dt/godot-skills](https://github.com/vl4dt/godot-skills); consult `docs/AI_ENVIRONMENT.md` for the exact reviewed revision. The upstream MIT notice is in `../LICENSE_GODOT_SKILLS.txt`.
+Use `arca-godot` for targeted iteration and `docs/VALIDATION.md` for consolidated runtime acceptance. This skill is a focused, corrected adaptation of the architecture, GDScript, physics and state-management topics in [vl4dt/godot-skills](https://github.com/vl4dt/godot-skills). Consult `docs/AI_ENVIRONMENT.md` for the exact reviewed revision. The upstream MIT notice is in `../LICENSE_GODOT_SKILLS.txt`.
 
 ## Design within the existing project
 

@@ -1,8 +1,19 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ORMMaterial3D" load_steps=3 format=3]
+
+
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/panel_blue/normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://arca/assets/environment/station/textures/panel_blue/orm.png" id="3"]
 
 [resource]
 resource_name = "Painted Steel"
-albedo_color = Color(0.2118, 0.2431, 0.2510, 1)
-metallic = 0.0
-roughness = 0.65
+albedo_color = Color(0.2118, 0.2431, 0.251, 1)
 
+orm_texture = ExtResource("3")
+metallic = 0.35
+ao_enabled = true
+normal_enabled = true
+normal_scale = 0.55
+normal_texture = ExtResource("2")
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+uv1_triplanar = true
+uv1_world_triplanar = true

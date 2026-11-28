@@ -1,0 +1,65 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://ddoqvndvf4hrk"
+path="res://.godot/imported/first_aid_cabinet.glb-061809c7b7b5424ddcb4d1c614c9e743.scn"
+
+[deps]
+
+source_file="res://arca/assets/environment/station/detail/first_aid_cabinet.glb"
+dest_files=["res://.godot/imported/first_aid_cabinet.glb-061809c7b7b5424ddcb4d1c614c9e743.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Brushed flange steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arca/assets/environment/station/finishes/brushed_steel.tres",
+"use_external/path": "res://arca/assets/environment/station/finishes/brushed_steel.tres"
+},
+"Office paper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arca/assets/environment/station/finishes/paper.tres",
+"use_external/path": "res://arca/assets/environment/station/finishes/paper.tres"
+},
+"Pipe enamel water": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arca/assets/environment/station/finishes/pipe_green.tres",
+"use_external/path": "res://arca/assets/environment/station/finishes/pipe_green.tres"
+},
+"Warm enamel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arca/assets/environment/station/finishes/warm_enamel.tres",
+"use_external/path": "res://arca/assets/environment/station/finishes/warm_enamel.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1

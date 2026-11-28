@@ -1,0 +1,85 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cefn53dslypbe"
+path="res://.godot/imported/key_cabinet.glb-489beefd7c2981c78f7eacb8cc9599fc.scn"
+
+[deps]
+
+source_file="res://arca/assets/environment/station/detail/key_cabinet.glb"
+dest_files=["res://.godot/imported/key_cabinet.glb-489beefd7c2981c78f7eacb8cc9599fc.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Brass fitting": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arca/assets/environment/station/finishes/brass.tres",
+"use_external/path": "res://arca/assets/environment/station/finishes/brass.tres"
+},
+"Brushed flange steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arca/assets/environment/station/finishes/brushed_steel.tres",
+"use_external/path": "res://arca/assets/environment/station/finishes/brushed_steel.tres"
+},
+"Cabinet glass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arca/assets/environment/station/finishes/glass.tres",
+"use_external/path": "res://arca/assets/environment/station/finishes/glass.tres"
+},
+"Pipe enamel air": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arca/assets/environment/station/finishes/pipe_blue.tres",
+"use_external/path": "res://arca/assets/environment/station/finishes/pipe_blue.tres"
+},
+"Red lamp": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arca/assets/environment/station/finishes/lamp_red.tres",
+"use_external/path": "res://arca/assets/environment/station/finishes/lamp_red.tres"
+},
+"Safety enamel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arca/assets/environment/station/finishes/safety_enamel.tres",
+"use_external/path": "res://arca/assets/environment/station/finishes/safety_enamel.tres"
+},
+"Slate enamel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arca/assets/environment/station/finishes/slate_enamel.tres",
+"use_external/path": "res://arca/assets/environment/station/finishes/slate_enamel.tres"
+},
+"Warm enamel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arca/assets/environment/station/finishes/warm_enamel.tres",
+"use_external/path": "res://arca/assets/environment/station/finishes/warm_enamel.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1

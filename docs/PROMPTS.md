@@ -24,8 +24,9 @@ Read AGENTS.md and .agents/skills/arca-godot/SKILL.md.
 Implement this task: [describe one feature].
 Acceptance conditions: [what I must be able to do or observe].
 Inspect the existing scenes first, keep the current TPS controller and
-Compatibility renderer, and avoid unrelated rewrites. Implement the change,
-run the relevant checks, update the docs and give me exact F5 playtest steps.
+Compatibility renderer, and avoid unrelated rewrites. Batch the edits and use
+focused checks during iteration. At handoff, collect the consolidated evidence
+in docs/VALIDATION.md, update the docs and give me exact F5 playtest steps.
 List changed files and explain one useful GDScript concept. Leave the changes
 ready for review; do not commit or push unless I ask.
 ```

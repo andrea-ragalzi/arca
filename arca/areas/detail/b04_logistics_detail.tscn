@@ -1,0 +1,391 @@
+[gd_scene load_steps=36 format=4]
+
+[ext_resource type="Material" path="res://arca/assets/environment/station/steel_painted.tres" id="1_yugoc"]
+[ext_resource type="Material" path="res://arca/assets/environment/station/safety.tres" id="2_3yfy0"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/pallet_wrapped.glb" id="3_04wrr"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/inventory_station.glb" id="4_jdrix"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/sack_truck.glb" id="5_lcciq"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/impact_rail.glb" id="6_qv3i3"]
+[ext_resource type="Material" path="res://arca/assets/environment/station/industrial_blue.tres" id="7_wh4ia"]
+[ext_resource type="AudioStream" path="res://arca/audio/env/equipment_hum.wav" id="8_d4m10"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/forklift.glb" id="9_ofdwy"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/charging_point.glb" id="10_ylann"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/pallet_sacks.glb" id="11_03ocy"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/pallet_drums.glb" id="12_rfh0r"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/carton_stack.glb" id="13_47mik"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/roll_cage.glb" id="14_e6mqs"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/ppe_station.glb" id="15_k7lhr"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/emergency_phone.glb" id="16_qiw5p"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/wall_clock.glb" id="17_1vqlx"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/overhead_services.glb" id="18_8ggan"]
+[ext_resource type="PackedScene" path="res://arca/assets/environment/station/detail/cctv_camera.glb" id="19_22u04"]
+[ext_resource type="Material" path="res://arca/assets/environment/station/finishes/safety_enamel.tres" id="20_joo43"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7lntm"]
+material = ExtResource("1_yugoc")
+size = Vector3(1.32, 0.08, 1.32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5v20r"]
+size = Vector3(1.32, 0.08, 1.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kyjvl"]
+material = ExtResource("2_3yfy0")
+size = Vector3(1.42, 0.02, 1.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x3bnk"]
+size = Vector3(1.22, 1, 0.82)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ixit"]
+size = Vector3(1.2, 1.1, 0.62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13lxw"]
+material = ExtResource("7_wh4ia")
+size = Vector3(2.4, 0.34, 0.085)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e666x"]
+material = ExtResource("2_3yfy0")
+size = Vector3(0.064, 0.2652, 0.009)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aq1x4"]
+size = Vector3(1.05, 2.1, 2.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xihv6"]
+size = Vector3(1.22, 1, 0.82)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j8ljk"]
+size = Vector3(1.22, 0.75, 0.82)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n1j3x"]
+size = Vector3(1.22, 0.8, 0.82)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_byufs"]
+size = Vector3(0.8, 0.62, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i2hsw"]
+size = Vector3(0.74, 1.75, 0.84)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vyhjl"]
+size = Vector3(0.74, 1.75, 0.84)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vdanp"]
+_surfaces = [{
+"aabb": AABB(-6.1, 0.004, 0.8, 12.549999, 1e-05, 11.900001),
+"attribute_data": PackedByteArray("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"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 192,
+"vertex_data": PackedByteArray("zcxswG8SgzvNzEw/NDMTwG8SgzvNzEw/NDMTwG8SgztSuF4/zcxswG8SgzvNzEw/NDMTwG8SgztSuF4/zcxswG8SgztSuF4/zcxswG8SgztxPeo/NDMTwG8SgztxPeo/NDMTwG8Sgzs0M/M/zcxswG8SgztxPeo/NDMTwG8Sgzs0M/M/zcxswG8Sgzs0M/M/zcxswG8SgzvNzEw/7FFowG8SgzvNzEw/7FFowG8Sgzs0M/M/zcxswG8SgzvNzEw/7FFowG8Sgzs0M/M/zcxswG8Sgzs0M/M/Fa4XwG8SgzvNzEw/NDMTwG8SgzvNzEw/NDMTwG8Sgzs0M/M/Fa4XwG8SgzvNzEw/NDMTwG8Sgzs0M/M/Fa4XwG8Sgzs0M/M/zcxswG8SgzvNzAxANDMTwG8SgzvNzAxANDMTwG8SgzuuRxFAzcxswG8SgzvNzAxANDMTwG8SgzuuRxFAzcxswG8SgzuuRxFAzcxswG8SgztTuE5ANDMTwG8SgztTuE5ANDMTwG8Sgzs0M1NAzcxswG8SgztTuE5ANDMTwG8Sgzs0M1NAzcxswG8Sgzs0M1NAzcxswG8SgzvNzAxA7FFowG8SgzvNzAxA7FFowG8Sgzs0M1NAzcxswG8SgzvNzAxA7FFowG8Sgzs0M1NAzcxswG8Sgzs0M1NAFa4XwG8SgzvNzAxANDMTwG8SgzvNzAxANDMTwG8Sgzs0M1NAFa4XwG8SgzvNzAxANDMTwG8Sgzs0M1NAFa4XwG8Sgzs0M1NAMzOzwG8SgzvNzEw/ZmaGwG8SgzvNzEw/ZmaGwG8SgztSuF4/MzOzwG8SgzvNzEw/ZmaGwG8SgztSuF4/MzOzwG8SgztSuF4/MzOzwG8SgztxPeo/ZmaGwG8SgztxPeo/ZmaGwG8Sgzs0M/M/MzOzwG8SgztxPeo/ZmaGwG8Sgzs0M/M/MzOzwG8Sgzs0M/M/MzOzwG8SgzvNzEw/wvWwwG8SgzvNzEw/wvWwwG8Sgzs0M/M/MzOzwG8SgzvNzEw/wvWwwG8Sgzs0M/M/MzOzwG8Sgzs0M/M/16OIwG8SgzvNzEw/ZmaGwG8SgzvNzEw/ZmaGwG8Sgzs0M/M/16OIwG8SgzvNzEw/ZmaGwG8Sgzs0M/M/16OIwG8Sgzs0M/M/MzOzwG8SgzvNzAxAZmaGwG8SgzvNzAxAZmaGwG8SgzuuRxFAMzOzwG8SgzvNzAxAZmaGwG8SgzuuRxFAMzOzwG8SgzuuRxFAMzOzwG8SgztTuE5AZmaGwG8SgztTuE5AZmaGwG8Sgzs0M1NAMzOzwG8SgztTuE5AZmaGwG8Sgzs0M1NAMzOzwG8Sgzs0M1NAMzOzwG8SgzvNzAxAwvWwwG8SgzvNzAxAwvWwwG8Sgzs0M1NAMzOzwG8SgzvNzAxAwvWwwG8Sgzs0M1NAMzOzwG8Sgzs0M1NA16OIwG8SgzvNzAxAZmaGwG8SgzvNzAxAZmaGwG8Sgzs0M1NA16OIwG8SgzvNzAxAZmaGwG8Sgzs0M1NA16OIwG8Sgzs0M1NAMzPDwG8SgzsAAKBAMzOTwG8SgzsAAKBAMzOTwG8SgztxPaJAMzPDwG8SgzsAAKBAMzOTwG8SgztxPaJAMzPDwG8SgztxPaJAMzPDwG8Sgzt7FAJBMzOTwG8Sgzt7FAJBMzOTwG8SgzszMwNBMzPDwG8Sgzt7FAJBMzOTwG8SgzszMwNBMzPDwG8SgzszMwNBMzPDwG8SgzsAAKBAwvXAwG8SgzsAAKBAwvXAwG8SgzszMwNBMzPDwG8SgzsAAKBAwvXAwG8SgzszMwNBMzPDwG8SgzszMwNBpHCVwG8SgzsAAKBAMzOTwG8SgzsAAKBAMzOTwG8SgzszMwNBpHCVwG8SgzsAAKBAMzOTwG8SgzszMwNBpHCVwG8SgzszMwNBAACYQG8SgzuamdFAZmbOQG8SgzuamdFAZmbOQG8SgzsL19NAAACYQG8SgzuamdFAZmbOQG8SgzsL19NAAACYQG8SgzsL19NAAACYQG8SgztI4QJBZmbOQG8SgztI4QJBZmbOQG8SgzsAAARBAACYQG8SgztI4QJBZmbOQG8SgzsAAARBAACYQG8SgzsAAARBAACYQG8SgzuamdFAcT2aQG8SgzuamdFAcT2aQG8SgzsAAARBAACYQG8SgzuamdFAcT2aQG8SgzsAAARBAACYQG8SgzsAAARB9SjMQG8SgzuamdFAZmbOQG8SgzuamdFAZmbOQG8SgzsAAARB9SjMQG8SgzuamdFAZmbOQG8SgzsAAARB9SjMQG8SgzsAAARBAABAv28SgzuamUFBZmYmv28SgzuamUFBZmYmv28Sgzs0M0tBAABAv28SgzuamUFBZmYmv28Sgzs0M0tBAABAv28Sgzs0M0tBzcwMv28SgzuamUFBZ2bmvm8SgzuamUFBZ2bmvm8Sgzs0M0tBzcwMv28SgzuamUFBZ2bmvm8Sgzs0M0tBzcwMv28Sgzs0M0tBMzOzvm8SgzuamUFBAACAvm8SgzuamUFBAACAvm8Sgzs0M0tBMzOzvm8SgzuamUFBAACAvm8Sgzs0M0tBMzOzvm8Sgzs0M0tBmpkZvm8SgzuamUFBzsxMvW8SgzuamUFBzsxMvW8Sgzs0M0tBmpkZvm8SgzuamUFBzsxMvW8Sgzs0M0tBmpkZvm8Sgzs0M0tBzcxMPW8SgzuamUFBmpkZPm8SgzuamUFBmpkZPm8Sgzs0M0tBzcxMPW8SgzuamUFBmpkZPm8Sgzs0M0tBzcxMPW8Sgzs0M0tBAACAPm8SgzuamUFBMzOzPm8SgzuamUFBMzOzPm8Sgzs0M0tBAACAPm8SgzuamUFBMzOzPm8Sgzs0M0tBAACAPm8Sgzs0M0tBZmbmPm8SgzuamUFBzcwMP28SgzuamUFBzcwMP28Sgzs0M0tBZmbmPm8SgzuamUFBzcwMP28Sgzs0M0tBZmbmPm8Sgzs0M0tBZmYmP28SgzuamUFBAABAP28SgzuamUFBAABAP28Sgzs0M0tBZmYmP28SgzuamUFBAABAP28Sgzs0M0tBZmYmP28Sgzs0M0tB/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/")
+}]
+
+[node name="LogisticsDetail" type="Node3D"]
+
+[node name="WeighStation" type="Node3D" parent="."]
+
+[node name="FloorScale" type="StaticBody3D" parent="WeighStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.04, 7.4)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="WeighStation/FloorScale"]
+mesh = SubResource("BoxMesh_7lntm")
+
+[node name="Collision" type="CollisionShape3D" parent="WeighStation/FloorScale"]
+shape = SubResource("BoxShape3D_5v20r")
+
+[node name="ScaleEdge" type="MeshInstance3D" parent="WeighStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.01, 7.4)
+mesh = SubResource("BoxMesh_kyjvl")
+
+[node name="WeighedLoad" type="StaticBody3D" parent="WeighStation"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.6, 0.08, 7.4)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="WeighStation/WeighedLoad" instance=ExtResource("3_04wrr")]
+
+[node name="Collision" type="CollisionShape3D" parent="WeighStation/WeighedLoad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_x3bnk")
+
+[node name="Inventory" type="StaticBody3D" parent="WeighStation"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.2, 0, 10.2)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="WeighStation/Inventory" instance=ExtResource("4_jdrix")]
+
+[node name="Collision" type="CollisionShape3D" parent="WeighStation/Inventory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_5ixit")
+
+[node name="SackTruck" type="Node3D" parent="WeighStation" instance=ExtResource("5_lcciq")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.72, 0, 9.3)
+
+[node name="ImpactRailScale" type="Node3D" parent="WeighStation" instance=ExtResource("6_qv3i3")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, 9.9)
+
+[node name="SignWeigh" type="Node3D" parent="WeighStation"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95, 2.2, 7.4)
+
+[node name="EnamelPlate" type="MeshInstance3D" parent="WeighStation/SignWeigh"]
+mesh = SubResource("BoxMesh_13lxw")
+
+[node name="CodeStripe" type="MeshInstance3D" parent="WeighStation/SignWeigh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.123, 0, 0.046)
+mesh = SubResource("BoxMesh_e666x")
+
+[node name="Stencil" type="Label3D" parent="WeighStation/SignWeigh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042, 0, 0.054)
+pixel_size = 0.0041
+double_sided = false
+modulate = Color(0.88, 0.86, 0.72, 1)
+outline_modulate = Color(0.02, 0.03, 0.04, 1)
+text = "GOODS IN   /   WEIGH STATION"
+font_size = 44
+outline_size = 3
+
+[node name="ScaleCard" type="Label3D" parent="WeighStation"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.98, 1.82, 8.2)
+pixel_size = 0.0022
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.88, 0.86, 0.72, 1)
+outline_modulate = Color(0.02, 0.03, 0.04, 1)
+text = "MAX 2000 kg
+TARE BEFORE LOADING"
+font_size = 40
+outline_size = 0
+
+[node name="TaskLight" type="OmniLight3D" parent="WeighStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 2.3, 8.6)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 0.75
+omni_range = 3.6
+omni_attenuation = 1.4
+
+[node name="TerminalHum" type="AudioStreamPlayer3D" parent="WeighStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 1, 10.2)
+stream = ExtResource("8_d4m10")
+volume_db = -32.0
+unit_size = 2.0
+autoplay = true
+max_distance = 4.0
+attenuation_filter_cutoff_hz = 6000.0
+
+[node name="ChargingBay" type="Node3D" parent="."]
+
+[node name="Forklift" type="StaticBody3D" parent="ChargingBay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.35, 0, 6.55)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="ChargingBay/Forklift" instance=ExtResource("9_ofdwy")]
+
+[node name="Collision" type="CollisionShape3D" parent="ChargingBay/Forklift"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.16)
+shape = SubResource("BoxShape3D_aq1x4")
+
+[node name="Charger" type="Node3D" parent="ChargingBay" instance=ExtResource("10_ylann")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, 5.4)
+
+[node name="ChargeTag" type="Label3D" parent="ChargingBay"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.98, 1.92, 5.4)
+pixel_size = 0.0024
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.88, 0.86, 0.72, 1)
+outline_modulate = Color(0.02, 0.03, 0.04, 1)
+text = "TRUCK 2  /  CHARGING
+NO NAKED FLAMES"
+font_size = 40
+outline_size = 0
+
+[node name="Staging" type="Node3D" parent="."]
+
+[node name="BayA1" type="StaticBody3D" parent="Staging"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 1.35)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="Staging/BayA1" instance=ExtResource("3_04wrr")]
+
+[node name="Collision" type="CollisionShape3D" parent="Staging/BayA1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_xihv6")
+
+[node name="BayA2" type="StaticBody3D" parent="Staging"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 2.75)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="Staging/BayA2" instance=ExtResource("11_03ocy")]
+
+[node name="Collision" type="CollisionShape3D" parent="Staging/BayA2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
+shape = SubResource("BoxShape3D_j8ljk")
+
+[node name="BayA3" type="StaticBody3D" parent="Staging"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, 1.35)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="Staging/BayA3" instance=ExtResource("12_rfh0r")]
+
+[node name="Collision" type="CollisionShape3D" parent="Staging/BayA3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_n1j3x")
+
+[node name="BayA4" type="StaticBody3D" parent="Staging"]
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -4.9, 0, 2.75)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="Staging/BayA4" instance=ExtResource("13_47mik")]
+
+[node name="Collision" type="CollisionShape3D" parent="Staging/BayA4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.31, 0)
+shape = SubResource("BoxShape3D_byufs")
+
+[node name="RollCageA" type="StaticBody3D" parent="Staging"]
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 4.3, 0, 1.3)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="Staging/RollCageA" instance=ExtResource("14_e6mqs")]
+
+[node name="Collision" type="CollisionShape3D" parent="Staging/RollCageA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0)
+shape = SubResource("BoxShape3D_i2hsw")
+
+[node name="RollCageB" type="StaticBody3D" parent="Staging"]
+transform = Transform3D(0.9945219, 0, -0.104528464, 0, 1, 0, 0.104528464, 0, 0.9945219, 5.25, 0, 1.25)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="Staging/RollCageB" instance=ExtResource("14_e6mqs")]
+
+[node name="Collision" type="CollisionShape3D" parent="Staging/RollCageB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0)
+shape = SubResource("BoxShape3D_vyhjl")
+
+[node name="PPE" type="Node3D" parent="Staging" instance=ExtResource("15_k7lhr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 0.5)
+
+[node name="ImpactRailEntryEast" type="Node3D" parent="Staging" instance=ExtResource("6_qv3i3")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, 1.6)
+
+[node name="Phone" type="Node3D" parent="Staging" instance=ExtResource("16_qiw5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 0.5)
+
+[node name="Clock" type="Node3D" parent="Staging" instance=ExtResource("17_1vqlx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 2.12, 0.5)
+
+[node name="StagingTag" type="Label3D" parent="Staging"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 2.1, 0.53)
+pixel_size = 0.0032
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.88, 0.86, 0.72, 1)
+outline_modulate = Color(0.02, 0.03, 0.04, 1)
+text = "OUTBOUND STAGING  /  A1-A4"
+font_size = 40
+outline_size = 0
+
+[node name="Services" type="Node3D" parent="."]
+
+[node name="WestRun" type="Node3D" parent="Services"]
+
+[node name="Module0" type="Node3D" parent="Services/WestRun" instance=ExtResource("18_8ggan")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.55, 2.65, 1.5)
+
+[node name="Module1" type="Node3D" parent="Services/WestRun" instance=ExtResource("18_8ggan")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.55, 2.65, 3.3000002)
+
+[node name="Module2" type="Node3D" parent="Services/WestRun" instance=ExtResource("18_8ggan")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.55, 2.65, 5.1)
+
+[node name="Module3" type="Node3D" parent="Services/WestRun" instance=ExtResource("18_8ggan")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.55, 2.65, 6.8999996)
+
+[node name="Module4" type="Node3D" parent="Services/WestRun" instance=ExtResource("18_8ggan")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.55, 2.65, 8.7)
+
+[node name="LiftWallRun" type="Node3D" parent="Services"]
+
+[node name="Module0" type="Node3D" parent="Services/LiftWallRun" instance=ExtResource("18_8ggan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.65, 13.55)
+
+[node name="Module1" type="Node3D" parent="Services/LiftWallRun" instance=ExtResource("18_8ggan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.65, 13.55)
+
+[node name="Camera-70" type="Node3D" parent="Services" instance=ExtResource("19_22u04")]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -6.96, 2.4, 0.9)
+
+[node name="Camera70" type="Node3D" parent="Services" instance=ExtResource("19_22u04")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 6.96, 2.4, 13.6)
+
+[node name="@Node3D@2" type="Node3D" parent="Services" instance=ExtResource("19_22u04")]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 6.96, 2.4, 0.9)
+
+[node name="FloorPaint" type="Node3D" parent="."]
+
+[node name="BayLines" type="MeshInstance3D" parent="FloorPaint"]
+material_override = ExtResource("20_joo43")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_vdanp")
+
+[node name="BayA1" type="Label3D" parent="FloorPaint"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -2.45, 0.006, 1.35)
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.86, 0.66, 0.18, 0.82)
+text = "A1"
+font_size = 72
+outline_size = 0
+
+[node name="BayA2" type="Label3D" parent="FloorPaint"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -2.45, 0.006, 2.75)
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.86, 0.66, 0.18, 0.82)
+text = "A2"
+font_size = 72
+outline_size = 0
+
+[node name="BayA3" type="Label3D" parent="FloorPaint"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -4.35, 0.006, 1.35)
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.86, 0.66, 0.18, 0.82)
+text = "A3"
+font_size = 72
+outline_size = 0
+
+[node name="BayA4" type="Label3D" parent="FloorPaint"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -4.35, 0.006, 2.75)
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.86, 0.66, 0.18, 0.82)
+text = "A4"
+font_size = 72
+outline_size = 0
+
+[node name="ChargeText" type="Label3D" parent="FloorPaint"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -6.4, 0.006, 6.6)
+pixel_size = 0.0055
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.86, 0.66, 0.18, 0.82)
+text = "CHARGING"
+font_size = 72
+outline_size = 0
+
+[node name="LiftText" type="Label3D" parent="FloorPaint"]
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 0, 0.006, 11.6)
+pixel_size = 0.0026
+shaded = true
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.86, 0.66, 0.18, 0.82)
+text = "EVACUATION LIFT  /  KEEP CLEAR"
+font_size = 72
+outline_size = 0
